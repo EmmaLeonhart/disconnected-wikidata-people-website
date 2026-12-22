@@ -1,5 +1,6 @@
 """Fill in the qid column of matches/people.csv for parents whose items now exist on Wikidata."""
 import csv
+import io
 from quickstatements import MATCHES, read_matches, read_wikidata
 
 people = read_matches()
@@ -14,8 +15,10 @@ for f, p in people.items():
             print(p["name"], f, found[0])
         else:
             missing.append(f"{p['name']} ({f}): {found or 'no item yet'}")
-with open(MATCHES, "w", encoding="utf-8", newline="") as out:
-    w = csv.DictWriter(out, fieldnames=list(next(iter(people.values()))), lineterminator="\n")
-    w.writeheader()
-    w.writerows(people.values())
+# Written in one go at the end, so an error cannot leave half a file.
+out = io.StringIO()
+w = csv.DictWriter(out, fieldnames=list(next(iter(people.values()))), lineterminator="\n")
+w.writeheader()
+w.writerows(people.values())
+MATCHES.write_text(out.getvalue(), encoding="utf-8", newline="")
 print("Not recorded:", missing or "none")

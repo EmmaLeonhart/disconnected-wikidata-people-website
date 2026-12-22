@@ -26,6 +26,7 @@ def read_matches(path=MATCHES):
     people = {}
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
+            assert None not in r and None not in r.values(), f"wrong number of columns: {r}"
             assert FSID.fullmatch(r["fsid"]) and r["fsid"] not in people, f"bad or repeated fsid: {r}"
             assert not r["qid"] or re.fullmatch(r"Q\d+", r["qid"]), f"bad qid: {r}"
             assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"], f"bad row: {r}"

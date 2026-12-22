@@ -138,3 +138,33 @@ KZ24-B1G,Q142865900,Henrietta Campbell,,F,1864-01-09,1937-09-24,,,Mother of LH39
 9WQS-5SH,Q1317174,John Garand,,M,1888-01-01,1974-02-16,LKMF-NP7,LKMF-N22,ID was already on Wikidata; dates match
 LKMF-NP7,Q142865901,Jean Baptiste Garand,,M,1856-10-16,1924-01-10,,,Father of 9WQS-5SH on FamilySearch
 LKMF-N22,Q142865902,Marie Edwige Oligny,,F,1862-10-28,1896-09-12,,,Mother of 9WQS-5SH on FamilySearch
+L74Y-2DV,Q299983,Andy Kaufman,,M,1949-01-17,1984-05-16,GQPG-MNQ,GQPG-BMD,Dates and both parents match English Wikipedia
+GQPG-MNQ,Q142866180,Stanley Lawrence Kaufman,,M,1922-08-31,2013-07-25,,,Father of L74Y-2DV on FamilySearch
+GQPG-BMD,Q142866181,Janice Toby Bernstein,,F,1925-02-23,1989-01-11,,,Mother of L74Y-2DV on FamilySearch
+KN8V-BY2,Q299331,Mario Lanza,,M,1921-01-31,1959-10-07,KHHH-DT6,KDMC-BHQ,Dates and both parents match English Wikipedia; born Alfredo Arnold Cocozza
+KHHH-DT6,Q142866182,Antonio Cocozza,,M,1895-04-10,1975-05-12,,,Father of KN8V-BY2 on FamilySearch
+KDMC-BHQ,Q142866183,Maria Cristina Lanza,,F,1902-01-06,1970-07-06,,,Mother of KN8V-BY2 on FamilySearch
+PNDL-QTF,Q57149,Fritz Todt,,M,1891-09-04,1942-02-08,PCXD-J42,PCXD-CK9,Dates and both parents match English Wikipedia
+PCXD-J42,Q94822148,Emil Todt,,M,1861-06-11,1909-10-24,,,"Father of PNDL-QTF on FamilySearch; same years as Q94822148; a jewellery manufacturer in the German National Library, and Wikipedia says the father owned a ring factory"
+PCXD-CK9,Q142866185,Elise Wilhelmine Unterecker,,F,,,,,"Mother of PNDL-QTF on FamilySearch; born 4 May 1869 there, 1868 on Wikipedia, so no birth date; died 1935 by Wikipedia"
+KHP4-2L2,Q298827,Gaston Leroux,,M,1868,1927-04-15,GDKN-FS8,PSW3-2WS,Dates and both parents match English Wikipedia; FamilySearch has the birth one day later
+GDKN-FS8,Q142866188,Dominique Alfred Leroux,,M,1844-08-04,1888-04-18,,,Father of KHP4-2L2 on FamilySearch
+PSW3-2WS,Q142866189,Marie Alphonsine Bidaut,,F,1843-12-19,1888-04-12,,,Mother of KHP4-2L2 on FamilySearch
+KCSF-846,Q373185,Joseph Hiester,,M,1752-11-18,1832-06-10,LHTR-NZC,LZF7-H7W,Dates and both parents match English Wikipedia
+LHTR-NZC,Q142866190,Johannes Hiester,,M,1708-01-08,1757,,,Father of KCSF-846 on FamilySearch
+LZF7-H7W,Q142866191,Maria Barbara Epler,,F,1732-08-16,1809-10-05,,,Mother of KCSF-846 on FamilySearch
+LQR3-7N7,Q216063,Charlotte Corday,,F,1768-07-27,1793-07-17,LDQD-HLK,LDQD-HKB,Dates and both parents match English Wikipedia
+LDQD-HLK,Q1640278,Jacques-François de Corday d'Armont,,M,1737-09-02,1798-06-30,,,Father of LQR3-7N7 on FamilySearch; same death date as Q1640278
+LDQD-HKB,Q142866192,Charlotte Marie Jacqueline de Gaultier de Mesnival,,F,1737-03-13,1782-04-09,,,Mother of LQR3-7N7 on FamilySearch
+9CHW-6CD,Q366285,Auguste Villiers de l'Isle-Adam,,M,1838-11-07,1889-08-18,9CHW-64S,9CHW-6WR,Dates and both parents match English Wikipedia
+9CHW-64S,Q142866193,Joseph-Toussaint Charles de Villiers de l'Isle-Adam,,M,1802-08-30,1885-12-01,,,Father of 9CHW-6CD on FamilySearch
+9CHW-6WR,Q142866194,Marie-Françoise Le Nepvou de Carfort,,F,1811-01-18,1882-04-14,,,Mother of 9CHW-6CD on FamilySearch
+GZBM-VXC,Q297206,Wacław Sierpiński,,M,1882-03-14,1969-10-21,GZBM-KHP,GZ1S-6TQ,Dates and both parents match English Wikipedia
+GZBM-KHP,Q142866195,Konstanty Sierpiński,,M,~1852,1924-01-12,,,Father of GZBM-VXC on FamilySearch
+GZ1S-6TQ,Q142866196,Ludwika Łapińska,,F,~1862,1893-05-17,,,"Mother of GZBM-VXC on FamilySearch; 1 January there, so only the year"
+LHWQ-BSP,Q3340436,Nicolas Irénée Ruinart,,M,1697-04-04,1769,LHWQ-BKL,PMJZ-93W,Birth and both parents match English Wikipedia; death differs by three months; FamilySearch also has him as GTNJ-T2Y
+LHWQ-BKL,Q142866198,Nicolas Ruinart,,M,1652-06-01,1734-03-13,,,Father of LHWQ-BSP on FamilySearch
+PMJZ-93W,Q142866199,Barbe Misson,,F,1660,1714,,,"Mother of LHWQ-BSP on FamilySearch, as Mision De Barbé; name from Wikipedia"
+GLB2-3BX,Q226072,Hugo Steinhaus,,M,1887-01-14,1972-02-25,GLBK-2LY,GLB2-4PJ,"Dates and both parents match English Wikipedia; FamilySearch has him twice more, without parents"
+GLBK-2LY,Q142866200,Bogusław Steinhaus,,M,,,,,Father of GLB2-3BX on FamilySearch
+GLB2-4PJ,Q142866201,Ewelina Lipschitz,,F,,,,,"Mother of GLB2-3BX on FamilySearch, as Eva; name from Wikipedia"
