@@ -77,3 +77,34 @@ K83G-Z66,Q142865696,Yulia Ivanovna Chirikova,,F,~1811,1865-03,,,Mother of GLD2-5
 GL2Q-745,Q983771,Marian Langiewicz,,M,1827-08-05,1887-05-12,PVSW-7RZ,PVSW-Z4G,"Birth and both parents match English Wikipedia and his baptism record (Krotoszyn, 23 August 1827)"
 PVSW-7RZ,Q142865775,Wojciech Langiewicz,,M,,,,,"Built from the baptism record of GL2Q-745, which calls him Adalbertus (Latin for Wojciech)"
 PVSW-Z4G,Q142865778,Eleonora Kluczewska,,F,,,,,Built from the baptism record of GL2Q-745
+LCJ2-1SP,Q100948,Rachel Carson,,F,1907-05-27,1964-04-14,LCJ2-199,LCJ2-19J,"Birth, death and both parents match English Wikipedia"
+LCJ2-199,Q142865822,Robert Warden Carson,,M,1864-11,1935-07-06,,,Father of LCJ2-1SP on FamilySearch
+LCJ2-19J,Q142865824,Maria Frazier McLean,,F,1869-02-28,1958-12-02,,,Mother of LCJ2-1SP on FamilySearch
+KCW6-9G7,Q234224,Dian Fossey,,F,1932-01-16,1985-12-26,LTRV-26V,LTRV-RYV,"Birth, death and both parents match English Wikipedia"
+LTRV-26V,Q142865825,George Edward Fossey,,M,1907-03-11,1968-09-16,,,Father of KCW6-9G7 on FamilySearch
+LTRV-RYV,Q142865826,Kathryn Hazel Kidd,,F,1909-08-30,1994-01-23,,,Mother of KCW6-9G7 on FamilySearch
+L7C7-TLW,Q215762,Joseph Merrick,,M,1862-08-05,1890-04-11,L9GD-MJT,LC7G-CSR,"Birth, death and both parents match English Wikipedia"
+L9GD-MJT,Q142865827,Joseph Rockley Merrick,,M,1838,1897-01-30,,,Father of L7C7-TLW on FamilySearch
+LC7G-CSR,Q142865828,Mary Jane Potterton,,F,1836-11-20,1873-05-19,,,Mother of L7C7-TLW on FamilySearch
+KZWF-VD8,Q272566,Aubrey Beardsley,,M,1872-08-21,1898-03-16,KCW2-LQ2,KCNY-S3Z,"Birth, death and both parents match English Wikipedia"
+KCW2-LQ2,Q142865829,Vincent Paul Beardsley,,M,~1840,1909-07-17,,,Father of KZWF-VD8 on FamilySearch; FamilySearch has 1840 and Wikipedia 1839
+KCNY-S3Z,Q142865830,Ellen Agnus Pitt,,F,1846-08-28,1932-01-15,,,Mother of KZWF-VD8 on FamilySearch
+LCMN-NBD,Q243918,John Dillinger,,M,1903-06-22,1934-07-22,LCMN-N5N,LQ5F-FDS,"Birth, death and both parents match English Wikipedia"
+LCMN-N5N,Q142865831,John Wilson Dillinger,,M,1864-07-27,1943-11-03,,,Father of LCMN-NBD on FamilySearch
+LQ5F-FDS,Q142865833,Mary Ellen Lancaster,,F,1870-06-12,1907-02-01,,,Mother of LCMN-NBD on FamilySearch
+KHDB-2LY,Q436187,George Raft,,M,1901-09-26,1980-11-24,L74C-RW6,9JPY-Q83,"Birth, death and both parents match English Wikipedia; born George Ranft"
+L74C-RW6,Q142865834,Conrad Ranft,,M,1873-10-27,1929-03-05,,,Father of KHDB-2LY on FamilySearch
+9JPY-Q83,Q142865835,Eva Glockner,,F,1876,1937-06-30,,,Mother of KHDB-2LY on FamilySearch
+K2HW-PN9,Q220650,Joseph-Ignace Guillotin,,M,1738-05-28,1814-03-26,LCCY-XJV,LCCY-XKS,"Birth, death and both parents match English Wikipedia"
+LCCY-XJV,Q142865836,Joseph-Alexandre Guillotin,,M,~1700,1778,,,Father of K2HW-PN9 on FamilySearch; round birth year
+LCCY-XKS,Q142865837,Catherine Agathe Martin,,F,~1700,1779-09-21,,,Mother of K2HW-PN9 on FamilySearch; round birth year
+KZKV-1VV,Q316471,Raymond A. Spruance,,M,1886-07-03,1969-12-13,MTJK-DXY,MTJK-DFQ,"Birth, death and both parents match English Wikipedia"
+MTJK-DXY,Q142865838,Alexander Peterson Spruance,,M,1850-11,1922-12-20,,,Father of KZKV-1VV on FamilySearch
+MTJK-DFQ,Q142865839,Annie Ames Hiss,,F,1857-09-29,1938-11-01,,,Mother of KZKV-1VV on FamilySearch
+KHZZ-CQ9,Q242044,Catherine Labouré,,F,1806-05-02,1876-12-31,LTKR-1MD,LTKR-57N,"Birth, death and both parents match English Wikipedia"
+LTKR-1MD,Q142865840,Pierre Labouré,,M,1767-11-28,1844-03-19,,,Father of KHZZ-CQ9 on FamilySearch
+LTKR-57N,Q142865841,Louise Madeleine Gontard,,F,1769,1815-10-09,,,Mother of KHZZ-CQ9 on FamilySearch
+LHKR-ZGL,Q328725,Thomas Cook,,M,1808-11-22,1892-07-18,9ZCD-NJ7,9ZCD-NJG,"Birth, death and both parents match English Wikipedia"
+9ZCD-NJ7,Q142865842,John Cook,,M,1785,1812,,,Father of LHKR-ZGL on FamilySearch
+9ZCD-NJG,Q142865843,Elizabeth Perkins,,F,1790,1854,,,Mother of LHKR-ZGL on FamilySearch
+MFVP-FDN,Q6721409,Mabel Beardsley,,F,1871-08-24,1916-05-08,KCW2-LQ2,KCNY-S3Z,Sister of KZWF-VD8 on FamilySearch and English Wikipedia; years match

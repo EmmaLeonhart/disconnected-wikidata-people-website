@@ -20,7 +20,7 @@ Each daily build leaves out whatever is already on Wikidata. New parents are cre
 link to them comes in the next build.</p>
 <p>Run each build's batch once only. Running it twice creates the parents twice.</p>
 <p id="status" role="status">Loading…</p>
-<p><button id="copy" hidden>Copy the batch</button> <a href="https://quickstatements.toolforge.org/#/batch">Open QuickStatements</a></p>
+<p><a id="open" href="https://quickstatements.toolforge.org/#/batch">Open QuickStatements</a> <button id="copy" hidden>Copy the batch</button></p>
 <textarea id="batch" readonly aria-label="QuickStatements batch"></textarea>
 <div id="check"></div>
 <script>
@@ -33,6 +33,12 @@ const get = async f => { const r = await fetch('data/' + f); if (!r.ok) throw ne
     $('status').textContent = `${info.matches} people matched. ${info.lines} lines waiting, creating ${info.created} new items. ` +
       `Compared with Wikidata ${new Date(info.updated).toLocaleString()}.`;
     $('copy').hidden = !info.lines;
+    if (info.lines) {
+      // QuickStatements reads a batch from its address: | between the parts of a command, || between commands.
+      const commands = $('batch').value.trim().replaceAll('\t', '|').replaceAll('\n', '||');
+      $('open').href = 'https://quickstatements.toolforge.org/#/v1=' + encodeURIComponent(commands);
+      $('open').textContent = 'Open this batch in QuickStatements';
+    }
     $('copy').onclick = async () => { await navigator.clipboard.writeText($('batch').value); $('copy').textContent = 'Copied'; };
     if (info.check.length) {
       const h = document.createElement('h2'), ul = document.createElement('ul');
