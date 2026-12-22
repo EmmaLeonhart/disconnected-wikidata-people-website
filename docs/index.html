@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disconnected Wikidata people</title>
+<style>
+:root { color-scheme: light dark; --line: #8885; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { line-height: 1.2; margin: 0 0 .5rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.25rem 0 .5rem; }
+select, input { font: inherit; padding: .35rem .5rem; max-width: 100%; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .45rem .75rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Disconnected Wikidata people</h1>
+<p>People on Wikidata who have a genealogical identifier but no link to any relative: no parent,
+child, spouse, sibling or other relative, in either direction. Rebuilt daily from Wikidata.</p>
+<p id="updated"></p>
+<div class="controls">
+  <label>Identifier <select id="list"></select></label>
+  <label>Search <input id="search" type="search" placeholder="Name or QID"></label>
+  <a id="csv">Download the full list (CSV)</a>
+</div>
+<p id="status" role="status">Loading…</p>
+<div class="scroll"><table>
+  <thead><tr><th>Person</th><th>Born</th><th>Died</th><th>Wikipedia</th><th>Identifiers</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<script>
+const $ = id => document.getElementById(id);
+let summary, people = [];
+const get = async f => { const r = await fetch('data/' + f); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
+function link(text, url) { const a = document.createElement('a'); a.textContent = text; a.href = url; return a; }
+function draw() {
+  const s = $('search').value.trim().toLowerCase();
+  const hits = people.filter(p => !s || p.name.toLowerCase().includes(s) || p.q.toLowerCase() === s);
+  const total = summary.lists.find(l => l.key === $('list').value).count;
+  $('status').textContent = `${total.toLocaleString()} people in this list. Showing ${hits.length.toLocaleString()}` +
+    (total > people.length ? ` of the first ${people.length.toLocaleString()}; the CSV has everyone.` : '.');
+  $('rows').replaceChildren(...hits.map(p => {
+    const tr = document.createElement('tr');
+    const cells = [[link(p.name, 'https://www.wikidata.org/wiki/' + p.q)], [p.born], [p.died],
+      [p.wiki ? link('English', p.wiki) : ''], []];
+    Object.entries(p.ids).forEach(([k, id], i) => {
+      if (i) cells[4].push(', ');
+      const prop = summary.props[k];
+      cells[4].push(prop.url ? link(prop.name, prop.url.replace('$1', encodeURIComponent(id))) : prop.name + ' ' + id);
+    });
+    for (const c of cells) { const td = document.createElement('td'); td.append(...c); tr.append(td); }
+    return tr;
+  }));
+}
+async function load() {
+  const key = $('list').value;
+  $('csv').href = `data/${key}.csv`;
+  try {
+    const data = await get(key + '.json');
+    if (key !== $('list').value) return;
+    people = data; draw();
+  } catch (e) { $('status').textContent = 'This list could not be loaded (' + e.message + ').'; }
+}
+(async () => {
+  try { summary = await get('summary.json'); }
+  catch (e) { $('status').textContent = 'The data could not be loaded (' + e.message + ').'; return; }
+  $('updated').textContent = 'Last updated ' + new Date(summary.updated).toLocaleString() + '.';
+  for (const l of summary.lists) $('list').add(new Option(`${l.name} (${l.count.toLocaleString()})`, l.key));
+  $('list').onchange = load; $('search').oninput = draw; load();
+})();
+</script>
+</body>
+</html>
