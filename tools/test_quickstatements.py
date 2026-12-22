@@ -74,6 +74,20 @@ class Test(unittest.TestCase):
             lines, _ = run([person("KID1-AAA", "Q1")], {}, facts)
             self.assertEqual(lines, [["Q1", "Lmul", '"Ann Lee"']] if wanted else [])
 
+    def test_whole_line_is_created_in_one_run_and_linked_in_the_next(self):
+        rows = [CHILD, person("DAD1-AAA", father="GRAN-AAA"), person("GRAN-AAA", mother="GREA-AAA"), person("GREA-AAA", sex="F")]
+        lines, _ = run(rows)
+        self.assertEqual(lines.count(["CREATE"]), 3)
+        self.assertEqual([l for l in lines if "P40" in l], [["LAST", "P40", "Q1", "S2889", '"DAD1-AAA"']])
+        lines, _ = run(rows, {"DAD1-AAA": {"Q2"}, "GRAN-AAA": {"Q3"}, "GREA-AAA": {"Q4"}},
+                       {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q2"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]},
+                        "Q3": {"P2889": ["GRAN-AAA"]}, "Q4": {"P2889": ["GREA-AAA"]}})
+        self.assertEqual([l[:3] for l in lines], [["Q2", "P22", "Q3"], ["Q3", "P40", "Q2"], ["Q3", "P25", "Q4"], ["Q4", "P40", "Q3"]])
+
+    def test_nobody_is_created_above_a_possibly_living_person(self):
+        lines, _ = run([CHILD, person("DAD1-AAA", born="1950", died="", father="GRAN-AAA"), person("GRAN-AAA")])
+        self.assertNotIn(["CREATE"], lines)
+
     def test_shared_parent_created_once(self):
         lines, _ = run([CHILD, person("KID2-AAA", "Q3", father="DAD1-AAA"), DAD])
         self.assertEqual(lines.count(["CREATE"]), 1)

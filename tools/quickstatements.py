@@ -3,7 +3,8 @@
 Each run compares the matches with live Wikidata and writes only what is still missing:
   - the FamilySearch ID on a matched person's item;
   - the multi-language label ("mul"), the same as the English one, on items labelled only in English;
-  - a new item for a parent who has none, linked to the child (P40);
+  - a new item for a parent who has none, linked to the child (P40), and in the same run for that
+    parent's own parents, and so on up the line;
   - the child's father or mother link, once the parent's item exists.
 A new parent's QID is unknown until the batch has run (then it goes in the qid column), and QuickStatements' LAST is not
 reliable as a value, so that last link comes in the build after the one that creates them.
@@ -141,6 +142,11 @@ def make(people, holders, facts, year):
             check.append(f"{people[f]['name']} ({q}) has the FamilySearch ID {other}{whose}; the match is {f}.")
 
     children = collections.defaultdict(list)
+    kids_of = collections.defaultdict(list)
+    for f, p in people.items():
+        for parent in (p["father"], p["mother"]):
+            if parent:
+                kids_of[parent].append(f)
     for f, p in people.items():
         for role, prop in (("father", "P22"), ("mother", "P25")):
             parent = p[role]
@@ -163,7 +169,14 @@ def make(people, holders, facts, year):
                 if child not in facts[qid[parent]]["P40"]:
                     lines.append([qid[parent], "P40", child, "S2889", f'"{parent}"'])
 
-    for parent, kids in children.items():
+    # Going up the line: whoever is created has their own missing parents created too.
+    queue, seen = list(children), set()
+    while queue:
+        parent = queue.pop(0)
+        if parent in seen:
+            continue
+        seen.add(parent)
+        kids = children[parent] or kids_of[parent]
         p = people[parent]
         if may_be_living(p, year, [people[k] for k in kids]):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
@@ -181,7 +194,8 @@ def make(people, holders, facts, year):
             if value:
                 lines.append(date(prop, value, src))
         lines.append(["LAST", "P2889", f'"{parent}"'])
-        lines += [["LAST", "P40", qid[k]] + src for k in kids]
+        lines += [["LAST", "P40", qid[k]] + src for k in kids if qid.get(k)]
+        queue += [g for g in (p["father"], p["mother"]) if g and g not in qid]
     return lines, check
 
 
