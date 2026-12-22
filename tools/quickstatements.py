@@ -102,6 +102,9 @@ def may_be_living(p, year, children=()):
         return False
     # With no birth year of their own, a child born long enough ago settles it.
     births = [p["born"]] if p["born"] else [c["born"] for c in children if c["born"]]
+    # A child who died that long ago settles it too.
+    if not births:
+        births = [c["died"] for c in children if c["died"]]
     return not births or min(int(b.strip("~")[:4]) for b in births) > year - 110
 
 
