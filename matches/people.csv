@@ -30,32 +30,47 @@ K87P-RSD,Q314333,John Paul Jones,,M,1747-07-06,1792-07-18,K4F7-TKP,LKQN-DVN,"Bir
 K4F7-TKP,Q142865371,John Paul,,M,1700-07-19,1767-10-24,,,Father of K87P-RSD on FamilySearch
 LKQN-DVN,Q142865374,Jean Duff,,F,1710,~1803,,,"Mother of K87P-RSD on FamilySearch, also as Jean McDuff"
 LWR2-XBD,Q379673,Kit Carson,,M,1809-12-24,1868-05-23,LBV4-B9Z,LZ8T-JDR,"Birth, death and both parents match English Wikipedia"
-LBV4-B9Z,,Lindsey Carson,,M,1754-08-01,1818-09-04,,,Father of LWR2-XBD on FamilySearch
-LZ8T-JDR,,Rebecca Robinson,,F,1778-09-16,,,,Mother of LWR2-XBD on FamilySearch; FamilySearch has her death only as after 1860
+LBV4-B9Z,Q142865507,Lindsey Carson,,M,1754-08-01,1818-09-04,,,Father of LWR2-XBD on FamilySearch
+LZ8T-JDR,Q142865509,Rebecca Robinson,,F,1778-09-16,,,,Mother of LWR2-XBD on FamilySearch; FamilySearch has her death only as after 1860
 LHHB-N55,Q1937978,William Wrigley Jr.,,M,1861-09-30,1932-01-26,LCX1-NLD,LHFN-YDZ,"Birth, death and both parents match English Wikipedia"
-LCX1-NLD,,William Mills Wrigley Sr.,,M,1833-11-07,1909-10-27,,,Father of LHHB-N55 on FamilySearch
-LHFN-YDZ,,Mary Ann Ladley,,F,1838-12-05,1930-07-09,,,Mother of LHHB-N55 on FamilySearch
+LCX1-NLD,Q142865512,William Mills Wrigley Sr.,,M,1833-11-07,1909-10-27,,,Father of LHHB-N55 on FamilySearch
+LHFN-YDZ,Q142865513,Mary Ann Ladley,,F,1838-12-05,1930-07-09,,,Mother of LHHB-N55 on FamilySearch
 KZH9-5NQ,Q1346246,Johnny Ringo,,M,1850-05-03,1882-07-13,LZTG-LVG,LZTG-L6Q,"Birth, death and both parents match English Wikipedia"
-LZTG-LVG,,Martin Ringo,,M,1819-10-01,1864-07-30,,,Father of KZH9-5NQ on FamilySearch
-LZTG-L6Q,,Mary Ann Peters,,F,1826-11-13,1876-07-16,,,Mother of KZH9-5NQ on FamilySearch
+LZTG-LVG,Q142865514,Martin Ringo,,M,1819-10-01,1864-07-30,,,Father of KZH9-5NQ on FamilySearch
+LZTG-L6Q,Q142865516,Mary Ann Peters,,F,1826-11-13,1876-07-16,,,Mother of KZH9-5NQ on FamilySearch
 LHKZ-W2D,Q2330543,Sam Bass,,M,1851-07-21,1878-07-21,LHKZ-WL9,LHKZ-WLX,"Birth, death and both parents match English Wikipedia"
-LHKZ-WL9,,Daniel Bass,,M,1821-05-03,1864-02-20,,,Father of LHKZ-W2D on FamilySearch
-LHKZ-WLX,,Elizabeth Jane Sheeks,,F,1821-12-17,1861-06-03,,,Mother of LHKZ-W2D on FamilySearch
+LHKZ-WL9,Q142865518,Daniel Bass,,M,1821-05-03,1864-02-20,,,Father of LHKZ-W2D on FamilySearch
+LHKZ-WLX,Q142865519,Elizabeth Jane Sheeks,,F,1821-12-17,1861-06-03,,,Mother of LHKZ-W2D on FamilySearch
 L5KX-XZ2,Q321573,Nile Kinnick,,M,1918-07-09,1943-06-02,L6PK-235,L5KZ-67Q,"Birth, death and father match English Wikipedia; mother from FamilySearch"
-L6PK-235,,Nile Clarke Kinnick Sr.,,M,1893-04-03,1989-07-27,,,Father of L5KX-XZ2 on FamilySearch
-L5KZ-67Q,,Frances Ada Clarke,,F,1894-07-03,1966,,,Mother of L5KX-XZ2 on FamilySearch
+L6PK-235,Q142865521,Nile Clarke Kinnick Sr.,,M,1893-04-03,1989-07-27,,,Father of L5KX-XZ2 on FamilySearch
+L5KZ-67Q,Q142865523,Frances Ada Clarke,,F,1894-07-03,1966,,,Mother of L5KX-XZ2 on FamilySearch
 MBS2-P38,Q692632,Terry Kath,,M,1946-01-31,1978-01-23,LVP8-8ZG,LKK8-96J,"Birth, death and both parents match English Wikipedia"
-LVP8-8ZG,,Raymond Elmer Kath,,M,1912-12-19,2003-05-07,,,Father of MBS2-P38 on FamilySearch
-LKK8-96J,,Evelyn Meline Haugen,,F,1916-01-27,1982-04-24,,,Mother of MBS2-P38 on FamilySearch
+LVP8-8ZG,Q142865525,Raymond Elmer Kath,,M,1912-12-19,2003-05-07,,,Father of MBS2-P38 on FamilySearch
+LKK8-96J,Q142865528,Evelyn Meline Haugen,,F,1916-01-27,1982-04-24,,,Mother of MBS2-P38 on FamilySearch
 L6TR-8RZ,Q55398,Bernadette Soubirous,,F,1844-01-07,1879-04-16,LYZ9-HL4,MMWZ-K86,"Birth, death and both parents match English Wikipedia"
-LYZ9-HL4,,François Soubirous,,M,1807-07-07,1871-03-04,,,Father of L6TR-8RZ on FamilySearch
-MMWZ-K86,,Louise Casterot,,F,1825-09-28,1866-12-08,,,Mother of L6TR-8RZ on FamilySearch
+LYZ9-HL4,Q142865531,François Soubirous,,M,1807-07-07,1871-03-04,,,Father of L6TR-8RZ on FamilySearch
+MMWZ-K86,Q142865533,Louise Casterot,,F,1825-09-28,1866-12-08,,,Mother of L6TR-8RZ on FamilySearch
 G5FF-P7G,Q207660,Claude Joseph Rouget de Lisle,,M,1760-05-10,1836-06-26,LH7M-V61,LH7M-VC5,"Birth, death and both parents match English Wikipedia"
-LH7M-V61,,Claude Ignace Rouget,,M,1735-04-05,1792,,,"Father of G5FF-P7G on FamilySearch; day of death differs between FamilySearch and Wikipedia, so year only"
-LH7M-VC5,,Jeanne Madeleine Gaillande,,F,1734,1811-03-20,,,"Mother of G5FF-P7G on FamilySearch; day of birth differs between FamilySearch and Wikipedia, so year only"
+LH7M-V61,Q142865537,Claude Ignace Rouget,,M,1735-04-05,1792,,,"Father of G5FF-P7G on FamilySearch; day of death differs between FamilySearch and Wikipedia, so year only"
+LH7M-VC5,Q142865538,Jeanne Madeleine Gaillande,,F,1734,1811-03-20,,,"Mother of G5FF-P7G on FamilySearch; day of birth differs between FamilySearch and Wikipedia, so year only"
 LH3B-SXG,Q313027,Jean Anthelme Brillat-Savarin,,M,1755-04-01,1826-02-02,P952-ZPS,P952-SFY,"Birth, death and both parents match English Wikipedia"
-P952-ZPS,,Marc-Anthelme Brillat-Savarin,,M,1730-03-30,1790-05-07,,,Father of LH3B-SXG on FamilySearch
-P952-SFY,,Claudine-Aurore Récamier,,F,,1802-01-05,,,Mother of LH3B-SXG on FamilySearch
+P952-ZPS,Q142865539,Marc-Anthelme Brillat-Savarin,,M,1730-03-30,1790-05-07,,,Father of LH3B-SXG on FamilySearch
+P952-SFY,Q142865540,Claudine-Aurore Récamier,,F,,1802-01-05,,,Mother of LH3B-SXG on FamilySearch
 LZV6-YBL,Q93182,Louis Braille,,M,1809-01-04,1852-01-06,LCCH-1Q3,LCCH-17C,"Birth, death and both parents match English Wikipedia"
-LCCH-1Q3,,Simon René Braille,,M,1764-09-06,1831-05-31,,,Father of LZV6-YBL on FamilySearch
-LCCH-17C,,Monique Baron,,F,1769-08-02,1854-07-29,,,Mother of LZV6-YBL on FamilySearch
+LCCH-1Q3,Q142865542,Simon René Braille,,M,1764-09-06,1831-05-31,,,Father of LZV6-YBL on FamilySearch
+LCCH-17C,Q142865543,Monique Baron,,F,1769-08-02,1854-07-29,,,Mother of LZV6-YBL on FamilySearch
+KPQ4-RWX,Q517066,André Bessette,,M,1845-08-09,1937-01-06,L7GB-WX6,KFKK-VNS,"Birth, death and both parents match English Wikipedia; born Alfred Bessette"
+L7GB-WX6,,Isaac Valentin Bessette,,M,1807-02-13,1855-02-20,,,Father of KPQ4-RWX on FamilySearch
+KFKK-VNS,,Clotilde Foisy,,F,1814-01-08,1857-11-20,,,Mother of KPQ4-RWX on FamilySearch
+L4WZ-P36,Q2392492,Émile Nelligan,,M,1879-12-24,1941-11-18,L4WZ-G93,L4WZ-L1Q,"Birth, death and both parents match English Wikipedia"
+L4WZ-G93,,David Nelligan,,M,1848-07-11,1924-07-11,,,Father of L4WZ-P36 on FamilySearch
+L4WZ-L1Q,,Marie Émilie Amanda Hudon,,F,1856-05-04,1913-12-06,,,Mother of L4WZ-P36 on FamilySearch
+MZ75-M5R,Q365124,Horatio Gates,,M,1727-07-26,1806-04-10,K2TB-Z71,LJB5-JX2,"Birth, death and both parents match English Wikipedia (his parents of record)"
+K2TB-Z71,,Robert Gates,,M,1697-10-14,1767-03-21,,,Father of MZ75-M5R on FamilySearch
+LJB5-JX2,,Dorothea Parker,,F,1700,1768,,,Mother of MZ75-M5R on FamilySearch
+MMFD-D42,Q1648099,Samuel Hopkins,,M,1753-04-19,1819-09-16,LKM3-S5F,P6J3-KZ2,"Death and both parents match English Wikipedia; it has his birth as 9 April 1753, not 19"
+LKM3-S5F,,Samuel Hopkins,,M,1725,1796-12-13,,,Father of MMFD-D42 on FamilySearch
+P6J3-KZ2,,Isabella Elisabeth Taylor,,F,1725-06-26,1786,,,Mother of MMFD-D42 on FamilySearch
+GLD2-586,Q132682,Modest Mussorgsky,,M,1839-03-09,1881-03-28,KHQ6-5BH,K83G-Z66,Birth and death match Wikidata (one Old Style and one New Style); mother matches English Wikipedia; father from FamilySearch and the patronymic
+KHQ6-5BH,,Pyotr Alekseyevich Mussorgsky,,M,~1807,1853,,,Father of GLD2-586 on FamilySearch
+K83G-Z66,,Yulia Ivanovna Chirikova,,F,~1811,1865-03,,,Mother of GLD2-586 on FamilySearch
