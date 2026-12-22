@@ -1,0 +1,149 @@
+"""Write QuickStatements for the confirmed FamilySearch matches in matches/people.csv.
+
+Each run compares the matches with live Wikidata and writes only what is still missing:
+  - the FamilySearch ID on a matched person's item;
+  - a new item for a parent who has none, linked to the child (P40);
+  - the child's father or mother link, once the parent's item exists.
+A new parent's QID is unknown until the batch has run, and QuickStatements' LAST is not
+reliable as a value, so that last link comes in the build after the one that creates them.
+
+Existing statements are never removed or replaced. Anything that disagrees goes in the
+"to check" list instead. People who may be living are never created.
+"""
+import collections, csv, datetime, json, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build import OUT, sparql
+
+MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
+SEX = {"M": "Q6581097", "F": "Q6581072"}
+FSID = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{3,4}")
+DATE = re.compile(r"~?\d{4}(-\d\d(-\d\d)?)?")
+
+
+def read_matches(path=MATCHES):
+    people = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            assert FSID.fullmatch(r["fsid"]) and r["fsid"] not in people, f"bad or repeated fsid: {r}"
+            assert not r["qid"] or re.fullmatch(r"Q\d+", r["qid"]), f"bad qid: {r}"
+            assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"], f"bad row: {r}"
+            assert all(not r[k] or DATE.fullmatch(r[k]) for k in ("born", "died")), f"bad date: {r}"
+            people[r["fsid"]] = r
+    for r in people.values():
+        for k, sex in (("father", "M"), ("mother", "F")):
+            assert not r[k] or people[r[k]]["sex"] == sex, f"wrong sex for {k} of {r['fsid']}"
+    return people
+
+
+def read_wikidata(people):
+    """({fsid: items holding it}, {item: {property: values}})"""
+    holders = collections.defaultdict(set)
+    ids = " ".join(f'"{f}"' for f in people)
+    for r in sparql(f"SELECT ?x ?id WHERE {{ VALUES ?id {{ {ids} }} ?x wdt:P2889 ?id }}"):
+        holders[r["id"]].add(r["x"].rsplit("/", 1)[1])
+    items = {p["qid"] for p in people.values() if p["qid"]} | {q for s in holders.values() for q in s}
+    facts = collections.defaultdict(lambda: collections.defaultdict(set))
+    if items:
+        for r in sparql(f"""SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {" ".join("wd:" + q for q in sorted(items))} }}
+                VALUES ?p {{ wdt:P2889 wdt:P22 wdt:P25 wdt:P40 }} ?x ?p ?v }}"""):
+            facts[r["x"].rsplit("/", 1)[1]][r["p"].rsplit("/", 1)[1]].add(r["v"].rsplit("/", 1)[-1])
+    return holders, facts
+
+
+def may_be_living(p, year):
+    return not p["died"] and (not p["born"] or int(p["born"].strip("~")[:4]) > year - 110)
+
+
+def date(prop, value, source):
+    parts = value.strip("~").split("-")
+    y, m, d = parts + ["00"] * (3 - len(parts))
+    circa = ["P1480", "Q5727902"] if value.startswith("~") else []
+    return ["LAST", prop, f"+{y}-{m}-{d}T00:00:00Z/{8 + len(parts)}"] + circa + source
+
+
+def make(people, holders, facts, year):
+    lines, check, qid = [], [], {}
+    matched = {p["qid"]: f for f, p in people.items() if p["qid"]}
+    for f, p in people.items():
+        if p["qid"]:
+            qid[f] = p["qid"]
+        else:
+            # An item matched to somebody else holds this ID by mistake; it is not this person.
+            found = sorted(q for q in holders.get(f, ()) if q not in matched)
+            if len(found) == 1:
+                qid[f] = found[0]
+            elif found:
+                qid[f] = None
+                check.append(f"{p['name']} ({f}) is on several items: {', '.join(found)}. Nothing written.")
+
+    for f, q in qid.items():
+        if not q:
+            continue
+        have = facts[q]["P2889"] if q in facts else set()
+        if f not in have:
+            lines.append([q, "P2889", f'"{f}"'])
+        for other in sorted(have - {f}):
+            whose = f", which belongs to {people[other]['name']}" if other in people else ""
+            check.append(f"{people[f]['name']} ({q}) has the FamilySearch ID {other}{whose}; the match is {f}.")
+
+    children = collections.defaultdict(list)
+    for f, p in people.items():
+        for role, prop in (("father", "P22"), ("mother", "P25")):
+            parent = p[role]
+            if not parent or not qid.get(f):
+                continue
+            child, now = qid[f], facts[qid[f]][prop]
+            if parent not in qid:
+                if now:
+                    check.append(f"{p['name']} ({child}) already has a {role} ({', '.join(sorted(now))}). "
+                                 f"{people[parent]['name']} ({parent}) not created.")
+                else:
+                    children[parent].append(f)
+            elif qid[parent]:
+                if not now:
+                    lines.append([child, prop, qid[parent], "S2889", f'"{f}"'])
+                elif qid[parent] not in now:
+                    check.append(f"{p['name']} ({child}) has a different {role}: {', '.join(sorted(now))}, "
+                                 f"not {qid[parent]}.")
+                    continue
+                if child not in facts[qid[parent]]["P40"]:
+                    lines.append([qid[parent], "P40", child, "S2889", f'"{parent}"'])
+
+    for parent, kids in children.items():
+        p = people[parent]
+        if may_be_living(p, year):
+            check.append(f"{p['name']} ({parent}) may be living. Not created.")
+            continue
+        src = ["S2889", f'"{parent}"']
+        years = "–".join(v.strip("~")[:4] for v in (p["born"], p["died"]) if v)
+        lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"']]
+        if p["name_hu"]:
+            lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
+        lines += [["LAST", "Den", f'"{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
+                                  + (f' ({years})"' if years else '"')],
+                  ["LAST", "P31", "Q5"], ["LAST", "P21", SEX[p["sex"]]] + src]
+        for prop, value in (("P569", p["born"]), ("P570", p["died"])):
+            if value:
+                lines.append(date(prop, value, src))
+        lines.append(["LAST", "P2889", f'"{parent}"'])
+        lines += [["LAST", "P40", qid[k]] + src for k in kids]
+    return lines, check
+
+
+def main():
+    people = read_matches()
+    today = datetime.datetime.now(datetime.timezone.utc)
+    lines, check = make(people, *read_wikidata(people), today.year)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "quickstatements.txt").write_text("".join("\t".join(l) + "\n" for l in lines), encoding="utf-8")
+    (OUT / "quickstatements.json").write_text(json.dumps({
+        "updated": today.isoformat(timespec="minutes"), "matches": sum(1 for p in people.values() if p["qid"]),
+        "lines": len(lines), "created": lines.count(["CREATE"]), "check": check}, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(lines)} QuickStatements lines, {lines.count(['CREATE'])} new items, {len(check)} to check")
+    for c in check:
+        print("  check:", c)
+
+
+if __name__ == "__main__":
+    main()

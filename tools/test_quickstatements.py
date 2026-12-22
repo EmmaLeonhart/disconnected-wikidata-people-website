@@ -1,0 +1,66 @@
+import collections, sys, pathlib, unittest
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from quickstatements import make, read_matches
+
+
+def person(fsid, qid="", sex="M", born="1850", died="1900", father="", mother=""):
+    return fsid, dict(fsid=fsid, qid=qid, name=fsid, name_hu="", sex=sex, born=born, died=died,
+                      father=father, mother=mother)
+
+
+def run(rows, holders=None, facts=None):
+    f = collections.defaultdict(lambda: collections.defaultdict(set))
+    for q, props in (facts or {}).items():
+        for p, v in props.items():
+            f[q][p] = set(v)
+    return make(dict(rows), holders or {}, f, 2026)
+
+
+CHILD, DAD = person("KID1-AAA", "Q1", father="DAD1-AAA"), person("DAD1-AAA")
+
+
+class Test(unittest.TestCase):
+    def test_first_round_creates_parent_without_last_as_a_value(self):
+        lines, check = run([CHILD, DAD])
+        self.assertIn(["Q1", "P2889", '"KID1-AAA"'], lines)
+        self.assertEqual(lines.count(["CREATE"]), 1)
+        self.assertIn(["LAST", "P40", "Q1", "S2889", '"DAD1-AAA"'], lines)
+        self.assertFalse([l for l in lines if "LAST" in l[1:]])
+        self.assertEqual(check, [])
+
+    def test_second_round_links_child_only(self):
+        lines, _ = run([CHILD, DAD], {"DAD1-AAA": {"Q2"}},
+                       {"Q1": {"P2889": ["KID1-AAA"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]}})
+        self.assertEqual(lines, [["Q1", "P22", "Q2", "S2889", '"KID1-AAA"']])
+
+    def test_nothing_left_when_done(self):
+        lines, check = run([CHILD, DAD], {"DAD1-AAA": {"Q2"}},
+                           {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q2"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]}})
+        self.assertEqual((lines, check), ([], []))
+
+    def test_parent_id_on_the_childs_item_is_not_the_parent(self):
+        lines, check = run([CHILD, DAD], {"DAD1-AAA": {"Q1"}}, {"Q1": {"P2889": ["DAD1-AAA"]}})
+        self.assertIn(["CREATE"], lines)
+        self.assertEqual(len(check), 1)
+
+    def test_existing_parent_is_left_alone(self):
+        lines, check = run([CHILD, DAD], {}, {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q9"]}})
+        self.assertEqual(lines, [])
+        self.assertEqual(len(check), 1)
+
+    def test_possibly_living_parent_is_not_created(self):
+        lines, check = run([CHILD, person("DAD1-AAA", born="1940", died="")])
+        self.assertNotIn(["CREATE"], lines)
+        self.assertEqual(len(check), 1)
+
+    def test_shared_parent_created_once(self):
+        lines, _ = run([CHILD, person("KID2-AAA", "Q3", father="DAD1-AAA"), DAD])
+        self.assertEqual(lines.count(["CREATE"]), 1)
+        self.assertEqual(sum(l[:2] == ["LAST", "P40"] for l in lines), 2)
+
+    def test_real_file_is_valid(self):
+        read_matches()
+
+
+if __name__ == "__main__":
+    unittest.main()

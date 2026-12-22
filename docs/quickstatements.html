@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickStatements: Disconnected Wikidata people</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { line-height: 1.2; }
+textarea { width: 100%; height: 26rem; box-sizing: border-box; font: 13px/1.5 ui-monospace, monospace; white-space: pre; tab-size: 4; }
+button { font: inherit; padding: .4rem .9rem; }
+</style>
+</head>
+<body>
+<p><a href="./">Back to the list</a></p>
+<h1>QuickStatements for Wikidata</h1>
+<p>People from the list who were found on FamilySearch: their FamilySearch IDs and their parents.
+Each daily build leaves out whatever is already on Wikidata. New parents are created first; the child's
+link to them comes in the next build.</p>
+<p>Run each build's batch once only. Running it twice creates the parents twice.</p>
+<p id="status" role="status">Loading…</p>
+<p><button id="copy" hidden>Copy the batch</button> <a href="https://quickstatements.toolforge.org/#/batch">Open QuickStatements</a></p>
+<textarea id="batch" readonly aria-label="QuickStatements batch"></textarea>
+<div id="check"></div>
+<script>
+const $ = id => document.getElementById(id);
+const get = async f => { const r = await fetch('data/' + f); if (!r.ok) throw new Error(f + ': ' + r.status); return r; };
+(async () => {
+  try {
+    const info = await (await get('quickstatements.json')).json();
+    $('batch').value = await (await get('quickstatements.txt')).text();
+    $('status').textContent = `${info.matches} people matched. ${info.lines} lines waiting, creating ${info.created} new items. ` +
+      `Compared with Wikidata ${new Date(info.updated).toLocaleString()}.`;
+    $('copy').hidden = !info.lines;
+    $('copy').onclick = async () => { await navigator.clipboard.writeText($('batch').value); $('copy').textContent = 'Copied'; };
+    if (info.check.length) {
+      const h = document.createElement('h2'), ul = document.createElement('ul');
+      h.textContent = 'To check by hand';
+      for (const c of info.check) { const li = document.createElement('li'); li.textContent = c; ul.append(li); }
+      $('check').append(h, ul);
+    }
+  } catch (e) { $('status').textContent = 'The batch could not be loaded (' + e.message + ').'; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+fsid,qid,name,name_hu,sex,born,died,father,mother,evidence
+GM8F-P4D,Q175759,Patti Page,,F,1927-11-08,2013-01-01,LZV8-3SV,LZV8-38B,"Birth, death and three husbands match English Wikipedia"
+LZV8-3SV,,Benjamin Adolphus Fowler,,M,1889-03-24,1963-04-03,,,"Father of GM8F-P4D on FamilySearch; Wikipedia names him B. A. Fowler"
+LZV8-38B,,Maggie Malvina Wright,,F,1890-02-19,1982-12,,,"Mother of GM8F-P4D on FamilySearch; Wikipedia names her Margaret"
+KNXD-X8P,Q5481273,Francis Henry Keefer,,M,1860-07-24,1928-12-04,KG9B-5M2,L4TP-YQY,"Birth, death and both parents match English Wikipedia"
+KG9B-5M2,,James Keefer,,M,1815-03-14,1873-08-28,,,"Father of KNXD-X8P on FamilySearch and Wikipedia"
+L4TP-YQY,,Maria Cook,,F,~1818,1877,,,"Mother of KNXD-X8P on FamilySearch and Wikipedia"
+K4NC-NNF,Q6100181,Iván Skerlecz,,M,1873-07-31,1951-01-22,K4NM-H56,LBV2-VWR,"Both parents and their years match English Wikipedia; its birth and death dates are 11 and 10 days earlier"
+K4NM-H56,,Károly Skerlecz,Skerlecz Károly,M,1836-11-12,1901-04-21,,,"Father of K4NC-NNF on FamilySearch and Wikipedia"
+LBV2-VWR,,Sarolta Hrabovszky,Hrabovszky Karolina Sarolta,F,1850-08-13,1931-12-20,,,"Mother of K4NC-NNF on FamilySearch and Wikipedia"
