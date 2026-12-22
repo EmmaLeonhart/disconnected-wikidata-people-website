@@ -168,3 +168,33 @@ PMJZ-93W,Q142866199,Barbe Misson,,F,1660,1714,,,"Mother of LHWQ-BSP on FamilySea
 GLB2-3BX,Q226072,Hugo Steinhaus,,M,1887-01-14,1972-02-25,GLBK-2LY,GLB2-4PJ,"Dates and both parents match English Wikipedia; FamilySearch has him twice more, without parents"
 GLBK-2LY,Q142866200,Bogusław Steinhaus,,M,,,,,Father of GLB2-3BX on FamilySearch
 GLB2-4PJ,Q142866201,Ewelina Lipschitz,,F,,,,,"Mother of GLB2-3BX on FamilySearch, as Eva; name from Wikipedia"
+M8FS-KRM,Q44200,Billy the Kid,,M,1859,1881-07-14,,LJJL-LGJ,"ID already on Wikidata; dates match. Mother matches English Wikipedia; FamilySearch gives Levi Bonney as father, Wikipedia Patrick McCarty, so no father here"
+LJJL-LGJ,Q142866348,Catherine Devine,,F,1829,1874-09-16,,,Mother of M8FS-KRM on FamilySearch
+9Z4Q-TN1,Q1331815,Ellen Gates Starr,,F,1859-03-19,1940-02-10,8VZ2-1CJ,9MPG-YKX,ID already on Wikidata; dates match. Both parents match English Wikipedia
+8VZ2-1CJ,Q142866349,Caleb Allen Starr,,M,1822-03-03,1915-05-26,,,Father of 9Z4Q-TN1 on FamilySearch
+9MPG-YKX,Q142866351,Susan Gates Childs,,F,1821-08-10,1900-04-21,,,Mother of 9Z4Q-TN1 on FamilySearch
+KZMV-C52,Q1680704,James L. Kraft,,M,1874-12-11,1953-02-16,LC8M-8VF,LC8M-8X7,ID already on Wikidata; dates match. Both parents match English Wikipedia
+LC8M-8VF,Q142866352,George Franklin Krafft,,M,1842-10-28,1914-06-19,,,Father of KZMV-C52 on FamilySearch
+LC8M-8X7,Q142866353,Minerva Alice Tripp,,F,1848-08-26,1933-02-24,,,Mother of KZMV-C52 on FamilySearch
+MQND-TWX,Q885969,Thomas Burke,,M,1747,1783-12-02,9NT6-F8L,KZTT-XP6,ID already on Wikidata; dates match. Parents from FamilySearch only; NCpedia and Wikipedia do not name them
+9NT6-F8L,Q142866354,Ulrick J. Cannon Bourke,,M,~1723,1772,,,Father of MQND-TWX on FamilySearch
+KZTT-XP6,Q142866356,Letitia Ould,,F,1723,1773,,,Mother of MQND-TWX on FamilySearch
+M5S2-FDS,Q718571,Joseph-Adolphe Chapleau,,M,1840-11-09,1898-06-13,278L-C18,MJ2L-7YW,ID already on Wikidata; dates match. Both parents match the Dictionary of Canadian Biography
+278L-C18,Q142866357,Pierre Chapleau,,M,1811-04-17,1888-06-01,,,"Father of M5S2-FDS on FamilySearch, as Pierre Chapelau; name from the Dictionary of Canadian Biography"
+MJ2L-7YW,Q142866358,Marie Zoé Sigouin,,F,1811-09-16,1879-03-22,,,Mother of M5S2-FDS on FamilySearch
+GQRN-DG5,Q4470056,Harriette Wilson,,F,1786-02-22,1845-03-10,PZXP-XXK,PZXP-HJP,ID already on Wikidata; dates match. Both parents match English Wikipedia
+PZXP-XXK,Q75271940,John James Dubochet,,M,,,,,Father of GQRN-DG5 on FamilySearch; same daughter Sophia as Q75271940
+PZXP-HJP,Q142866359,Amelia Cook,,F,,,,,Mother of GQRN-DG5 on FamilySearch
+LHGS-N4W,Q1966788,Nathaniel Hale Pryor,,M,1772,1831-06,GPN8-8XP,KG3H-31Q,ID already on Wikidata; dates match. Both parents match English Wikipedia
+GPN8-8XP,Q142866360,John Pryor,,M,~1750,1791-07,,,"Father of LHGS-N4W on FamilySearch, as John Alexander Armstrong Pryor"
+KG3H-31Q,Q142866363,Nancy Floyd,,F,~1750,1791,,,Mother of LHGS-N4W on FamilySearch
+LC72-RF7,Q8009260,William Foster Nye,,M,1824-05-20,1910-08-12,LCVH-PRP,LCVH-PB1,ID already on Wikidata; dates match. Both parents match English Wikipedia
+LCVH-PRP,Q142866364,Ebenezer Nye,,M,1799-06-08,1891-08-07,,,Father of LC72-RF7 on FamilySearch
+LCVH-PB1,Q142866370,Syrena Dimmick,,F,1801,1872-09-20,,,Mother of LC72-RF7 on FamilySearch
+LCVV-LHR,Q61698690,Simon Addis,,M,1745-12,1834-06-23,LZFD-FYS,LCV2-56K,ID already on Wikidata; dates match. Parents from FamilySearch only
+LZFD-FYS,Q142866373,Richard Walton Addis,,M,1714,1749-09-14,,,Father of LCVV-LHR on FamilySearch
+LCV2-56K,Q142866374,Susannah Maria Wyckoff,,F,~1707,1747-08-07,,,Mother of LCVV-LHR on FamilySearch
+LQR6-299,Q111817975,Zebulon Ketcham,,M,1740-10-11,1823-02-02,LZFV-MJM,LZFV-MJ6,ID already on Wikidata; dates match. Parents from FamilySearch
+LZFV-MJM,Q131584754,Joshua Ketcham,,M,1716,1787-01-16,,,"Father of LQR6-299 on FamilySearch; same father David, children David and Phoebe and wife as Q131584754"
+LZFV-MJ6,Q131584775,Jerusha Whitman,,F,1716,1808,,,Mother of LQR6-299 on FamilySearch; same father Zebulon Whitman and husband as Q131584775
+KZ18-L5R,Q50014057,Sophia Dubochet,,F,1794,1875,PZXP-XXK,PZXP-HJP,Sister of GQRN-DG5 on FamilySearch; years and husband's title match Q50014057
