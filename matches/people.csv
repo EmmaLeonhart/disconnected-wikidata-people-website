@@ -108,3 +108,33 @@ LHKR-ZGL,Q328725,Thomas Cook,,M,1808-11-22,1892-07-18,9ZCD-NJ7,9ZCD-NJG,"Birth, 
 9ZCD-NJ7,Q142865842,John Cook,,M,1785,1812,,,Father of LHKR-ZGL on FamilySearch
 9ZCD-NJG,Q142865843,Elizabeth Perkins,,F,1790,1854,,,Mother of LHKR-ZGL on FamilySearch
 MFVP-FDN,Q6721409,Mabel Beardsley,,F,1871-08-24,1916-05-08,KCW2-LQ2,KCNY-S3Z,Sister of KZWF-VD8 on FamilySearch and English Wikipedia; years match
+99QY-BFD,Q12998,Georges Lemaître,,M,1894-07-17,1966-06-20,KLBM-BNK,GDZ9-GVG,ID was already on Wikidata; dates match
+KLBM-BNK,Q142865882,Joseph Lemaître,,M,1867-03-10,1942-11-07,,,Father of 99QY-BFD on FamilySearch
+GDZ9-GVG,Q142865883,Marguerite Lannoy,,F,1869-04-09,1956-03-25,,,Mother of 99QY-BFD on FamilySearch
+LCYM-ZXW,Q1666382,Joseph Hewes,,M,1730-06-28,1779-11-10,K48T-JVH,L4SY-Z9S,ID was already on Wikidata; dates match
+K48T-JVH,Q142865884,Aaron Hewes,,M,~1700,1753-07-17,,,Father of LCYM-ZXW on FamilySearch; round birth year
+L4SY-Z9S,Q142865885,Providence Worth,,F,1704-06-16,1788-09-19,,,Mother of LCYM-ZXW on FamilySearch
+2C1M-BN9,Q25328,Antoni Gaudí,,M,1852-06-25,1926-06-10,2C1M-1K8,2C1M-124,ID was already on Wikidata; dates match
+2C1M-1K8,Q142865886,Francesc Gaudí Serra,,M,1813,1906-10-23,,,Father of 2C1M-BN9 on FamilySearch
+2C1M-124,Q142865887,Antònia Cornet i Bertran,,F,,1876,,,"Mother of 2C1M-BN9 on FamilySearch; its search list says born 1813, its profile 21 October 1826, so no birth date recorded"
+9SMN-QYG,Q42247,Sully Prudhomme,,M,1839-03-16,1907-09-07,GPHX-V33,9JX1-6B7,ID was already on Wikidata; dates match; born René François Armand Prudhomme
+GPHX-V33,Q142865888,René François Prudhomme,,M,1797-02-12,1841-06-07,,,Father of 9SMN-QYG on FamilySearch
+9JX1-6B7,Q142865889,Jeanne Clothilde Caillat,,F,1800-05-12,1870-01-09,,,Mother of 9SMN-QYG on FamilySearch
+KPH7-5SP,Q230491,Mary Anning,,F,1799-05-21,1847-03-09,KPH7-G7G,KPH7-LDL,ID was already on Wikidata; dates match; both parents match English Wikipedia
+KPH7-G7G,Q142865890,Richard Anning,,M,1766,1810-11,,,Father of KPH7-5SP on FamilySearch
+KPH7-LDL,Q142865891,Mary Moore,,F,1764,1842-10,,,Mother of KPH7-5SP on FamilySearch
+KV5M-NHY,Q229480,Willa Cather,,F,1873-12-07,1947-04-24,2X9B-4PJ,2X9B-4X8,ID was already on Wikidata; dates match; both parents match English Wikipedia
+2X9B-4PJ,Q142865892,Charles Fectigue Cather,,M,1848-08-08,1928-03-03,,,Father of KV5M-NHY on FamilySearch
+2X9B-4X8,Q142865893,Mary Virginia Boak,,F,1850,1931-09,,,Mother of KV5M-NHY on FamilySearch
+KZB3-432,Q110073,William Giauque,,M,1895-05-12,1982-03-28,L28Q-1GS,KJ88-YXD,ID was already on Wikidata; dates match
+L28Q-1GS,Q142865894,William Tecumseh Sherman Giauque,,M,1863-08-27,1908-05-15,,,Father of KZB3-432 on FamilySearch
+KJ88-YXD,Q142865896,Isabella Jane Duncan,,F,1865-12-19,1953-10-29,,,Mother of KZB3-432 on FamilySearch
+LBF2-WQB,Q237564,Edith Cavell,,F,1865-12-04,1915-10-12,LCJP-2T3,LH17-9Z2,ID was already on Wikidata; dates match; both parents match English Wikipedia
+LCJP-2T3,Q142865897,Frederick Cavell,,M,1824-08-10,1910-06-05,,,Father of LBF2-WQB on FamilySearch
+LH17-9Z2,Q142865898,Louisa Sophia Warming,,F,1835-07-06,1918-06-17,,,Mother of LBF2-WQB on FamilySearch
+LH39-XNY,Q4693080,Agnes Macphail,,F,1890-03-24,1954-02-13,LH39-GHJ,KZ24-B1G,ID was already on Wikidata; dates match
+LH39-GHJ,Q142865899,Dugald McPhail,,M,1864-11-04,1930-01-17,,,Father of LH39-XNY on FamilySearch
+KZ24-B1G,Q142865900,Henrietta Campbell,,F,1864-01-09,1937-09-24,,,Mother of LH39-XNY on FamilySearch
+9WQS-5SH,Q1317174,John Garand,,M,1888-01-01,1974-02-16,LKMF-NP7,LKMF-N22,ID was already on Wikidata; dates match
+LKMF-NP7,Q142865901,Jean Baptiste Garand,,M,1856-10-16,1924-01-10,,,Father of 9WQS-5SH on FamilySearch
+LKMF-N22,Q142865902,Marie Edwige Oligny,,F,1862-10-28,1896-09-12,,,Mother of 9WQS-5SH on FamilySearch
