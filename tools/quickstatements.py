@@ -91,8 +91,12 @@ def read_wikidata(people):
     return holders, facts
 
 
-def may_be_living(p, year):
-    return not p["died"] and (not p["born"] or int(p["born"].strip("~")[:4]) > year - 110)
+def may_be_living(p, year, children=()):
+    if p["died"]:
+        return False
+    # With no birth year of their own, a child born long enough ago settles it.
+    births = [p["born"]] if p["born"] else [c["born"] for c in children if c["born"]]
+    return not births or min(int(b.strip("~")[:4]) for b in births) > year - 110
 
 
 def date(prop, value, source):
@@ -152,7 +156,7 @@ def make(people, holders, facts, year):
 
     for parent, kids in children.items():
         p = people[parent]
-        if may_be_living(p, year):
+        if may_be_living(p, year, [people[k] for k in kids]):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
             continue
         src = ["S2889", f'"{parent}"']

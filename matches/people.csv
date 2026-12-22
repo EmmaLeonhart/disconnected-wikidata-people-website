@@ -60,17 +60,20 @@ LZV6-YBL,Q93182,Louis Braille,,M,1809-01-04,1852-01-06,LCCH-1Q3,LCCH-17C,"Birth,
 LCCH-1Q3,Q142865542,Simon René Braille,,M,1764-09-06,1831-05-31,,,Father of LZV6-YBL on FamilySearch
 LCCH-17C,Q142865543,Monique Baron,,F,1769-08-02,1854-07-29,,,Mother of LZV6-YBL on FamilySearch
 KPQ4-RWX,Q517066,André Bessette,,M,1845-08-09,1937-01-06,L7GB-WX6,KFKK-VNS,"Birth, death and both parents match English Wikipedia; born Alfred Bessette"
-L7GB-WX6,,Isaac Valentin Bessette,,M,1807-02-13,1855-02-20,,,Father of KPQ4-RWX on FamilySearch
-KFKK-VNS,,Clotilde Foisy,,F,1814-01-08,1857-11-20,,,Mother of KPQ4-RWX on FamilySearch
+L7GB-WX6,Q142865667,Isaac Valentin Bessette,,M,1807-02-13,1855-02-20,,,Father of KPQ4-RWX on FamilySearch
+KFKK-VNS,Q142865669,Clotilde Foisy,,F,1814-01-08,1857-11-20,,,Mother of KPQ4-RWX on FamilySearch
 L4WZ-P36,Q2392492,Émile Nelligan,,M,1879-12-24,1941-11-18,L4WZ-G93,L4WZ-L1Q,"Birth, death and both parents match English Wikipedia"
-L4WZ-G93,,David Nelligan,,M,1848-07-11,1924-07-11,,,Father of L4WZ-P36 on FamilySearch
-L4WZ-L1Q,,Marie Émilie Amanda Hudon,,F,1856-05-04,1913-12-06,,,Mother of L4WZ-P36 on FamilySearch
+L4WZ-G93,Q142865671,David Nelligan,,M,1848-07-11,1924-07-11,,,Father of L4WZ-P36 on FamilySearch
+L4WZ-L1Q,Q142865676,Marie Émilie Amanda Hudon,,F,1856-05-04,1913-12-06,,,Mother of L4WZ-P36 on FamilySearch
 MZ75-M5R,Q365124,Horatio Gates,,M,1727-07-26,1806-04-10,K2TB-Z71,LJB5-JX2,"Birth, death and both parents match English Wikipedia (his parents of record)"
-K2TB-Z71,,Robert Gates,,M,1697-10-14,1767-03-21,,,Father of MZ75-M5R on FamilySearch
-LJB5-JX2,,Dorothea Parker,,F,1700,1768,,,Mother of MZ75-M5R on FamilySearch
+K2TB-Z71,Q142865686,Robert Gates,,M,1697-10-14,1767-03-21,,,Father of MZ75-M5R on FamilySearch
+LJB5-JX2,Q142865688,Dorothea Parker,,F,1700,1768,,,Mother of MZ75-M5R on FamilySearch
 MMFD-D42,Q1648099,Samuel Hopkins,,M,1753-04-19,1819-09-16,LKM3-S5F,P6J3-KZ2,"Death and both parents match English Wikipedia; it has his birth as 9 April 1753, not 19"
-LKM3-S5F,,Samuel Hopkins,,M,1725,1796-12-13,,,Father of MMFD-D42 on FamilySearch
-P6J3-KZ2,,Isabella Elisabeth Taylor,,F,1725-06-26,1786,,,Mother of MMFD-D42 on FamilySearch
+LKM3-S5F,Q142865690,Samuel Hopkins,,M,1725,1796-12-13,,,Father of MMFD-D42 on FamilySearch
+P6J3-KZ2,Q142865692,Isabella Elisabeth Taylor,,F,1725-06-26,1786,,,Mother of MMFD-D42 on FamilySearch
 GLD2-586,Q132682,Modest Mussorgsky,,M,1839-03-09,1881-03-28,KHQ6-5BH,K83G-Z66,Birth and death match Wikidata (one Old Style and one New Style); mother matches English Wikipedia; father from FamilySearch and the patronymic
-KHQ6-5BH,,Pyotr Alekseyevich Mussorgsky,,M,~1807,1853,,,Father of GLD2-586 on FamilySearch
-K83G-Z66,,Yulia Ivanovna Chirikova,,F,~1811,1865-03,,,Mother of GLD2-586 on FamilySearch
+KHQ6-5BH,Q142865693,Pyotr Alekseyevich Mussorgsky,,M,~1807,1853,,,Father of GLD2-586 on FamilySearch
+K83G-Z66,Q142865696,Yulia Ivanovna Chirikova,,F,~1811,1865-03,,,Mother of GLD2-586 on FamilySearch
+GL2Q-745,Q983771,Marian Langiewicz,,M,1827-08-05,1887-05-12,PVSW-7RZ,PVSW-Z4G,"Birth and both parents match English Wikipedia and his baptism record (Krotoszyn, 23 August 1827)"
+PVSW-7RZ,,Wojciech Langiewicz,,M,,,,,"Built from the baptism record of GL2Q-745, which calls him Adalbertus (Latin for Wojciech)"
+PVSW-Z4G,,Eleonora Kluczewska,,F,,,,,Built from the baptism record of GL2Q-745

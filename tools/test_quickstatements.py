@@ -53,6 +53,14 @@ class Test(unittest.TestCase):
         self.assertNotIn(["CREATE"], lines)
         self.assertEqual(len(check), 1)
 
+    def test_undated_parent_of_someone_long_dead_is_created(self):
+        dad = person("DAD1-AAA", born="", died="")
+        lines, _ = run([person("KID1-AAA", "Q1", born="1827", father="DAD1-AAA"), dad])
+        self.assertIn(["CREATE"], lines)
+        lines, check = run([person("KID1-AAA", "Q1", born="1960", father="DAD1-AAA"), dad])
+        self.assertNotIn(["CREATE"], lines)
+        self.assertEqual(len(check), 1)
+
     def test_description_says_which_year_is_known(self):
         for born, died, words in (("1778", "", "(born 1778)"), ("", "1802-01-05", "(died 1802)"), ("1764", "1831", "(1764–1831)")):
             lines, _ = run([CHILD, person("DAD1-AAA", born=born, died=died)])
