@@ -66,6 +66,14 @@ class Test(unittest.TestCase):
             lines, _ = run([CHILD, person("DAD1-AAA", born=born, died=died)])
             self.assertIn(words, next(l[2] for l in lines if l[1:2] == ["Den"]))
 
+    def test_multi_language_label_is_the_english_one(self):
+        lines, _ = run([CHILD, DAD])
+        self.assertIn(["LAST", "Lmul", '"DAD1-AAA"'], lines)
+        for languages, wanted in ((["en"], True), (["en", "mul"], False), (["en", "fr"], False)):
+            facts = {"Q1": {"P2889": ["KID1-AAA"], "languages": languages, "Len": ["Ann Lee"]}}
+            lines, _ = run([person("KID1-AAA", "Q1")], {}, facts)
+            self.assertEqual(lines, [["Q1", "Lmul", '"Ann Lee"']] if wanted else [])
+
     def test_shared_parent_created_once(self):
         lines, _ = run([CHILD, person("KID2-AAA", "Q3", father="DAD1-AAA"), DAD])
         self.assertEqual(lines.count(["CREATE"]), 1)

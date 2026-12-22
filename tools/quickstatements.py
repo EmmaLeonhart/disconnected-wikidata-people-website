@@ -2,6 +2,7 @@
 
 Each run compares the matches with live Wikidata and writes only what is still missing:
   - the FamilySearch ID on a matched person's item;
+  - the multi-language label ("mul"), the same as the English one, on items labelled only in English;
   - a new item for a parent who has none, linked to the child (P40);
   - the child's father or mother link, once the parent's item exists.
 A new parent's QID is unknown until the batch has run (then it goes in the qid column), and QuickStatements' LAST is not
@@ -76,10 +77,13 @@ def read_wikidata(people):
         items |= {r["title"] for r in found["query"]["search"]}
     facts = collections.defaultdict(lambda: collections.defaultdict(set))
     for part in chunks(items, 50):
-        entities = api(action="wbgetentities", ids="|".join(part), props="claims")["entities"]
+        entities = api(action="wbgetentities", ids="|".join(part), props="claims|labels")["entities"]
         for q, e in entities.items():
             if "claims" not in e or e.get("id") != q:
                 raise RuntimeError(f"{q} is missing or was merged: update matches/people.csv")
+            for lang, label in e["labels"].items():
+                facts[q]["L" + lang].add(label["value"])
+                facts[q]["languages"].add(lang)
             for prop in ("P2889", "P22", "P25", "P40"):
                 for c in e["claims"].get(prop, []):
                     if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
@@ -128,6 +132,10 @@ def make(people, holders, facts, year):
         have = facts[q]["P2889"] if q in facts else set()
         if f not in have:
             lines.append([q, "P2889", f'"{f}"'])
+        # Items with names in other languages are left to the people who wrote those.
+        languages = facts[q]["languages"] if q in facts else set()
+        if "en" in languages and languages <= {"en", "hu"}:
+            lines.append([q, "Lmul", f'"{min(facts[q]["Len"])}"'])
         for other in sorted(have - {f}):
             whose = f", which belongs to {people[other]['name']}" if other in people else ""
             check.append(f"{people[f]['name']} ({q}) has the FamilySearch ID {other}{whose}; the match is {f}.")
@@ -163,7 +171,7 @@ def make(people, holders, facts, year):
         src = ["S2889", f'"{parent}"']
         born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
         years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
-        lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"']]
+        lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
         if p["name_hu"]:
             lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
         lines += [["LAST", "Den", f'"{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
