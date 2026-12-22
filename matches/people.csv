@@ -198,3 +198,27 @@ LQR6-299,Q111817975,Zebulon Ketcham,,M,1740-10-11,1823-02-02,LZFV-MJM,LZFV-MJ6,I
 LZFV-MJM,Q131584754,Joshua Ketcham,,M,1716,1787-01-16,,,"Father of LQR6-299 on FamilySearch; same father David, children David and Phoebe and wife as Q131584754"
 LZFV-MJ6,Q131584775,Jerusha Whitman,,F,1716,1808,,,Mother of LQR6-299 on FamilySearch; same father Zebulon Whitman and husband as Q131584775
 KZ18-L5R,Q50014057,Sophia Dubochet,,F,1794,1875,PZXP-XXK,PZXP-HJP,Sister of GQRN-DG5 on FamilySearch; years and husband's title match Q50014057
+9VGM-35X,Q334073,"George Brown, Baron George-Brown",,M,1914-09-02,1985-06-02,PD3K-NVJ,PD32-1X5,Dates and both parents match English Wikipedia
+PD3K-NVJ,Q142867104,George Brown,,M,1887-06-06,,,,Father of 9VGM-35X on FamilySearch
+PD32-1X5,Q142867106,Rosina Harriett Mason,,F,1892-07-13,1983-07-18,,,Mother of 9VGM-35X on FamilySearch
+M47V-7DH,Q2514387,"James Reid, Baron Reid",,M,1890-07-30,1975-03-29,9HYN-FZS,G1Q6-2Z5,Dates and both parents match English Wikipedia
+9HYN-FZS,Q142867107,James Reid,,M,1864,,,,Father of M47V-7DH on FamilySearch
+G1Q6-2Z5,Q142867108,Kate Scott,,F,1861,,,,Mother of M47V-7DH on FamilySearch
+G639-JS6,Q1627883,"Horace King, Baron Maybray-King",,M,1901-05-25,1986-09-03,G639-2HH,G639-JV5,ID already on Wikidata. Dates and both parents match English Wikipedia
+G639-2HH,Q142867109,John William King,,M,1874-04-17,1952-02,,,Father of G639-JS6 on FamilySearch
+G639-JV5,Q142867110,Margaret Ann Maybray,,F,1875-03-24,1964-11,,,Mother of G639-JS6 on FamilySearch
+PXP2-L9V,Q5200749,"Cyril Hamnett, Baron Hamnett",,M,1906,1980,PXPG-M9H,PXPL-BD9,"Years, father and trade union work match English Wikipedia; birth is 20 May on FamilySearch and 6 July on Wikidata"
+PXPG-M9H,Q142867115,James Henry Hamnett,,M,1877,,,,Father of PXP2-L9V on FamilySearch
+PXPL-BD9,Q142867117,Gertrude Hamnett,,F,1877,,,,"Mother of PXP2-L9V on FamilySearch; Hamnett is her married name, maiden name unknown"
+KCVP-CQ7,Q1508595,"George Wigg, Baron Wigg",,M,1900-11-28,1983-08-11,KZ5K-9VS,KC15-7JY,"Dates and father match English Wikipedia, which does not name his mother"
+KZ5K-9VS,Q142867118,Edward William Wigg,,M,1871,1934-03-24,,,Father of KCVP-CQ7 on FamilySearch
+KC15-7JY,Q142867119,Cecilia Comber,,F,1876-08-30,1955-03-24,,,Mother of KCVP-CQ7 on FamilySearch
+PVSH-SHZ,Q333371,"Fred Peart, Baron Peart",,M,1914-04-30,1988-08-26,9KWK-BWD,KLSM-NV2,"Not on FamilySearch, so created there 2026-12-21 from English Wikipedia, under his parents"
+9KWK-BWD,Q142867357,Emerson Featherstone Peart,,M,1891-10-04,1952,,,"Father of PVSH-SHZ on FamilySearch; married Florence Maud Blissenden 1913, as in English Wikipedia"
+KLSM-NV2,Q142867358,Florence Maud Blissenden,,F,1888-01-07,,,,Mother of PVSH-SHZ on FamilySearch
+PZMT-BCB,Q5416438,"Evelyn Sharp, Baroness Sharp",,F,1903,1985,PZMB-ZS3,9HC9-9PB,"As Adelaide Sharp, born 1904; its 1911 census record is Evelyn Adelaide Sharp of Hornsey, daughter of a clergyman; both parents match English Wikipedia"
+PZMB-ZS3,Q75961938,Charles James Sharp,,M,1859,1933-12-09,,,"Father of PZMT-BCB on FamilySearch; clergyman, wife Mary Frances Musgrave, as Q75961938"
+9HC9-9PB,Q75961936,Mary Frances Musgrave Harvey,,F,1869,1959-01-30,,,"Mother of PZMT-BCB on FamilySearch, there as PZMB-9YJ; this fuller profile is the one already on Q75961936"
+PVS4-62S,Q5498258,"Frederick Lee, Baron Lee of Newton",,M,1906-08-03,1984-02-04,PVSH-M33,PVS4-TRS,"Not on FamilySearch, so created there 2026-12-21 with his parents, from English Wikipedia"
+PVSH-M33,Q142867359,Joseph Lee,,M,,,,,"Father of PVS4-62S on FamilySearch, created there from English Wikipedia"
+PVS4-TRS,Q142867361,Margaret Lee,,F,,,,,"Mother of PVS4-62S on FamilySearch, created there from English Wikipedia; Lee is her married name, maiden name unknown"
