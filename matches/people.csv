@@ -900,3 +900,24 @@ KV2Q-WZ6,Q110261638,Johann Joseph Breunner,,M,1688-01-02,1762-01-02,,,"Birth, de
 LZPV-5PC,Q137184560,Isabella Maria Antonia von Althann,,F,1690-01-22,1720-10-05,,,"Birth, death, husband and father match Wikidata"
 KJ46-LRY,Q137215377,Maria Eusebia Nothaft von Wernberg,,F,1644-03-28,1710-10-10,,,"Husband and daughter Maria Elisabeth Judith match Wikidata, which has no dates"
 KJ46-LT4,Q137215589,Ernst Friedrich von Breuner-Aspern,,M,1634-12-25,1681-12-30,,,"Wife and daughter Maria Elisabeth Judith match Wikidata, which has no dates"
+G9XV-QRP,Q2345132,Stephen Taylor,,M,1910-12-30,1988-02-01,LQ12-CQS,G9XV-4MQ,"Birth, birthplace, death, wife and both parents match English Wikipedia"
+LQ12-CQS,,John Reginald Taylor,,M,1878,,,,Father of Stephen Taylor on FamilySearch and English Wikipedia
+G9XV-4MQ,,Beatrice Violet Lake,,F,~1887,,,,Mother of Stephen Taylor on FamilySearch and English Wikipedia
+GDTN-SXD,Q5080036,Charles Lambe,,M,1900-12-20,1960-08-29,9ZW7-KC4,LY6Z-ZZB,"Both parents match English Wikipedia; FamilySearch has his christening, 23 March 1901, three months after his birth"
+9ZW7-KC4,,Henry Edward Lambe,,M,1858-03-18,1908-08-05,,,Father of Charles Lambe on FamilySearch and English Wikipedia
+LY6Z-ZZB,,Lilian Hope Bramwell,,F,1871-02-17,1944-05-01,,,Mother of Charles Lambe on FamilySearch and English Wikipedia
+L44Z-KH6,Q5485307,Frank Beswick,,M,1911-08-21,1987-08-17,MKB1-JK2,L44Z-NCT,"Birth, death and both parents match English Wikipedia"
+MKB1-JK2,,Jesse Smith Beswick,,M,1869-05-09,1947-12-28,,,Father of Frank Beswick; death date matches English Wikipedia
+L44Z-NCT,,Amy Adelaide Clarke,,F,1874-10,,,,Mother of Frank Beswick on FamilySearch and English Wikipedia
+MXX9-F4Z,Q2690847,Robert Wright,,M,1869-10-15,1964-06-27,MXX9-FHP,MXX9-FC9,"Birth, death and both parents match English Wikipedia"
+MXX9-FHP,,John Wright,,M,1840,,,,Father of Robert Alderson Wright on FamilySearch and English Wikipedia
+MXX9-FC9,,Elizabeth Middleton Carr,,F,1847,,,,Mother of Robert Alderson Wright on FamilySearch and English Wikipedia
+LT6M-BGG,Q5534547,Geoffrey Crowther,,M,1907-05-13,1972-02-05,LT6M-TNV,LT6M-BQQ,"Birth, death and both parents match English Wikipedia"
+LT6M-TNV,,Charles Crowther,,M,1876-08-06,1964-12-08,,,Father of Geoffrey Crowther; years match English Wikipedia
+LT6M-BQQ,,Hilda Louise Reed,,F,1877,,,,Mother of Geoffrey Crowther on FamilySearch and English Wikipedia
+LK1S-WTY,Q6141135,James Peddie,,M,1905-04-04,1978-04-13,LDTB-PPM,LDTB-546,"Birth, death year, wife and both parents match English Wikipedia"
+LDTB-PPM,,Crofton Peddie,,M,1863-05-26,1938,,,Father of James Peddie; years match English Wikipedia
+LDTB-546,,Ethel Whisker,,F,1869-12-09,,,,Mother of James Peddie on FamilySearch and English Wikipedia
+PVSZ-Q8L,Q7324959,Dick Crawshaw,,M,1917-09-25,1986-07-16,96QZ-LD9,PQHS-PC4,Created on FamilySearch under his parents; both parents and Salford match English Wikipedia
+96QZ-LD9,,Percy Eli Lee Crawshaw,,M,1878-03-22,1946,,,"Father of Dick Crawshaw; lived in Salford, wife matches English Wikipedia"
+PQHS-PC4,,Beatrice Levanis Barritt,,F,1889-02-02,,,,Mother of Dick Crawshaw; English Wikipedia spells her surname Barrett
