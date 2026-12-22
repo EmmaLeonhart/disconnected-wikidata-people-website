@@ -75,5 +75,5 @@ GLD2-586,Q132682,Modest Mussorgsky,,M,1839-03-09,1881-03-28,KHQ6-5BH,K83G-Z66,Bi
 KHQ6-5BH,Q142865693,Pyotr Alekseyevich Mussorgsky,,M,~1807,1853,,,Father of GLD2-586 on FamilySearch
 K83G-Z66,Q142865696,Yulia Ivanovna Chirikova,,F,~1811,1865-03,,,Mother of GLD2-586 on FamilySearch
 GL2Q-745,Q983771,Marian Langiewicz,,M,1827-08-05,1887-05-12,PVSW-7RZ,PVSW-Z4G,"Birth and both parents match English Wikipedia and his baptism record (Krotoszyn, 23 August 1827)"
-PVSW-7RZ,,Wojciech Langiewicz,,M,,,,,"Built from the baptism record of GL2Q-745, which calls him Adalbertus (Latin for Wojciech)"
-PVSW-Z4G,,Eleonora Kluczewska,,F,,,,,Built from the baptism record of GL2Q-745
+PVSW-7RZ,Q142865775,Wojciech Langiewicz,,M,,,,,"Built from the baptism record of GL2Q-745, which calls him Adalbertus (Latin for Wojciech)"
+PVSW-Z4G,Q142865778,Eleonora Kluczewska,,F,,,,,Built from the baptism record of GL2Q-745
