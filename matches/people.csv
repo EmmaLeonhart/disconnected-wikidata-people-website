@@ -1,10 +1,31 @@
 fsid,qid,name,name_hu,sex,born,died,father,mother,evidence
 GM8F-P4D,Q175759,Patti Page,,F,1927-11-08,2013-01-01,LZV8-3SV,LZV8-38B,"Birth, death and three husbands match English Wikipedia"
-LZV8-3SV,Q142865116,Benjamin Adolphus Fowler,,M,1889-03-24,1963-04-03,,,"Father of GM8F-P4D on FamilySearch; Wikipedia names him B. A. Fowler"
-LZV8-38B,Q142865117,Maggie Malvina Wright,,F,1890-02-19,1982-12,,,"Mother of GM8F-P4D on FamilySearch; Wikipedia names her Margaret"
+LZV8-3SV,Q142865116,Benjamin Adolphus Fowler,,M,1889-03-24,1963-04-03,,,Father of GM8F-P4D on FamilySearch; Wikipedia names him B. A. Fowler
+LZV8-38B,Q142865117,Maggie Malvina Wright,,F,1890-02-19,1982-12,,,Mother of GM8F-P4D on FamilySearch; Wikipedia names her Margaret
 KNXD-X8P,Q5481273,Francis Henry Keefer,,M,1860-07-24,1928-12-04,KG9B-5M2,L4TP-YQY,"Birth, death and both parents match English Wikipedia"
-KG9B-5M2,Q142865118,James Keefer,,M,1815-03-14,1873-08-28,,,"Father of KNXD-X8P on FamilySearch and Wikipedia"
-L4TP-YQY,Q142865119,Maria Cook,,F,~1818,1877,,,"Mother of KNXD-X8P on FamilySearch and Wikipedia"
-K4NC-NNF,Q6100181,Iván Skerlecz,,M,1873-07-31,1951-01-22,K4NM-H56,LBV2-VWR,"Both parents and their years match English Wikipedia; its birth and death dates are 11 and 10 days earlier"
-K4NM-H56,Q142865121,Károly Skerlecz,Skerlecz Károly,M,1836-11-12,1901-04-21,,,"Father of K4NC-NNF on FamilySearch and Wikipedia"
-LBV2-VWR,Q142865122,Sarolta Hrabovszky,Hrabovszky Karolina Sarolta,F,1850-08-13,1931-12-20,,,"Mother of K4NC-NNF on FamilySearch and Wikipedia"
+KG9B-5M2,Q142865118,James Keefer,,M,1815-03-14,1873-08-28,,,Father of KNXD-X8P on FamilySearch and Wikipedia
+L4TP-YQY,Q142865119,Maria Cook,,F,~1818,1877,,,Mother of KNXD-X8P on FamilySearch and Wikipedia
+K4NC-NNF,Q6100181,Iván Skerlecz,,M,1873-07-31,1951-01-22,K4NM-H56,LBV2-VWR,Both parents and their years match English Wikipedia; its birth and death dates are 11 and 10 days earlier
+K4NM-H56,Q142865121,Károly Skerlecz,Skerlecz Károly,M,1836-11-12,1901-04-21,,,Father of K4NC-NNF on FamilySearch and Wikipedia
+LBV2-VWR,Q142865122,Sarolta Hrabovszky,Hrabovszky Karolina Sarolta,F,1850-08-13,1931-12-20,,,Mother of K4NC-NNF on FamilySearch and Wikipedia
+P9D9-1L6,Q1104816,Karl Ludwig Czekelius,,M,1804-08-29,1869-05-27,P9D9-577,,"Birth, death and father match German Wikipedia; G552-LBX on FamilySearch is a duplicate of him"
+P9D9-577,Q94507101,Johann Michael von Rosenfeld,,M,1776,1837,PCCV-HXK,,Both years match; German Wikipedia names him as father of Karl Ludwig and Johann Friedrich as grandfather
+PCCV-HXK,Q1101036,Johann Friedrich von Rosenfeld,,M,1739,1809,,,"Both years match German Wikipedia, which names Karl Ludwig as his grandson"
+LD2R-FJP,Q661668,William Eustis,,M,1753-06-10,1825-02-06,KC69-SDD,LJTM-TCH,"Birth, death, wife and both parents match English Wikipedia"
+KC69-SDD,Q142865350,Benjamin Eustis,,M,1720-04-16,1804-05-04,,,Father of LD2R-FJP on FamilySearch and Wikipedia
+LJTM-TCH,Q142865352,Elizabeth Hill,,F,1727,1775-05-30,,,Mother of LD2R-FJP on FamilySearch and Wikipedia
+9WDH-Z1W,Q134180,Truman Capote,,M,1924-09-30,1984-08-25,L8WR-28R,L8WL-TPY,"Birth, death and both parents match English Wikipedia"
+L8WR-28R,Q142865355,Augustus Archelaus Persons Jr.,,M,1897-09-01,1981-06-07,,,"Father of 9WDH-Z1W on FamilySearch; Wikipedia names him Archulus Persons, 1897-1981"
+L8WL-TPY,Q142865357,Lillie Mae Faulk,,F,1905-01-29,1954-01-04,,,"Mother of 9WDH-Z1W on FamilySearch and Wikipedia, 1905-1954"
+LCT9-KN7,Q210435,J. Edgar Hoover,,M,1895-01-01,1972-05-02,LZ46-YN3,LCT9-29Y,"Birth, death and both parents match English Wikipedia"
+LZ46-YN3,Q142865359,Dickerson Naylor Hoover,,M,1856-11-11,1921-03-30,,,"Father of LCT9-KN7 on FamilySearch and Wikipedia, 1856-1921"
+LCT9-29Y,Q142865361,Anna Maria Scheitlin,,F,1860-09-12,1938-02-22,,,Mother of LCT9-KN7 on FamilySearch and Wikipedia
+KB6Z-QW9,Q193278,Lee Van Cleef,,M,1925-01-09,1989-12-16,KB6D-ZR4,KLSJ-C4J,"Birth, death, wives and both parents match English Wikipedia"
+KB6D-ZR4,Q142865364,Clarence Leroy Van Cleef Sr.,,M,1895-02-27,1948-12-05,,,Father of KB6Z-QW9 on FamilySearch and Wikipedia
+KLSJ-C4J,Q142865366,Marion Lavinia Van Fleet,,F,1897-08-06,1987,,,Mother of KB6Z-QW9 on FamilySearch and Wikipedia
+MSDK-F6D,Q380275,Jules Laforgue,,M,1860-08-16,1887-08-20,9694-QMH,GBSX-BJ5,"Birth, death and both parents match English Wikipedia"
+9694-QMH,Q142865367,Charles Benoît Laforgue,,M,1833-11-04,1881-11-18,,,Father of MSDK-F6D on FamilySearch and Wikipedia
+GBSX-BJ5,Q142865369,Pauline Augustine Emélie Lacolley,,F,1838-08-07,1877-04-06,,,"Mother of MSDK-F6D on FamilySearch; Wikipedia names her Pauline Lacollay, died 1877"
+K87P-RSD,Q314333,John Paul Jones,,M,1747-07-06,1792-07-18,K4F7-TKP,LKQN-DVN,"Birth and death match English Wikipedia; parents are from FamilySearch, which also has a second, undated copy of each"
+K4F7-TKP,Q142865371,John Paul,,M,1700-07-19,1767-10-24,,,Father of K87P-RSD on FamilySearch
+LKQN-DVN,Q142865374,Jean Duff,,F,1710,~1803,,,"Mother of K87P-RSD on FamilySearch, also as Jean McDuff"
