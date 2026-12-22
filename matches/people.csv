@@ -956,3 +956,36 @@ MPVK-L21,,Elizabeth Ohse,,F,1850,,,,Mother of Edward Arnold on FamilySearch and 
 MGXL-M4P,Q980417,John Ballance,,M,1839-03-27,1893-04-27,KZLT-LQ3,94HD-KXS,"Birth, death and both parents match English Wikipedia"
 KZLT-LQ3,,Samuel Ballance,,M,1800,1879-10-01,,,Father of John Ballance on FamilySearch and English Wikipedia
 94HD-KXS,,Mary McNiece,,F,~1817,1864,,,Mother of John Ballance on FamilySearch and English Wikipedia
+MV3Z-PNC,Q317574,Mack Sennett,,M,1880-01-17,1960-11-05,MV3Z-PJJ,LVP5-ZZT,FamilySearch ID already on Wikidata; both parents match English Wikipedia
+MV3Z-PJJ,,John Francis Sinnott,,M,1852-05,1904,,,Father of Mack Sennett on FamilySearch
+LVP5-ZZT,,Catherine E Foy,,F,1848-05-20,1936-09-15,,,Mother of Mack Sennett on FamilySearch
+KLJ2-MW5,Q273034,Lucy Maud Montgomery,,F,1874-11-30,1942-04-24,KGJK-MRP,KGJK-MYV,FamilySearch ID already on Wikidata; both parents match English Wikipedia
+KGJK-MRP,,Hugh John Montgomery,,M,1841-08-28,1900-01-16,,,Father of Lucy Maud Montgomery on FamilySearch
+KGJK-MYV,,Clara Woolner MacNeill,,F,1853-04-05,1876-09-14,,,Mother of Lucy Maud Montgomery on FamilySearch
+L51J-C92,Q184337,G. H. Hardy,,M,1877-02-07,1947-12-01,MXXV-FN7,93Z1-6P3,FamilySearch ID already on Wikidata; parents from FamilySearch
+MXXV-FN7,,Isaac Hardy,,M,1842-08-18,1901-08-30,,,Father of G. H. Hardy on FamilySearch
+93Z1-6P3,,Sophia Hall,,F,1846,1918-12-02,,,Mother of G. H. Hardy on FamilySearch
+KD99-DPX,Q166835,Wallace Stevens,,M,1879-10-02,1955-08-02,KGLS-SHC,KH5T-YVX,FamilySearch ID already on Wikidata; parents from FamilySearch
+KGLS-SHC,,Garret Barckalow Stevens,,M,1848-09,1911-07-14,,,Father of Wallace Stevens on FamilySearch
+KH5T-YVX,,Mary Catherine Zeller,,F,1848-09-01,1912-07-16,,,Mother of Wallace Stevens on FamilySearch
+9SNR-3VY,Q154655,V. Gordon Childe,,M,1892-04-14,1957-10-19,GQH1-XS2,941T-71F,FamilySearch ID already on Wikidata; both parents match English Wikipedia
+GQH1-XS2,,Stephen Henry Childe,,M,1844-08-27,,,,"Father of V. Gordon Childe on FamilySearch; death year differs (1928 there, 1923 on English Wikipedia), so left out"
+941T-71F,,Harriet Eliza Gordon,,F,1853,1910,,,Mother of V. Gordon Childe on FamilySearch
+L55L-92H,Q2035136,Tom Thomson,,M,1877-08-05,1917-07-08,L552-PKM,KLN5-VLZ,FamilySearch ID already on Wikidata; parents from FamilySearch
+L552-PKM,,John Thomson,,M,1840-02-03,1930-09-01,,,Father of Tom Thomson on FamilySearch
+KLN5-VLZ,,Margaret Matheson,,F,1841,1925-01-21,,,Mother of Tom Thomson on FamilySearch
+MQQ7-RYX,Q1354277,L. S. Lowry,,M,1887-11-01,1976-02-23,MQQ7-RB5,MQQ7-R19,FamilySearch ID already on Wikidata; parents' first names match English Wikipedia
+MQQ7-RB5,,Robert Stephens McAll Lowry,,M,1857-06-04,1932-02-10,,,Father of L. S. Lowry on FamilySearch
+MQQ7-R19,,Elizabeth Hobson,,F,1858-03-05,1939-10-12,,,Mother of L. S. Lowry on FamilySearch
+KZRZ-T8Z,Q356407,John Snow,,M,1813-03-15,1858-06-16,MJ28-LZZ,MJ28-LZY,FamilySearch ID already on Wikidata; parents' first names match English Wikipedia
+MJ28-LZZ,,William Snow,,M,1784,1846,,,Father of John Snow on FamilySearch
+MJ28-LZY,,Frances Askham,,F,1789,1860,,,Mother of John Snow on FamilySearch
+M8ZX-R5W,Q272706,Georgette Heyer,,F,1902-08-16,1974-07-04,L196-QQW,L196-QPQ,FamilySearch ID already on Wikidata; both parents match English Wikipedia
+L196-QQW,,George Heyer,,M,1869,1925,,,Father of Georgette Heyer on FamilySearch
+L196-QPQ,,Sylvia Watkins,,F,1876,,,,Mother of Georgette Heyer on FamilySearch
+K4FH-8J6,Q460241,Alice Eastwood,,F,1859-01-19,1953-10-30,GKHB-LXC,GKHB-151,FamilySearch ID already on Wikidata; parents from FamilySearch; the mother's death fits English Wikipedia (Alice was six)
+GKHB-LXC,,Colin Skinner Eastwood,,M,1827-05,1918-12-27,,,Father of Alice Eastwood on FamilySearch
+GKHB-151,,Elizabeth Jane Gowdy,,F,1837,1865-01-07,,,Mother of Alice Eastwood on FamilySearch
+KH3T-8T3,Q104636256,Jonah Sanford,,M,1749,1824,LZLP-RVH,LHD4-9V9,FamilySearch ID already on Wikidata; parents from FamilySearch
+LZLP-RVH,,Ephraim Sanford,,M,1704-03-24,1788-11-05,,,Father of Jonah Sanford on FamilySearch
+LHD4-9V9,,Esther Heaton,,F,1709-04-27,1796-03-18,,,Mother of Jonah Sanford on FamilySearch
