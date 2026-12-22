@@ -67,12 +67,21 @@ def sparql(query, tries=5):
 
 
 def find(job):
-    prop, piece, pieces = job
-    part = f'FILTER(STRENDS(STR(?x), "{piece}"))' if pieces > 1 else ""
-    return prop, sparql(f"""SELECT ?x ?id WHERE {{
+    """People with this identifier whose QID ends in `end`. A query that keeps failing is cut into ten."""
+    prop, end = job
+    part = f'FILTER(STRENDS(STR(?x), "{end}"))' if end else ""
+    query = f"""SELECT ?x ?id WHERE {{
       ?x wdt:{prop} ?id . {part} ?x wdt:P31 wd:Q5 .
       FILTER NOT EXISTS {{ ?x {RELATIVES} ?r }}
-      FILTER NOT EXISTS {{ ?y {RELATIVES} ?x }} }}""")
+      FILTER NOT EXISTS {{ ?y {RELATIVES} ?x }} }}"""
+    if len(end) == 2:
+        return prop, sparql(query)
+    try:
+        return prop, sparql(query, 3)
+    except OSError as e:
+        print(f"  {prop} {end or 'all'}: {e}; cutting it into ten", file=sys.stderr, flush=True)
+    # No person has a QID of one digit, so the ten cover everyone.
+    return prop, [row for digit in "0123456789" for row in find((prop, digit + end))[1]]
 
 
 def details(qids):
@@ -95,7 +104,7 @@ def main():
     props = args.only.split(",") if args.only else list(PROPS)
 
     ids = collections.defaultdict(dict)
-    jobs = [(p, i, PROPS[p][2]) for p in props for i in range(PROPS[p][2])]
+    jobs = [(p, str(i) if PROPS[p][2] > 1 else "") for p in props for i in range(PROPS[p][2])]
     with ThreadPoolExecutor(WORKERS) as pool:
         for prop, rows in pool.map(find, jobs):
             for r in rows:
