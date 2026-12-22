@@ -4,16 +4,17 @@ Each run compares the matches with live Wikidata and writes only what is still m
   - the FamilySearch ID on a matched person's item;
   - a new item for a parent who has none, linked to the child (P40);
   - the child's father or mother link, once the parent's item exists.
-A new parent's QID is unknown until the batch has run, and QuickStatements' LAST is not
+A new parent's QID is unknown until the batch has run (then it goes in the qid column), and QuickStatements' LAST is not
 reliable as a value, so that last link comes in the build after the one that creates them.
 
 Existing statements are never removed or replaced. Anything that disagrees goes in the
 "to check" list instead. People who may be living are never created.
 """
-import collections, csv, datetime, json, pathlib, re, sys
+import collections, csv, datetime, json, pathlib, re, sys, time
+import urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build import OUT, sparql
+from build import OUT, UA, sparql
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
@@ -36,18 +37,57 @@ def read_matches(path=MATCHES):
     return people
 
 
+def api(**params):
+    """One GET from the live Wikidata API."""
+    url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"format": "json", "maxlag": 30, **params})
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                data = json.load(r)
+            if "error" not in data:
+                return data
+            problem = data["error"].get("info")
+        except OSError as e:
+            problem = e
+        time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f"Wikidata API failed: {problem}")
+
+
+def chunks(values, size):
+    values = sorted(values)
+    return [values[i:i + size] for i in range(0, len(values), size)]
+
+
 def read_wikidata(people):
-    """({fsid: items holding it}, {item: {property: values}})"""
+    """({fsid: items holding it}, {item: {property: values}})
+
+    The query service can run behind, and a parent it has not seen yet would be created twice.
+    So IDs are also looked up in the live search index, and statements are read from the items.
+    """
     holders = collections.defaultdict(set)
     ids = " ".join(f'"{f}"' for f in people)
     for r in sparql(f"SELECT ?x ?id WHERE {{ VALUES ?id {{ {ids} }} ?x wdt:P2889 ?id }}"):
         holders[r["id"]].add(r["x"].rsplit("/", 1)[1])
     items = {p["qid"] for p in people.values() if p["qid"]} | {q for s in holders.values() for q in s}
+    for part in chunks([f for f, p in people.items() if not p["qid"]], 10):
+        found = api(action="query", list="search", srnamespace=0, srlimit=50,
+                    srsearch="haswbstatement:" + "|".join("P2889=" + f for f in part))
+        items |= {r["title"] for r in found["query"]["search"]}
     facts = collections.defaultdict(lambda: collections.defaultdict(set))
-    if items:
-        for r in sparql(f"""SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {" ".join("wd:" + q for q in sorted(items))} }}
-                VALUES ?p {{ wdt:P2889 wdt:P22 wdt:P25 wdt:P40 }} ?x ?p ?v }}"""):
-            facts[r["x"].rsplit("/", 1)[1]][r["p"].rsplit("/", 1)[1]].add(r["v"].rsplit("/", 1)[-1])
+    for part in chunks(items, 50):
+        entities = api(action="wbgetentities", ids="|".join(part), props="claims")["entities"]
+        for q, e in entities.items():
+            if "claims" not in e or e.get("id") != q:
+                raise RuntimeError(f"{q} is missing or was merged: update matches/people.csv")
+            for prop in ("P2889", "P22", "P25", "P40"):
+                for c in e["claims"].get(prop, []):
+                    if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
+                        v = c["mainsnak"]["datavalue"]["value"]
+                        facts[q][prop].add(v if isinstance(v, str) else v["id"])
+    holders.clear()
+    for q in list(facts):
+        for f in facts[q]["P2889"]:
+            holders[f].add(q)
     return holders, facts
 
 
@@ -138,7 +178,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "quickstatements.txt").write_text("".join("\t".join(l) + "\n" for l in lines), encoding="utf-8")
     (OUT / "quickstatements.json").write_text(json.dumps({
-        "updated": today.isoformat(timespec="minutes"), "matches": sum(1 for p in people.values() if p["qid"]),
+        "updated": today.isoformat(timespec="minutes"), "matches": sum(1 for p in people.values() if p["father"] or p["mother"]),
         "lines": len(lines), "created": lines.count(["CREATE"]), "check": check}, ensure_ascii=False), encoding="utf-8")
     print(f"{len(lines)} QuickStatements lines, {lines.count(['CREATE'])} new items, {len(check)} to check")
     for c in check:
