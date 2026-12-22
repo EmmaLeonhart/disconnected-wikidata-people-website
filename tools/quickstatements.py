@@ -156,7 +156,8 @@ def make(people, holders, facts, year):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
             continue
         src = ["S2889", f'"{parent}"']
-        years = "–".join(v.strip("~")[:4] for v in (p["born"], p["died"]) if v)
+        born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
+        years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
         lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"']]
         if p["name_hu"]:
             lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])

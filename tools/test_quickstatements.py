@@ -53,6 +53,11 @@ class Test(unittest.TestCase):
         self.assertNotIn(["CREATE"], lines)
         self.assertEqual(len(check), 1)
 
+    def test_description_says_which_year_is_known(self):
+        for born, died, words in (("1778", "", "(born 1778)"), ("", "1802-01-05", "(died 1802)"), ("1764", "1831", "(1764–1831)")):
+            lines, _ = run([CHILD, person("DAD1-AAA", born=born, died=died)])
+            self.assertIn(words, next(l[2] for l in lines if l[1:2] == ["Den"]))
+
     def test_shared_parent_created_once(self):
         lines, _ = run([CHILD, person("KID2-AAA", "Q3", father="DAD1-AAA"), DAD])
         self.assertEqual(lines.count(["CREATE"]), 1)
