@@ -109,7 +109,8 @@ def date(prop, value, source):
     parts = value.strip("~").split("-")
     y, m, d = parts + ["00"] * (3 - len(parts))
     circa = ["P1480", "Q5727902"] if value.startswith("~") else []
-    return ["LAST", prop, f"+{y}-{m}-{d}T00:00:00Z/{8 + len(parts)}"] + circa + source
+    julian = "/J" if int(y) < 1583 else ""  # the Gregorian calendar began in October 1582
+    return ["LAST", prop, f"+{y}-{m}-{d}T00:00:00Z/{8 + len(parts)}{julian}"] + circa + source
 
 
 def make(people, holders, facts, year):

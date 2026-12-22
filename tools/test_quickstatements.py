@@ -1,6 +1,6 @@
 import collections, sys, pathlib, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from quickstatements import make, read_matches
+from quickstatements import date, make, read_matches
 
 
 def person(fsid, qid="", sex="M", born="1850", died="1900", father="", mother=""):
@@ -92,6 +92,11 @@ class Test(unittest.TestCase):
         lines, _ = run([CHILD, person("KID2-AAA", "Q3", father="DAD1-AAA"), DAD])
         self.assertEqual(lines.count(["CREATE"]), 1)
         self.assertEqual(sum(l[:2] == ["LAST", "P40"] for l in lines), 2)
+
+    def test_dates_before_the_gregorian_calendar_are_julian(self):
+        self.assertEqual(date("P569", "1480-07-08", [])[2], "+1480-07-08T00:00:00Z/11/J")
+        self.assertEqual(date("P569", "~1582", [])[2], "+1582-00-00T00:00:00Z/9/J")
+        self.assertEqual(date("P569", "1589-07-06", [])[2], "+1589-07-06T00:00:00Z/11")
 
     def test_real_file_is_valid(self):
         read_matches()

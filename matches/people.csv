@@ -280,11 +280,11 @@ LZNT-19R,Q142868052,William Smead,,M,1635-11-13,,LZ66-Y2W,LZLP-6MT,Ancestor of E
 94F7-HZP,Q142868055,Elizabeth Lawrence,,F,1642-02,1704-02-29,MQ6F-G69,LKCS-SBW,Ancestor of Ellen Gates Starr: mother of M3NN-SL2 on FamilySearch
 KG3H-456,Q142868056,Michael Towsley,,M,1653-01-14,1712-11-03,,,Ancestor of Ellen Gates Starr: father of KG3H-HNC on FamilySearch
 L44D-D8K,Q142868057,Mary Hussey,,F,1657-06-04,1729-02-10,,,Ancestor of Ellen Gates Starr: mother of KG3H-HNC on FamilySearch
-KLDW-F7F,Q142868096,Comfort Starr,,M,1644-11-15,1693-10-18,,,Ancestor of Ellen Gates Starr: father of KL8B-MKX on FamilySearch
-29CN-QLR,Q142868097,Marah Weld,,F,1645-08-02,1706-03-08,,,Ancestor of Ellen Gates Starr: mother of KL8B-MKX on FamilySearch
+KLDW-F7F,Q142868096,Comfort Starr,,M,1644-11-15,1693-10-18,LC3C-PQ4,KN72-M2R,Ancestor of Ellen Gates Starr: father of KL8B-MKX on FamilySearch
+29CN-QLR,Q142868097,Marah Weld,,F,1645-08-02,1706-03-08,LB86-J8S,KCBD-T5M,Ancestor of Ellen Gates Starr: mother of KL8B-MKX on FamilySearch
 LH1P-H2Q,Q142868099,Samuel Baldwin,,M,1655-07-08,1696-01-12,,,Ancestor of Ellen Gates Starr: father of LVYD-KWG on FamilySearch
-L6M2-SCL,Q142868100,Abigail Baldwin,,F,1658-11-15,1739-06-24,,,Ancestor of Ellen Gates Starr: mother of LVYD-KWG on FamilySearch
-9KG3-R8R,Q142868101,William Southmayd II,,M,1643-09-12,1702-12-04,,,Ancestor of Ellen Gates Starr: father of LZGC-NQD on FamilySearch
+L6M2-SCL,Q142868100,Abigail Baldwin,,F,1658-11-15,1739-06-24,LCT6-H77,LVV6-V7R,Ancestor of Ellen Gates Starr: mother of LVYD-KWG on FamilySearch
+9KG3-R8R,Q142868101,William Southmayd II,,M,1643-09-12,1702-12-04,L1ST-HC9,LZK1-QM2,Ancestor of Ellen Gates Starr: father of LZGC-NQD on FamilySearch
 LHXH-18D,Q142868102,Esther Hamlin,,F,1655-12-15,1692-11-11,,,Ancestor of Ellen Gates Starr: mother of LZGC-NQD on FamilySearch
 LZLM-BY8,Q142868104,William Ward,,M,1632-08-16,1690-03-28,,,Ancestor of Ellen Gates Starr: father of L7NX-X2Z on FamilySearch
 KCVN-27D,Q142868105,Phoebe Fenner,,F,1633-01-05,1691-09-01,,,Ancestor of Ellen Gates Starr: mother of L7NX-X2Z on FamilySearch
@@ -293,8 +293,8 @@ LY42-T18,Q142868107,Catherine Butler,,F,1642,1693-10-13,,,Ancestor of Ellen Gate
 LCXK-MGY,Q142868108,John Blake,,M,~1652,1690-11-11,,,Ancestor of Ellen Gates Starr: father of LZG4-L62 on FamilySearch
 LCR7-QVH,Q142868109,Sarah Hall,,F,1654-05-16,1726-12-16,,,Ancestor of Ellen Gates Starr: mother of LZG4-L62 on FamilySearch
 L2ZG-KYL,Q142868111,Samuel Edward Collins I,,M,1636-08-02,1696-01-10,,,Ancestor of Ellen Gates Starr: father of GFXT-284 on FamilySearch
-MW8Q-PBW,Q142868112,Mary Marvin,,F,1636-10-23,1714-03-05,,,Ancestor of Ellen Gates Starr: mother of GFXT-284 on FamilySearch
-LCCP-Z6D,Q142868114,Daniel Henchman,,M,1623-04-28,1685-10-15,,,Ancestor of Ellen Gates Starr: father of 9Q68-YHH on FamilySearch
+MW8Q-PBW,Q142868112,Mary Marvin,,F,1636-10-23,1714-03-05,KD9Y-H6H,L5Z6-KX9,Ancestor of Ellen Gates Starr: mother of GFXT-284 on FamilySearch
+LCCP-Z6D,Q142868114,Daniel Henchman,,M,1623-04-28,1685-10-15,9VG8-P8Z,K8ZS-YXR,Ancestor of Ellen Gates Starr: father of 9Q68-YHH on FamilySearch
 KCL9-38L,Q142868115,Sarah Woodward,,F,1627-09-05,1672-01,,,Ancestor of Ellen Gates Starr: mother of 9Q68-YHH on FamilySearch
 M9B6-6M5,Q142868116,Abraham Cruttenden Jr,,M,1626-11-01,1694-09-25,,,Ancestor of Ellen Gates Starr: father of LD3D-KL8 on FamilySearch
 MWKD-VB8,Q142868117,Susanna Gregson,,F,1637-04,1713-09-08,,,Ancestor of Ellen Gates Starr: mother of LD3D-KL8 on FamilySearch
@@ -428,3 +428,184 @@ L674-89H,Q142868204,John Alexander,,M,1628,1696-12-11,,,Ancestor of Ellen Gates 
 L5YZ-Z4F,Q142868206,Beatrice,,F,1628,1690,,,Ancestor of Ellen Gates Starr: mother of LLHH-D9N on FamilySearch
 LDT2-LY4,Q142868207,John Alexander,,M,1645-07-25,1733-12-31,,,Ancestor of Ellen Gates Starr: father of 27MJ-LYW on FamilySearch
 L8HV-2J3,Q142868208,Sarah Gaylord,,F,1651-01-18,1732-11-03,,,Ancestor of Ellen Gates Starr: mother of 27MJ-LYW on FamilySearch
+LC3C-PQ4,,Thomas Starr Sr,,M,1615-12-31,1658-12-26,L14D-YM1,L14N-YFF,Ancestor of Ellen Gates Starr: father of KLDW-F7F on FamilySearch
+KN72-M2R,,Rachel Harris,,F,1615,1660,,MNM1-VQK,Ancestor of Ellen Gates Starr: mother of KLDW-F7F on FamilySearch
+L14D-YM1,,Comfort Starr,,M,1589-07-06,1659-01-02,MTHF-BLF,LBW7-DM5,Ancestor of Ellen Gates Starr: father of LC3C-PQ4 on FamilySearch
+L14N-YFF,,Elizabeth Watts,,F,1595-03-17,1658-06-25,P875-FYT,PNKT-7WC,Ancestor of Ellen Gates Starr: mother of LC3C-PQ4 on FamilySearch
+MNM1-VQK,,Elizabeth Hills,,F,~1587,1670-02-16,LZYR-VJM,LZD7-W2H,Ancestor of Ellen Gates Starr: mother of KN72-M2R on FamilySearch
+MTHF-BLF,,Thomas Starr,,M,1565,1640-03-02,L4HS-JLZ,LTP4-4YQ,Ancestor of Ellen Gates Starr: father of L14D-YM1 on FamilySearch
+LBW7-DM5,,Susanna,,F,1569-06-13,1648-03-20,,,Ancestor of Ellen Gates Starr: mother of L14D-YM1 on FamilySearch
+P875-FYT,,Robti Mychell,,M,1566-08-19,1628-03-19,,,Ancestor of Ellen Gates Starr: father of L14N-YFF on FamilySearch
+PNKT-7WC,,Margaret Williams Stocking,,F,1568-10-10,1620-05-14,,,Ancestor of Ellen Gates Starr: mother of L14N-YFF on FamilySearch
+LZYR-VJM,,Richard George Hills,,M,1552,1623-01-16,G4KK-HZN,G7XD-CG4,Ancestor of Ellen Gates Starr: father of MNM1-VQK on FamilySearch
+LZD7-W2H,,Mary Lathrop,,F,1554,,G5GS-G5P,G5G9-LK3,Ancestor of Ellen Gates Starr: mother of MNM1-VQK on FamilySearch
+L4HS-JLZ,,Thomas Starr,,M,~1540,~1594,,,Ancestor of Ellen Gates Starr: father of MTHF-BLF on FamilySearch
+LTP4-4YQ,,Agnes Russell,,F,1532,,PCF6-YD4,PF38-V89,Ancestor of Ellen Gates Starr: mother of MTHF-BLF on FamilySearch
+G4KK-HZN,,Lawrence Hill,,M,~1535,,G4KH-2TM,G4L2-VD3,Ancestor of Ellen Gates Starr: father of LZYR-VJM on FamilySearch
+G7XD-CG4,,Katherine Scroggs,,F,,,,,Ancestor of Ellen Gates Starr: mother of LZYR-VJM on FamilySearch
+G5GS-G5P,,John Lathrop,,M,1537-03-31,1572,,,Ancestor of Ellen Gates Starr: father of LZD7-W2H on FamilySearch
+G5G9-LK3,,Margaret Wade,,F,1530,1560,,,Ancestor of Ellen Gates Starr: mother of LZD7-W2H on FamilySearch
+PCF6-YD4,,Richard Russell,,M,~1505,1555-03-14,,,Ancestor of Ellen Gates Starr: father of LTP4-4YQ on FamilySearch
+PF38-V89,,Catherine King,,F,~1511,1559-03-14,,,Ancestor of Ellen Gates Starr: mother of LTP4-4YQ on FamilySearch
+G4KH-2TM,,John Hill,,M,1495,1546-10,LVD6-9N8,,Ancestor of Ellen Gates Starr: father of G4KK-HZN on FamilySearch
+G4L2-VD3,,Alice,,F,~1508,~1547,,,Ancestor of Ellen Gates Starr: mother of G4KK-HZN on FamilySearch
+LVD6-9N8,,Thomas Hill,,M,~1465,,,,Ancestor of Ellen Gates Starr: father of G4KH-2TM on FamilySearch
+LB86-J8S,,Joseph Weld,,M,1599-04-07,1646-10-07,M58Z-7RG,G6R1-B4D,Ancestor of Ellen Gates Starr: father of 29CN-QLR on FamilySearch
+KCBD-T5M,,Barbara Clapp,,F,1614,1655-04-15,KNX6-X3K,M6JV-FLW,Ancestor of Ellen Gates Starr: mother of 29CN-QLR on FamilySearch
+M58Z-7RG,,Edmund Weld,,M,1565-07-28,1608-07-22,LCD3-Q8H,G1DR-NKR,Ancestor of Ellen Gates Starr: father of LB86-J8S on FamilySearch
+G6R1-B4D,,Amy Brewster,,F,1566,1608-07-22,,,Ancestor of Ellen Gates Starr: mother of LB86-J8S on FamilySearch
+KNX6-X3K,,Nicholas Clapp,,M,1575,1631-03,94RT-7TM,PXF6-C7X,Ancestor of Ellen Gates Starr: father of KCBD-T5M on FamilySearch
+M6JV-FLW,,Elizabeth Pile,,F,1579,1631-03-24,L1F2-SV9,9FJ8-N75,Ancestor of Ellen Gates Starr: mother of KCBD-T5M on FamilySearch
+LCD3-Q8H,,Thomas Weld,,M,1535,1597-04-08,K2VL-4M1,LHX6-VCS,Ancestor of Ellen Gates Starr: father of M58Z-7RG on FamilySearch
+G1DR-NKR,,Alice Foreflode,,F,1537,1593-07-13,,,Ancestor of Ellen Gates Starr: mother of M58Z-7RG on FamilySearch
+94RT-7TM,,Richard Clapp,,M,1528,1609-07-25,LBJC-1X4,LX7H-H92,Ancestor of Ellen Gates Starr: father of KNX6-X3K on FamilySearch
+PXF6-C7X,,Christian Pile,,F,1530,1609-07-25,,,Ancestor of Ellen Gates Starr: mother of KNX6-X3K on FamilySearch
+L1F2-SV9,,Humphrey Pile,,M,1539,1609-07-25,L1FK-JSH,,Ancestor of Ellen Gates Starr: father of M6JV-FLW on FamilySearch
+9FJ8-N75,,Elizabeth,,F,,1632-03-14,,,Ancestor of Ellen Gates Starr: mother of M6JV-FLW on FamilySearch
+K2VL-4M1,,John Weld,,M,1505,,,,Ancestor of Ellen Gates Starr: father of LCD3-Q8H on FamilySearch
+LHX6-VCS,,Alice,,F,1507,1593-07-13,,,Ancestor of Ellen Gates Starr: mother of LCD3-Q8H on FamilySearch
+LBJC-1X4,,William Clapp,,M,1485,1555,,,Ancestor of Ellen Gates Starr: father of 94RT-7TM on FamilySearch
+LX7H-H92,,Susan Alice Stevens,,F,1502,1555-05-25,,,Ancestor of Ellen Gates Starr: mother of 94RT-7TM on FamilySearch
+L1FK-JSH,,Humphrey Pile,,M,1525,1609-07-25,,,Ancestor of Ellen Gates Starr: father of L1F2-SV9 on FamilySearch
+9VG8-P8Z,,Richard Henchman,,M,~1597,1673,LRWK-WMB,GZLD-GM2,Ancestor of Ellen Gates Starr: father of LCCP-Z6D on FamilySearch
+K8ZS-YXR,,Anna Hannah Newberry,,F,1597,,LV4D-SB9,M6DR-WF3,Ancestor of Ellen Gates Starr: mother of LCCP-Z6D on FamilySearch
+LRWK-WMB,,Thomas III Henchman,,M,1573,1663-01-28,LRH7-JLW,LRWK-CK9,Ancestor of Ellen Gates Starr: father of 9VG8-P8Z on FamilySearch
+GZLD-GM2,,Anne Griffith,,F,1568,1651,G2CK-78Y,GTRY-199,Ancestor of Ellen Gates Starr: mother of 9VG8-P8Z on FamilySearch
+LV4D-SB9,,Daniel Newberry,,M,1572,1627,G3LM-97V,,Ancestor of Ellen Gates Starr: father of K8ZS-YXR on FamilySearch
+M6DR-WF3,,Hannah Ashford,,F,1577,1627,,,Ancestor of Ellen Gates Starr: mother of K8ZS-YXR on FamilySearch
+LRH7-JLW,,Thomas Henchman Sr.,,M,1532,1578-06-07,LRWK-4X5,G1NN-6F4,Ancestor of Ellen Gates Starr: father of LRWK-WMB on FamilySearch
+LRWK-CK9,,Mary Ann Freeman,,F,1541,1585-07-21,LCMF-Z6N,PX56-N4T,Ancestor of Ellen Gates Starr: mother of LRWK-WMB on FamilySearch
+G2CK-78Y,,Robert Griffith,,M,1545,1586-03-10,,,Ancestor of Ellen Gates Starr: father of GZLD-GM2 on FamilySearch
+GTRY-199,,Elizabeth Jefferis Sparrow,,F,1545,1600,P37T-D5W,G2CK-3HH,Ancestor of Ellen Gates Starr: mother of GZLD-GM2 on FamilySearch
+G3LM-97V,,Lettes Newberry,,M,1552,~1611,,,Ancestor of Ellen Gates Starr: father of LV4D-SB9 on FamilySearch
+LRWK-4X5,,Richard Henchman,,M,1503,1563,GQNM-BP6,GQN9-C9T,Ancestor of Ellen Gates Starr: father of LRH7-JLW on FamilySearch
+G1NN-6F4,,Alice De Pinder Henchman,,F,1507,1587,LRWK-Z3V,LRWK-ZVP,Ancestor of Ellen Gates Starr: mother of LRH7-JLW on FamilySearch
+LCMF-Z6N,,Henry Freeman,,M,~1510,~1585,,,Ancestor of Ellen Gates Starr: father of LRWK-CK9 on FamilySearch
+PX56-N4T,,Joan Rudd,,F,1511,~1580,LTQ7-PTR,LHPS-S19,Ancestor of Ellen Gates Starr: mother of LRWK-CK9 on FamilySearch
+P37T-D5W,,George Sparrow II,,M,1520,1605-07-14,G2CK-D58,G2CK-6Y4,Ancestor of Ellen Gates Starr: father of GTRY-199 on FamilySearch
+G2CK-3HH,,Catherine Cullen,,F,1522-06-01,1612-10-31,,,Ancestor of Ellen Gates Starr: mother of GTRY-199 on FamilySearch
+GQNM-BP6,,Thomas Crosborough Henchman,,M,1480,1533,GQN9-X3V,GWHK-98X,Ancestor of Ellen Gates Starr: father of LRWK-4X5 on FamilySearch
+GQN9-C9T,,Anne Griffiths,,F,1483,1533,,,Ancestor of Ellen Gates Starr: mother of LRWK-4X5 on FamilySearch
+LRWK-Z3V,,Wellingbrough Pinder,,M,1487,1557,,,Ancestor of Ellen Gates Starr: father of G1NN-6F4 on FamilySearch
+LRWK-ZVP,,Alice,,F,1489,1559,,,Ancestor of Ellen Gates Starr: mother of G1NN-6F4 on FamilySearch
+LTQ7-PTR,,Thomas Rudd,,M,1485,1536-12-13,L117-JM8,G6QB-6GD,Ancestor of Ellen Gates Starr: father of PX56-N4T on FamilySearch
+LHPS-S19,,Alice Pemberton,,F,1491,1548-11-03,G5QK-LVT,P4K6-F43,Ancestor of Ellen Gates Starr: mother of PX56-N4T on FamilySearch
+G2CK-D58,,George Sparrow,,M,1488,1527,G2CK-3W2,L77Z-2H2,Ancestor of Ellen Gates Starr: father of P37T-D5W on FamilySearch
+G2CK-6Y4,,Katherine Ray,,F,1488,1535,GKZC-ZFB,M6CJ-KJF,Ancestor of Ellen Gates Starr: mother of P37T-D5W on FamilySearch
+GQN9-X3V,,Jonathan Crosborough Henchman,,M,1460,1510,,,Ancestor of Ellen Gates Starr: father of GQNM-BP6 on FamilySearch
+GWHK-98X,,Anne Maria Wilson,,F,~1460,,,,Ancestor of Ellen Gates Starr: mother of GQNM-BP6 on FamilySearch
+L117-JM8,,Thomas Rudd II,,M,1437,,,,Ancestor of Ellen Gates Starr: father of LTQ7-PTR on FamilySearch
+G6QB-6GD,,Katherine Paris,,F,~1453,1511,,,Ancestor of Ellen Gates Starr: mother of LTQ7-PTR on FamilySearch
+G5QK-LVT,,Robert Pemberton,,M,1444,1492,,,Ancestor of Ellen Gates Starr: father of LHPS-S19 on FamilySearch
+P4K6-F43,,Alice Lago,,F,1443,,,,Ancestor of Ellen Gates Starr: mother of LHPS-S19 on FamilySearch
+G2CK-3W2,,Edward Sparrow,,M,1468,,,,Ancestor of Ellen Gates Starr: father of G2CK-D58 on FamilySearch
+L77Z-2H2,,Anne Cressmore,,F,1469,1510,,,Ancestor of Ellen Gates Starr: mother of G2CK-D58 on FamilySearch
+GKZC-ZFB,,John Ray the elder,,M,1450,1503,,,Ancestor of Ellen Gates Starr: father of G2CK-6Y4 on FamilySearch
+M6CJ-KJF,,Elizabeth,,F,~1462,1520-01-27,,,Ancestor of Ellen Gates Starr: mother of G2CK-6Y4 on FamilySearch
+KD9Y-H6H,,Reinold Marvin,,M,1594-10,1662,L9C6-MZJ,284H-2MM,Ancestor of Ellen Gates Starr: father of MW8Q-PBW on FamilySearch
+L5Z6-KX9,,Mary Edwards,,F,~1599,~1661,G19F-ZVR,P9F4-BYP,Ancestor of Ellen Gates Starr: mother of MW8Q-PBW on FamilySearch
+L9C6-MZJ,,Edward Marvin Sr,,M,1547,1615-11-13,9HW4-1JW,LHN6-1WT,Ancestor of Ellen Gates Starr: father of KD9Y-H6H on FamilySearch
+284H-2MM,,Margaret,,F,~1559,~1633,,,Ancestor of Ellen Gates Starr: mother of KD9Y-H6H on FamilySearch
+G19F-ZVR,,William Edwards,,M,~1568,~1641,,,Ancestor of Ellen Gates Starr: father of L5Z6-KX9 on FamilySearch
+P9F4-BYP,,Mrs. William Edwards,,F,~1572,,,,Ancestor of Ellen Gates Starr: mother of L5Z6-KX9 on FamilySearch
+9HW4-1JW,,Reinold Marvin,,M,1513,1561-10-14,M5JY-R6S,L5GX-1NN,Ancestor of Ellen Gates Starr: father of L9C6-MZJ on FamilySearch
+LHN6-1WT,,Johanna,,F,1519,1561-10-14,,,Ancestor of Ellen Gates Starr: mother of L9C6-MZJ on FamilySearch
+M5JY-R6S,,John Marvin,,M,~1480,1533,9H8X-RHH,L5Z2-MMX,Ancestor of Ellen Gates Starr: father of 9HW4-1JW on FamilySearch
+L5GX-1NN,,Margaret,,F,~1483,1533-12-18,,,Ancestor of Ellen Gates Starr: mother of 9HW4-1JW on FamilySearch
+9H8X-RHH,,Thomas Mervyn,,M,~1454,~1504,,,Ancestor of Ellen Gates Starr: father of M5JY-R6S on FamilySearch
+L5Z2-MMX,,Christian,,F,~1458,1523,,,Ancestor of Ellen Gates Starr: mother of M5JY-R6S on FamilySearch
+LCT6-H77,,John Baldwin,,M,1612-06-23,1681-06-21,MTKP-GDJ,LRXR-2CH,Ancestor of Ellen Gates Starr: father of L6M2-SCL on FamilySearch
+LVV6-V7R,,Mary Bruen,,F,1634-06-14,1670-09-02,LDRR-FYY,LDRR-N9R,Ancestor of Ellen Gates Starr: mother of L6M2-SCL on FamilySearch
+MTKP-GDJ,,John Baldwin Sr.,,M,~1565,~1652,LZPV-VM8,L7NY-MWF,Ancestor of Ellen Gates Starr: father of LCT6-H77 on FamilySearch
+LRXR-2CH,,Hannah Birchard,,F,1561,1637-10-14,GDXZ-W47,GDRX-SHR,Ancestor of Ellen Gates Starr: mother of LCT6-H77 on FamilySearch
+LDRR-FYY,,Obadiah Bruen,,M,1606-12-06,1680,LZKJ-F1J,LDRR-F71,Ancestor of Ellen Gates Starr: father of LVV6-V7R on FamilySearch
+LDRR-N9R,,Sarah Seeley,,F,1609,1684-03-25,GXSR-D3G,L2CB-G9V,Ancestor of Ellen Gates Starr: mother of LVV6-V7R on FamilySearch
+LZPV-VM8,,Henry Baldwin,,M,~1530,1602-06-01,9XBL-CXN,MH14-CTV,Ancestor of Ellen Gates Starr: father of MTKP-GDJ on FamilySearch
+L7NY-MWF,,Alice Kinge,,F,~1535,1626-11-23,G7DT-LZS,GWXJ-1ZG,Ancestor of Ellen Gates Starr: mother of MTKP-GDJ on FamilySearch
+GDXZ-W47,,Thomas Birchard,,M,1545,1567-10-03,L41H-YM4,M6Y6-XJL,Ancestor of Ellen Gates Starr: father of LRXR-2CH on FamilySearch
+GDRX-SHR,,Mary Robinson,,F,1541,1581,GK2Q-7WY,MKVG-S2G,Ancestor of Ellen Gates Starr: mother of LRXR-2CH on FamilySearch
+LZKJ-F1J,,John Bruen,,M,1560,1625-01-01,LZ2X-XQ6,M2T1-R5V,Ancestor of Ellen Gates Starr: father of LDRR-FYY on FamilySearch
+LDRR-F71,,Anne Fox,,F,1580,1606-12,LV8K-3C4,9V1X-9NC,Ancestor of Ellen Gates Starr: mother of LDRR-FYY on FamilySearch
+GXSR-D3G,,William Seeley,,M,1584,1646-04-04,L4Y3-HRJ,LVLX-G1V,Ancestor of Ellen Gates Starr: father of LDRR-N9R on FamilySearch
+L2CB-G9V,,Alyce Bissell,,F,1580,1616-02-24,LBT2-3WR,LBT2-W8Q,Ancestor of Ellen Gates Starr: mother of LDRR-N9R on FamilySearch
+9XBL-CXN,,Richard Baldwin I,,M,1503,1552,MN3R-3C4,MMRC-2HL,Ancestor of Ellen Gates Starr: father of LZPV-VM8 on FamilySearch
+MH14-CTV,,Ellen Apuke,,F,1507,~1566,,,Ancestor of Ellen Gates Starr: mother of LZPV-VM8 on FamilySearch
+G7DT-LZS,,William Kynge,,M,~1515,1570,L1WM-THP,,Ancestor of Ellen Gates Starr: father of L7NY-MWF on FamilySearch
+GWXJ-1ZG,,Mrs Kynge,,F,~1515,,,,Ancestor of Ellen Gates Starr: mother of L7NY-MWF on FamilySearch
+L41H-YM4,,William Parker,,M,~1526,1570-09-10,L41H-R1R,LHCX-12B,Ancestor of Ellen Gates Starr: father of GDXZ-W47 on FamilySearch
+M6Y6-XJL,,Alice Hilton,,F,,,,,Ancestor of Ellen Gates Starr: mother of GDXZ-W47 on FamilySearch
+GK2Q-7WY,,Alexander Robinson,,M,1523,,GK2Q-4Y8,GZ2S-KSX,Ancestor of Ellen Gates Starr: father of GDRX-SHR on FamilySearch
+MKVG-S2G,,Esabell Backhus,,F,1523,,,,Ancestor of Ellen Gates Starr: mother of GDRX-SHR on FamilySearch
+LZ2X-XQ6,,John Bruen II,,M,1509,1587-05-14,GNFS-ZNP,GNF9-581,Ancestor of Ellen Gates Starr: father of LZKJ-F1J on FamilySearch
+M2T1-R5V,,Dorothy Holford,,F,~1543,~1585,LR7C-RRM,MLTF-ZXN,Ancestor of Ellen Gates Starr: mother of LZKJ-F1J on FamilySearch
+LV8K-3C4,,William Fox,,M,~1554,1595,,,Ancestor of Ellen Gates Starr: father of LDRR-F71 on FamilySearch
+9V1X-9NC,,Margret Orrell,,F,1553,1595-12-07,L2CL-QPX,L8X6-VMH,Ancestor of Ellen Gates Starr: mother of LDRR-F71 on FamilySearch
+L4Y3-HRJ,,William Seeley,,M,~1564,1614-06-05,LKKM-41Q,LRGH-G13,Ancestor of Ellen Gates Starr: father of GXSR-D3G on FamilySearch
+LVLX-G1V,,Alice Blockswiche,,F,~1560,,,PH6V-W3X,Ancestor of Ellen Gates Starr: mother of GXSR-D3G on FamilySearch
+LBT2-3WR,,William Bissell,,M,~1546,1612,PC7B-D6Y,GP7T-N4M,Ancestor of Ellen Gates Starr: father of L2CB-G9V on FamilySearch
+LBT2-W8Q,,Alice Chamber,,F,1549,1611,GLZ7-DGB,PZ8S-SKN,Ancestor of Ellen Gates Starr: mother of L2CB-G9V on FamilySearch
+MN3R-3C4,,Robert Baldwin of Dundridge,,M,~1470,,,,Ancestor of Ellen Gates Starr: father of 9XBL-CXN on FamilySearch
+MMRC-2HL,,Agnes Dolte,,F,~1472,,G7MR-X5T,G783-S25,Ancestor of Ellen Gates Starr: mother of 9XBL-CXN on FamilySearch
+L1WM-THP,,John Kinge,,M,1485,1543,,,Ancestor of Ellen Gates Starr: father of G7DT-LZS on FamilySearch
+L41H-R1R,,John Parker,,M,~1508,,LZLN-4Q2,L4G1-CMH,Ancestor of Ellen Gates Starr: father of L41H-YM4 on FamilySearch
+LHCX-12B,,Mrs John Parker,,F,1510,,,,Ancestor of Ellen Gates Starr: mother of L41H-YM4 on FamilySearch
+GK2Q-4Y8,,Richard Robinson,,M,1498,,LZ2Y-D12,G1GL-18Q,Ancestor of Ellen Gates Starr: father of GK2Q-7WY on FamilySearch
+GZ2S-KSX,,Mary Robart,,F,~1495,,,,Ancestor of Ellen Gates Starr: mother of GK2Q-7WY on FamilySearch
+GNFS-ZNP,,John Bruen,,M,1486,1532-06-05,G56M-KSF,P9Q8-LVS,Ancestor of Ellen Gates Starr: father of LZ2X-XQ6 on FamilySearch
+GNF9-581,,Mary Otley,,F,1485-04-25,1510,PZZH-NTP,,Ancestor of Ellen Gates Starr: mother of LZ2X-XQ6 on FamilySearch
+LR7C-RRM,,Thomas Holford,,M,1508,1569-09-24,L8PF-LWM,L8PF-LQ8,Ancestor of Ellen Gates Starr: father of M2T1-R5V on FamilySearch
+MLTF-ZXN,,Jane Montgomery Booth,,F,~1505,1569-09-24,KNWM-Q28,GBY1-8MY,Ancestor of Ellen Gates Starr: mother of M2T1-R5V on FamilySearch
+L2CL-QPX,,Henry Orrell,,M,~1510,,9MMG-8T9,KC94-3WM,Ancestor of Ellen Gates Starr: father of 9V1X-9NC on FamilySearch
+L8X6-VMH,,Ellen Leyland,,F,~1531,1620,K4F9-VC7,GZ7Y-R38,Ancestor of Ellen Gates Starr: mother of 9V1X-9NC on FamilySearch
+LKKM-41Q,,Thomas Seeley,,M,~1538,1579-10-04,PNHG-7QB,GG6P-9NG,Ancestor of Ellen Gates Starr: father of L4Y3-HRJ on FamilySearch
+LRGH-G13,,Elizabeth Mitchell,,F,1539-07-11,1564-02-24,PNJX-5NM,,Ancestor of Ellen Gates Starr: mother of L4Y3-HRJ on FamilySearch
+PH6V-W3X,,Agnes,,F,~1520,,,,Ancestor of Ellen Gates Starr: mother of LVLX-G1V on FamilySearch
+PC7B-D6Y,,Thomas Bissell,,M,~1520,1595-07,,,Ancestor of Ellen Gates Starr: father of LBT2-3WR on FamilySearch
+GP7T-N4M,,Elizabeth Masson,,F,~1521,,GCGK-BRH,,Ancestor of Ellen Gates Starr: mother of LBT2-3WR on FamilySearch
+GLZ7-DGB,,William Chambers,,M,1525,,,,Ancestor of Ellen Gates Starr: father of LBT2-W8Q on FamilySearch
+PZ8S-SKN,,Margarett De Gyll,,F,1523,1600-01-13,,,Ancestor of Ellen Gates Starr: mother of LBT2-W8Q on FamilySearch
+G7MR-X5T,,William Dolte,,M,1450,~1524,,,Ancestor of Ellen Gates Starr: father of MMRC-2HL on FamilySearch
+G783-S25,,Jane Lancelyn,,F,1450,1536,,,Ancestor of Ellen Gates Starr: mother of MMRC-2HL on FamilySearch
+LZLN-4Q2,,Lawrence Parker,,M,1483,1565-02-20,,,Ancestor of Ellen Gates Starr: father of L41H-R1R on FamilySearch
+L4G1-CMH,,Isabelle Brockholes,,F,,,,,Ancestor of Ellen Gates Starr: mother of L41H-R1R on FamilySearch
+LZ2Y-D12,,John Mason Robinson I,,M,1478,1548,,,Ancestor of Ellen Gates Starr: father of GK2Q-4Y8 on FamilySearch
+G1GL-18Q,,Ann Maria Rayner,,F,1480,1550,,,Ancestor of Ellen Gates Starr: mother of GK2Q-4Y8 on FamilySearch
+G56M-KSF,,James Boreham le Bruen,,M,1442,~1514,,,Ancestor of Ellen Gates Starr: father of GNFS-ZNP on FamilySearch
+P9Q8-LVS,,Anne Starke,,F,1446,1500,,,Ancestor of Ellen Gates Starr: mother of GNFS-ZNP on FamilySearch
+PZZH-NTP,,Thomas Otley,,M,1424,1485,,,Ancestor of Ellen Gates Starr: father of GNF9-581 on FamilySearch
+L8PF-LWM,,John Holford,,M,1482,1545,,,Ancestor of Ellen Gates Starr: father of LR7C-RRM on FamilySearch
+L8PF-LQ8,,Margery Brereton,,F,1486,,,,Ancestor of Ellen Gates Starr: mother of LR7C-RRM on FamilySearch
+KNWM-Q28,,William Booth,,M,1473-06-11,1519-11-09,,,Ancestor of Ellen Gates Starr: father of MLTF-ZXN on FamilySearch
+GBY1-8MY,,Alionoria Ellen De Montgomery,,F,~1475,,,,Ancestor of Ellen Gates Starr: mother of MLTF-ZXN on FamilySearch
+9MMG-8T9,,John Orrell,,M,~1470,,,,Ancestor of Ellen Gates Starr: father of L2CL-QPX on FamilySearch
+KC94-3WM,,Helene Aderton,,F,~1470,,,,Ancestor of Ellen Gates Starr: mother of L2CL-QPX on FamilySearch
+K4F9-VC7,,Edward William Leyland,,M,~1511,,,,Ancestor of Ellen Gates Starr: father of L8X6-VMH on FamilySearch
+GZ7Y-R38,,Margaret Wilson,,F,1510,1557,,,Ancestor of Ellen Gates Starr: mother of L8X6-VMH on FamilySearch
+PNHG-7QB,,William Seely,,M,~1514,1565-12-08,,,Ancestor of Ellen Gates Starr: father of LKKM-41Q on FamilySearch
+GG6P-9NG,,Elizabeth Burr,,F,1517,1560-09-06,,,Ancestor of Ellen Gates Starr: mother of LKKM-41Q on FamilySearch
+PNJX-5NM,,John Mitchell,,M,1515,1543,,,Ancestor of Ellen Gates Starr: father of LRGH-G13 on FamilySearch
+GCGK-BRH,,Brian Bailles,,M,~1500,1579,,,Ancestor of Ellen Gates Starr: father of GP7T-N4M on FamilySearch
+L1ST-HC9,,William Southmayd I,,M,~1600,1646-02-20,,,Ancestor of Ellen Gates Starr: father of 9KG3-R8R on FamilySearch
+LZK1-QM2,,Millicent Addis,,F,~1623,~1689,LZZZ-WY4,L8B4-4KJ,Ancestor of Ellen Gates Starr: mother of 9KG3-R8R on FamilySearch
+LZZZ-WY4,,William Addis,,M,~1604,,MS9Y-5QB,,Ancestor of Ellen Gates Starr: father of LZK1-QM2 on FamilySearch
+L8B4-4KJ,,Millicent Wood,,F,1602-06-27,~1634,LHZM-6VW,LHCF-D4S,Ancestor of Ellen Gates Starr: mother of LZK1-QM2 on FamilySearch
+MS9Y-5QB,,Thomas Addis,,M,~1582,~1625,,PJXP-DL8,Ancestor of Ellen Gates Starr: father of LZZZ-WY4 on FamilySearch
+LHZM-6VW,,William Wood,,M,1570,1610-09-24,2QB5-2GZ,M3C1-FJ4,Ancestor of Ellen Gates Starr: father of L8B4-4KJ on FamilySearch
+LHCF-D4S,,Millicent Flower,,F,~1572,1609,G4G3-LNL,,Ancestor of Ellen Gates Starr: mother of L8B4-4KJ on FamilySearch
+PJXP-DL8,,Alyce Stape,,F,1529,1610,,,Ancestor of Ellen Gates Starr: mother of MS9Y-5QB on FamilySearch
+2QB5-2GZ,,Robert A Wood Jr.,,M,1535,1582-02-07,2QB5-K7R,2QB5-27X,Ancestor of Ellen Gates Starr: father of LHZM-6VW on FamilySearch
+M3C1-FJ4,,Mary Browne,,F,~1539,,PJXP-P1X,PJXP-BT1,Ancestor of Ellen Gates Starr: mother of LHZM-6VW on FamilySearch
+G4G3-LNL,,John Flower IV,,M,1525,1572,G13P-MKZ,PJXP-1FZ,Ancestor of Ellen Gates Starr: father of LHCF-D4S on FamilySearch
+2QB5-K7R,,Robert Ambler Wood,,M,1500,1582-02-07,LYRS-8V6,LYRS-T46,Ancestor of Ellen Gates Starr: father of 2QB5-2GZ on FamilySearch
+2QB5-27X,,Margaret Niblett,,F,1505,1580-10-22,,K24Y-J9S,Ancestor of Ellen Gates Starr: mother of 2QB5-2GZ on FamilySearch
+PJXP-P1X,,Matthew Browne,,M,1502,1557-08-06,,,Ancestor of Ellen Gates Starr: father of M3C1-FJ4 on FamilySearch
+PJXP-BT1,,Fredeswith Guildford,,F,1502,,,,Ancestor of Ellen Gates Starr: mother of M3C1-FJ4 on FamilySearch
+G13P-MKZ,,John Flower III,,M,1477,1565-02-25,PZT7-7BP,PNS6-BQY,Ancestor of Ellen Gates Starr: father of G4G3-LNL on FamilySearch
+PJXP-1FZ,,Agnes Gregory,,F,1496,1564,MJTV-PZQ,L13N-3LL,Ancestor of Ellen Gates Starr: mother of G4G3-LNL on FamilySearch
+LYRS-8V6,,Richard Wood,,M,1480-07-08,1553-03-15,,,Ancestor of Ellen Gates Starr: father of 2QB5-K7R on FamilySearch
+LYRS-T46,,Christabell Ambler,,F,~1480,~1518,,,Ancestor of Ellen Gates Starr: mother of 2QB5-K7R on FamilySearch
+K24Y-J9S,,Johanna Sprouse,,F,1484,1528-10-23,,,Ancestor of Ellen Gates Starr: mother of 2QB5-27X on FamilySearch
+PZT7-7BP,,John Flower II,,M,1450,1515,,,Ancestor of Ellen Gates Starr: father of G13P-MKZ on FamilySearch
+PNS6-BQY,,Alice Sloper,,F,~1455,~1515,,,Ancestor of Ellen Gates Starr: mother of G13P-MKZ on FamilySearch
+MJTV-PZQ,,Richard Gregorie,,M,1475,,,,Ancestor of Ellen Gates Starr: father of PJXP-1FZ on FamilySearch
+L13N-3LL,,Maude Mowbury,,F,~1477,,,,Ancestor of Ellen Gates Starr: mother of PJXP-1FZ on FamilySearch
