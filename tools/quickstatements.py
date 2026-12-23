@@ -85,7 +85,7 @@ def read_wikidata(people):
             for lang, label in e["labels"].items():
                 facts[q]["L" + lang].add(label["value"])
                 facts[q]["languages"].add(lang)
-            for prop in ("P2889", "P22", "P25", "P40"):
+            for prop in ("P2889", "P22", "P25", "P40", "P26"):
                 for c in e["claims"].get(prop, []):
                     if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
                         v = c["mainsnak"]["datavalue"]["value"]
@@ -172,6 +172,21 @@ def make(people, holders, facts, year):
                     continue
                 if child not in facts[qid[parent]]["P40"]:
                     lines.append([qid[parent], "P40", child, "S2889", f'"{parent}"'])
+
+    # Each child's father and mother are married to each other: linked both ways, first in the batch
+    # (Emma, 2026-12-22: "a big spouse connecting thing at the beginning").
+    spouses, couples = [], set()
+    for f, p in people.items():
+        fa, mo = p["father"], p["mother"]
+        if not (fa and mo and qid.get(fa) and qid.get(mo)) or (fa, mo) in couples:
+            continue
+        couples.add((fa, mo))
+        a, b = qid[fa], qid[mo]
+        if b not in facts[a]["P26"]:
+            spouses.append([a, "P26", b, "S2889", f'"{fa}"'])
+        if a not in facts[b]["P26"]:
+            spouses.append([b, "P26", a, "S2889", f'"{mo}"'])
+    lines[:0] = spouses
 
     # Going up the line: whoever is created has their own missing parents created too.
     queue, seen = list(children), set()
