@@ -901,25 +901,25 @@ LZPV-5PC,Q137184560,Isabella Maria Antonia von Althann,,F,1690-01-22,1720-10-05,
 KJ46-LRY,Q137215377,Maria Eusebia Nothaft von Wernberg,,F,1644-03-28,1710-10-10,,,"Husband and daughter Maria Elisabeth Judith match Wikidata, which has no dates"
 KJ46-LT4,Q137215589,Ernst Friedrich von Breuner-Aspern,,M,1634-12-25,1681-12-30,,,"Wife and daughter Maria Elisabeth Judith match Wikidata, which has no dates"
 G9XV-QRP,Q2345132,Stephen Taylor,,M,1910-12-30,1988-02-01,LQ12-CQS,G9XV-4MQ,"Birth, birthplace, death, wife and both parents match English Wikipedia"
-LQ12-CQS,Q142886034,John Reginald Taylor,,M,1878,,,,Father of Stephen Taylor on FamilySearch and English Wikipedia
-G9XV-4MQ,Q142886037,Beatrice Violet Lake,,F,~1887,,,,Mother of Stephen Taylor on FamilySearch and English Wikipedia
+LQ12-CQS,Q142886034,John Reginald Taylor,,M,1878,,G9XV-HVR,KG2H-VFB,Father of Stephen Taylor on FamilySearch and English Wikipedia
+G9XV-4MQ,Q142886037,Beatrice Violet Lake,,F,~1887,,L8CM-MWV,K4F5-N1F,Mother of Stephen Taylor on FamilySearch and English Wikipedia
 GDTN-SXD,Q5080036,Charles Lambe,,M,1900-12-20,1960-08-29,9ZW7-KC4,LY6Z-ZZB,"Both parents match English Wikipedia; FamilySearch has his christening, 23 March 1901, three months after his birth"
 9ZW7-KC4,Q142886038,Henry Edward Lambe,,M,1858-03-18,1908-08-05,,,Father of Charles Lambe on FamilySearch and English Wikipedia
-LY6Z-ZZB,Q142886039,Lilian Hope Bramwell,,F,1871-02-17,1944-05-01,,,Mother of Charles Lambe on FamilySearch and English Wikipedia
+LY6Z-ZZB,Q142886039,Lilian Hope Bramwell,,F,1871-02-17,1944-05-01,987G-VC6,987G-VCK,Mother of Charles Lambe on FamilySearch and English Wikipedia
 L44Z-KH6,Q5485307,Frank Beswick,,M,1911-08-21,1987-08-17,MKB1-JK2,L44Z-NCT,"Birth, death and both parents match English Wikipedia"
-MKB1-JK2,Q142886042,Jesse Smith Beswick,,M,1869-05-09,1947-12-28,,,Father of Frank Beswick; death date matches English Wikipedia
+MKB1-JK2,Q142886042,Jesse Smith Beswick,,M,1869-05-09,1947-12-28,LVLV-RHC,L4HD-NTG,Father of Frank Beswick; death date matches English Wikipedia
 L44Z-NCT,Q142886045,Amy Adelaide Clarke,,F,1874-10,,,,Mother of Frank Beswick on FamilySearch and English Wikipedia
 MXX9-F4Z,Q2690847,Robert Wright,,M,1869-10-15,1964-06-27,MXX9-FHP,MXX9-FC9,"Birth, death and both parents match English Wikipedia"
 MXX9-FHP,Q142886049,John Wright,,M,1840,,,,Father of Robert Alderson Wright on FamilySearch and English Wikipedia
 MXX9-FC9,Q142886052,Elizabeth Middleton Carr,,F,1847,,,,Mother of Robert Alderson Wright on FamilySearch and English Wikipedia
 LT6M-BGG,Q5534547,Geoffrey Crowther,,M,1907-05-13,1972-02-05,LT6M-TNV,LT6M-BQQ,"Birth, death and both parents match English Wikipedia"
-LT6M-TNV,Q142886055,Charles Crowther,,M,1876-08-06,1964-12-08,,,Father of Geoffrey Crowther; years match English Wikipedia
-LT6M-BQQ,Q142886058,Hilda Louise Reed,,F,1877,,,,Mother of Geoffrey Crowther on FamilySearch and English Wikipedia
+LT6M-TNV,Q142886055,Charles Crowther,,M,1876-08-06,1964-12-08,L8WK-4ZR,KKM4-FWC,Father of Geoffrey Crowther; years match English Wikipedia
+LT6M-BQQ,Q142886058,Hilda Louise Reed,,F,1877,,P43B-DZ5,P43Y-2KR,Mother of Geoffrey Crowther on FamilySearch and English Wikipedia
 LK1S-WTY,Q6141135,James Peddie,,M,1905-04-04,1978-04-13,LDTB-PPM,LDTB-546,"Birth, death year, wife and both parents match English Wikipedia"
-LDTB-PPM,Q142886059,Crofton Peddie,,M,1863-05-26,1938,,,Father of James Peddie; years match English Wikipedia
-LDTB-546,Q142886060,Ethel Whisker,,F,1869-12-09,,,,Mother of James Peddie on FamilySearch and English Wikipedia
+LDTB-PPM,Q142886059,Crofton Peddie,,M,1863-05-26,1938,LDTB-TFJ,KV5Y-7V8,Father of James Peddie; years match English Wikipedia
+LDTB-546,Q142886060,Ethel Whisker,,F,1869-12-09,,LK1S-H8Y,LK1S-HGQ,Mother of James Peddie on FamilySearch and English Wikipedia
 PVSZ-Q8L,Q7324959,Dick Crawshaw,,M,1917-09-25,1986-07-16,96QZ-LD9,PQHS-PC4,Created on FamilySearch under his parents; both parents and Salford match English Wikipedia
-96QZ-LD9,Q142886061,Percy Eli Lee Crawshaw,,M,1878-03-22,1946,,,"Father of Dick Crawshaw; lived in Salford, wife matches English Wikipedia"
+96QZ-LD9,Q142886061,Percy Eli Lee Crawshaw,,M,1878-03-22,1946,P8QQ-747,9KCJ-PCB,"Father of Dick Crawshaw; lived in Salford, wife matches English Wikipedia"
 PQHS-PC4,Q142886062,Beatrice Levanis Barritt,,F,1889-02-02,,,,Mother of Dick Crawshaw; English Wikipedia spells her surname Barrett
 PVSZ-Z13,Q6530863,Leslie Hale,,M,1902-07-13,1985-05-09,PVSZ-LWV,,Created on FamilySearch with the dates and father given in English Wikipedia
 PVSZ-LWV,Q142886063,Benjamin George Hale,,M,,,,,Father of Leslie Hale in English Wikipedia; created on FamilySearch
@@ -936,56 +936,148 @@ K8SW-37N,Q60141,Heinrich Barth,,M,1821-02-16,1865-11-25,MVTC-H2K,MVTC-H2C,"Birth
 MVTC-H2K,Q142886069,Johann Christoph Heinrich Barth,,M,~1795,,,,Father of Heinrich Barth on FamilySearch and English Wikipedia
 MVTC-H2C,Q142886070,Charlotte Karoline Zadow,,F,~1799,,,,Mother of Heinrich Barth on FamilySearch and English Wikipedia
 29WW-3QW,Q80288,Martin Frobisher,,M,~1535,1594-11-15,G7VG-5RL,LH5W-N1X,"Birth, death and both parents match English Wikipedia"
-G7VG-5RL,Q142886071,Bernard Frobisher,,M,1509,1542,,,Father of Martin Frobisher on FamilySearch and English Wikipedia
-LH5W-N1X,Q142886072,Margaret Yorke,,F,~1517,1549-09,,,Mother of Martin Frobisher on FamilySearch and English Wikipedia
+G7VG-5RL,Q142886071,Bernard Frobisher,,M,1509,1542,LWVQ-813,LHDH-QBC,Father of Martin Frobisher on FamilySearch and English Wikipedia
+LH5W-N1X,Q142886072,Margaret Yorke,,F,~1517,1549-09,,L87T-QLP,Mother of Martin Frobisher on FamilySearch and English Wikipedia
 2Z3H-6PJ,Q325408,William Laud,,M,1573-10-07,1645-01-10,G73W-SXK,LB1D-NRH,"Birth, death and both parents match English Wikipedia"
 G73W-SXK,Q142886073,William Laud,,M,~1546,1594-04-11,,,Father of William Laud on FamilySearch and English Wikipedia
-LB1D-NRH,Q142886074,Lucy Webb,,F,1528,1600-11-24,,,Mother of William Laud on FamilySearch and English Wikipedia
+LB1D-NRH,Q142886074,Lucy Webb,,F,1528,1600-11-24,M3X4-2NF,,Mother of William Laud on FamilySearch and English Wikipedia
 L6S8-GKL,Q735697,John Selden,,M,1584-12-16,1654-11-30,G8M1-LX8,G31N-N7D,"Birth, death and both parents match English Wikipedia"
 G8M1-LX8,Q142886075,John Selden,,M,~1550,1616-01,,,Father of John Selden on FamilySearch and English Wikipedia
-G31N-N7D,Q142886076,Margaret Baker,,F,1555,1597-02-01,,,Mother of John Selden on FamilySearch and English Wikipedia
+G31N-N7D,Q142886076,Margaret Baker,,F,1555,1597-02-01,GWYP-T45,,Mother of John Selden on FamilySearch and English Wikipedia
 9VH4-1G8,Q173147,Mike Hailwood,,M,1940-04-02,1981-03-23,GF7B-W5T,G86W-1B6,"Birth, death, wife and father match English Wikipedia; mother from FamilySearch"
-GF7B-W5T,Q142886077,Stanley William Bailey Hailwood,,M,1902-02-02,,,,"Father of Mike Hailwood; FamilySearch has Stanley Michael Bailey Hailwood, English Wikipedia Stanley William Bailey Hailwood"
-G86W-1B6,Q142886078,Nellie Bryant,,F,1908-06-23,,,,Mother of Mike Hailwood on FamilySearch
+GF7B-W5T,Q142886077,Stanley William Bailey Hailwood,,M,1902-02-02,,GF7Y-5WL,,"Father of Mike Hailwood; FamilySearch has Stanley Michael Bailey Hailwood, English Wikipedia Stanley William Bailey Hailwood"
+G86W-1B6,Q142886078,Nellie Bryant,,F,1908-06-23,,G86W-26P,L58H-XM6,Mother of Mike Hailwood on FamilySearch
 LCPB-D9G,Q656507,Sydney Greenstreet,,M,1879-12-27,1954-01-18,KLWG-VCQ,K8F4-TTC,"Birth, death and both parents match English Wikipedia"
-KLWG-VCQ,Q142886079,John Jarvis Greenstreet,,M,1847-12,1898-11-03,,,Father of Sydney Greenstreet on FamilySearch and English Wikipedia
-K8F4-TTC,Q142886080,Ann Baker,,F,1852,1931-05-18,,,Mother of Sydney Greenstreet on FamilySearch and English Wikipedia
+KLWG-VCQ,Q142886079,John Jarvis Greenstreet,,M,1847-12,1898-11-03,9VDB-Q58,G14M-HNF,Father of Sydney Greenstreet on FamilySearch and English Wikipedia
+K8F4-TTC,Q142886080,Ann Baker,,F,1852,1931-05-18,G9YC-KLS,KL4M-BGZ,Mother of Sydney Greenstreet on FamilySearch and English Wikipedia
 MPVK-L23,Q522803,Edward Arnold,,M,1890-02-18,1956-04-26,MPVK-L2L,MPVK-L21,"Birth, death and both parents match English Wikipedia"
-MPVK-L2L,Q142886081,Carl Schneider,,M,1855,1911-01-18,,,Father of Edward Arnold on FamilySearch and English Wikipedia
-MPVK-L21,Q142886082,Elizabeth Ohse,,F,1850,,,,Mother of Edward Arnold on FamilySearch and English Wikipedia
+MPVK-L2L,Q142886081,Carl Schneider,,M,1855,1911-01-18,9ZMV-8VF,9ZMV-8VN,Father of Edward Arnold on FamilySearch and English Wikipedia
+MPVK-L21,Q142886082,Elizabeth Ohse,,F,1850,,9NX4-6ZV,9NX4-6ZK,Mother of Edward Arnold on FamilySearch and English Wikipedia
 MGXL-M4P,Q980417,John Ballance,,M,1839-03-27,1893-04-27,KZLT-LQ3,94HD-KXS,"Birth, death and both parents match English Wikipedia"
-KZLT-LQ3,Q142886083,Samuel Ballance,,M,1800,1879-10-01,,,Father of John Ballance on FamilySearch and English Wikipedia
-94HD-KXS,Q142886085,Mary McNiece,,F,~1817,1864,,,Mother of John Ballance on FamilySearch and English Wikipedia
+KZLT-LQ3,Q142886083,Samuel Ballance,,M,1800,1879-10-01,94HD-VC4,,Father of John Ballance on FamilySearch and English Wikipedia
+94HD-KXS,Q142886085,Mary McNiece,,F,~1817,1864,94HD-6HL,,Mother of John Ballance on FamilySearch and English Wikipedia
 MV3Z-PNC,Q317574,Mack Sennett,,M,1880-01-17,1960-11-05,MV3Z-PJJ,LVP5-ZZT,FamilySearch ID already on Wikidata; both parents match English Wikipedia
-MV3Z-PJJ,Q142886086,John Francis Sinnott,,M,1852-05,1904,,,Father of Mack Sennett on FamilySearch
-LVP5-ZZT,Q142886087,Catherine E Foy,,F,1848-05-20,1936-09-15,,,Mother of Mack Sennett on FamilySearch
+MV3Z-PJJ,Q142886086,John Francis Sinnott,,M,1852-05,1904,G771-PBD,G771-5XP,Father of Mack Sennett on FamilySearch
+LVP5-ZZT,Q142886087,Catherine E Foy,,F,1848-05-20,1936-09-15,LVP5-ZPW,LVP5-8W7,Mother of Mack Sennett on FamilySearch
 KLJ2-MW5,Q273034,Lucy Maud Montgomery,,F,1874-11-30,1942-04-24,KGJK-MRP,KGJK-MYV,FamilySearch ID already on Wikidata; both parents match English Wikipedia
-KGJK-MRP,Q142886088,Hugh John Montgomery,,M,1841-08-28,1900-01-16,,,Father of Lucy Maud Montgomery on FamilySearch
-KGJK-MYV,Q142886089,Clara Woolner MacNeill,,F,1853-04-05,1876-09-14,,,Mother of Lucy Maud Montgomery on FamilySearch
+KGJK-MRP,Q142886088,Hugh John Montgomery,,M,1841-08-28,1900-01-16,LWYZ-9PR,LHGT-5K8,Father of Lucy Maud Montgomery on FamilySearch
+KGJK-MYV,Q142886089,Clara Woolner MacNeill,,F,1853-04-05,1876-09-14,L4QT-BHJ,27VG-2YY,Mother of Lucy Maud Montgomery on FamilySearch
 L51J-C92,Q184337,G. H. Hardy,,M,1877-02-07,1947-12-01,MXXV-FN7,93Z1-6P3,FamilySearch ID already on Wikidata; parents from FamilySearch
-MXXV-FN7,Q142886090,Isaac Hardy,,M,1842-08-18,1901-08-30,,,Father of G. H. Hardy on FamilySearch
-93Z1-6P3,Q142886091,Sophia Hall,,F,1846,1918-12-02,,,Mother of G. H. Hardy on FamilySearch
+MXXV-FN7,Q142886090,Isaac Hardy,,M,1842-08-18,1901-08-30,M7W7-9QX,M7W7-977,Father of G. H. Hardy on FamilySearch
+93Z1-6P3,Q142886091,Sophia Hall,,F,1846,1918-12-02,G937-9D4,KFXC-8VV,Mother of G. H. Hardy on FamilySearch
 KD99-DPX,Q166835,Wallace Stevens,,M,1879-10-02,1955-08-02,KGLS-SHC,KH5T-YVX,FamilySearch ID already on Wikidata; parents from FamilySearch
-KGLS-SHC,Q142886092,Garret Barckalow Stevens,,M,1848-09,1911-07-14,,,Father of Wallace Stevens on FamilySearch
-KH5T-YVX,Q142886093,Mary Catherine Zeller,,F,1848-09-01,1912-07-16,,,Mother of Wallace Stevens on FamilySearch
+KGLS-SHC,Q142886092,Garret Barckalow Stevens,,M,1848-09,1911-07-14,L5RG-BZY,L11B-1KJ,Father of Wallace Stevens on FamilySearch
+KH5T-YVX,Q142886093,Mary Catherine Zeller,,F,1848-09-01,1912-07-16,L4BJ-PLT,GQ77-WGB,Mother of Wallace Stevens on FamilySearch
 9SNR-3VY,Q154655,V. Gordon Childe,,M,1892-04-14,1957-10-19,GQH1-XS2,941T-71F,FamilySearch ID already on Wikidata; both parents match English Wikipedia
-GQH1-XS2,Q142886094,Stephen Henry Childe,,M,1844-08-27,,,,"Father of V. Gordon Childe on FamilySearch; death year differs (1928 there, 1923 on English Wikipedia), so left out"
-941T-71F,Q142886095,Harriet Eliza Gordon,,F,1853,1910,,,Mother of V. Gordon Childe on FamilySearch
+GQH1-XS2,Q142886094,Stephen Henry Childe,,M,1844-08-27,,GQH1-Z1Y,GQH1-ZXC,"Father of V. Gordon Childe on FamilySearch; death year differs (1928 there, 1923 on English Wikipedia), so left out"
+941T-71F,Q142886095,Harriet Eliza Gordon,,F,1853,1910,G1SQ-3V8,G1S3-B7X,Mother of V. Gordon Childe on FamilySearch
 L55L-92H,Q2035136,Tom Thomson,,M,1877-08-05,1917-07-08,L552-PKM,KLN5-VLZ,FamilySearch ID already on Wikidata; parents from FamilySearch
-L552-PKM,Q142886096,John Thomson,,M,1840-02-03,1930-09-01,,,Father of Tom Thomson on FamilySearch
-KLN5-VLZ,Q142886097,Margaret Matheson,,F,1841,1925-01-21,,,Mother of Tom Thomson on FamilySearch
+L552-PKM,Q142886096,John Thomson,,M,1840-02-03,1930-09-01,PH79-43B,LRR3-9KF,Father of Tom Thomson on FamilySearch
+KLN5-VLZ,Q142886097,Margaret Matheson,,F,1841,1925-01-21,9SG3-FDW,LRR3-N2P,Mother of Tom Thomson on FamilySearch
 MQQ7-RYX,Q1354277,L. S. Lowry,,M,1887-11-01,1976-02-23,MQQ7-RB5,MQQ7-R19,FamilySearch ID already on Wikidata; parents' first names match English Wikipedia
-MQQ7-RB5,Q142886098,Robert Stephens McAll Lowry,,M,1857-06-04,1932-02-10,,,Father of L. S. Lowry on FamilySearch
-MQQ7-R19,Q142886099,Elizabeth Hobson,,F,1858-03-05,1939-10-12,,,Mother of L. S. Lowry on FamilySearch
+MQQ7-RB5,Q142886098,Robert Stephens McAll Lowry,,M,1857-06-04,1932-02-10,MDLB-95M,MDLB-95X,Father of L. S. Lowry on FamilySearch
+MQQ7-R19,Q142886099,Elizabeth Hobson,,F,1858-03-05,1939-10-12,M3LX-HSN,M3LX-HP2,Mother of L. S. Lowry on FamilySearch
 KZRZ-T8Z,Q356407,John Snow,,M,1813-03-15,1858-06-16,MJ28-LZZ,MJ28-LZY,FamilySearch ID already on Wikidata; parents' first names match English Wikipedia
-MJ28-LZZ,Q142886100,William Snow,,M,1784,1846,,,Father of John Snow on FamilySearch
-MJ28-LZY,Q142886101,Frances Askham,,F,1789,1860,,,Mother of John Snow on FamilySearch
+MJ28-LZZ,Q142886100,William Snow,,M,1784,1846,GKRM-QLQ,MJ2T-725,Father of John Snow on FamilySearch
+MJ28-LZY,Q142886101,Frances Askham,,F,1789,1860,MPN6-LHN,MXZQ-MZ8,Mother of John Snow on FamilySearch
 M8ZX-R5W,Q272706,Georgette Heyer,,F,1902-08-16,1974-07-04,L196-QQW,L196-QPQ,FamilySearch ID already on Wikidata; both parents match English Wikipedia
-L196-QQW,Q142886102,George Heyer,,M,1869,1925,,,Father of Georgette Heyer on FamilySearch
-L196-QPQ,Q142886103,Sylvia Watkins,,F,1876,,,,Mother of Georgette Heyer on FamilySearch
+L196-QQW,Q142886102,George Heyer,,M,1869,1925,L145-GTZ,L145-R9Z,Father of Georgette Heyer on FamilySearch
+L196-QPQ,Q142886103,Sylvia Watkins,,F,1876,,MMHP-YM3,L196-Z62,Mother of Georgette Heyer on FamilySearch
 K4FH-8J6,Q460241,Alice Eastwood,,F,1859-01-19,1953-10-30,GKHB-LXC,GKHB-151,FamilySearch ID already on Wikidata; parents from FamilySearch; the mother's death fits English Wikipedia (Alice was six)
-GKHB-LXC,Q142886105,Colin Skinner Eastwood,,M,1827-05,1918-12-27,,,Father of Alice Eastwood on FamilySearch
+GKHB-LXC,Q142886105,Colin Skinner Eastwood,,M,1827-05,1918-12-27,PFDM-BBJ,MJMQ-HQK,Father of Alice Eastwood on FamilySearch
 GKHB-151,Q142886106,Elizabeth Jane Gowdy,,F,1837,1865-01-07,,,Mother of Alice Eastwood on FamilySearch
 KH3T-8T3,Q104636256,Jonah Sanford,,M,1749,1824,LZLP-RVH,LHD4-9V9,FamilySearch ID already on Wikidata; parents from FamilySearch
-LZLP-RVH,Q142886107,Ephraim Sanford,,M,1704-03-24,1788-11-05,,,Father of Jonah Sanford on FamilySearch
-LHD4-9V9,Q142886108,Esther Heaton,,F,1709-04-27,1796-03-18,,,Mother of Jonah Sanford on FamilySearch
+LZLP-RVH,Q142886107,Ephraim Sanford,,M,1704-03-24,1788-11-05,GM4V-165,,Father of Jonah Sanford on FamilySearch
+LHD4-9V9,Q142886108,Esther Heaton,,F,1709-04-27,1796-03-18,LZFQ-VY8,LHN7-FPJ,Mother of Jonah Sanford on FamilySearch
+MK1X-2DT,Q1905130,Per Axel Rydberg,,M,1860-07-06,1931-07-25,MK1X-26T,MK1X-2X4,Dates match Wikidata; parents on FamilySearch only (English Wikipedia names none)
+K8YG-N25,Q1064899,Charles Horton Peck,,M,1833-03-30,1917-07-11,LCX4-QPX,LCX4-QRX,Dates match Wikidata; parents Joel B. Peck and Pamelia Horton match English Wikipedia
+L2KZ-55K,Q5894710,Herbert Fuller Wernham,,M,1879-09-24,1941-09-20,M9YG-PNF,L2KZ-GLZ,Dates match Wikidata; parents on FamilySearch only (English Wikipedia names none)
+LJNT-3GP,Q352914,Karel Jaromír Erben,,M,1811-11-07,1870-11-21,LJNT-3RM,LJNT-31Y,Dates match Wikidata; parents on FamilySearch only (English Wikipedia names none)
+KZ25-R5S,Q3892474,Janet Russell Perkins,,F,1853,1933-07-07,KH6G-B71,KCTY-43Z,"Wikidata has GQY7-ZNZ, merged into KZ25-R5S on FamilySearch in 2021; parents Cyrus Grosvenor Perkins and Jane Rose Houghteling match English Wikipedia"
+G9XV-HVR,,Dr James Taylor,,M,1840-11,1912-01-14,,,Father of John Reginald Taylor on FamilySearch; dates from their FamilySearch page
+KG2H-VFB,,Annie Curtis,,F,1835,,,,Mother of John Reginald Taylor on FamilySearch; dates from their FamilySearch page
+L8CM-MWV,,William Alfred Lake,,M,1852,,,,Father of Beatrice Violet Lake on FamilySearch; dates from their FamilySearch page
+K4F5-N1F,,Sophia Ann Willsher,,F,1851,,,,Mother of Beatrice Violet Lake on FamilySearch; dates from their FamilySearch page
+987G-VC6,,Dr. John Byrom Bramwell,,M,1822-11-12,1882-04-23,,,Father of Lilian Hope Bramwell on FamilySearch; dates from their FamilySearch page
+987G-VCK,,Hughina Margaret Fairlie,,F,1832,1921-11-20,,,Mother of Lilian Hope Bramwell on FamilySearch; dates from their FamilySearch page
+LVLV-RHC,,Henry Beswick,,M,1839-04-13,1924-07-14,,,Father of Jesse Smith Beswick on FamilySearch; dates from their FamilySearch page
+L4HD-NTG,,Ann Shelton,,F,1838-10-05,1916-12,,,Mother of Jesse Smith Beswick on FamilySearch; dates from their FamilySearch page
+L8WK-4ZR,,Samuel Crowther,,M,1851-02-18,,,,Father of Charles Crowther on FamilySearch; dates from their FamilySearch page
+KKM4-FWC,,Grace Bancroft Ineson,,F,1849-08-09,1905-01-18,,,Mother of Charles Crowther on FamilySearch; dates from their FamilySearch page
+P43B-DZ5,,Henry Reed,,M,1849,,,,Father of Hilda Louise Reed on FamilySearch; dates from their FamilySearch page
+P43Y-2KR,,Elizabeth Louise Richardson,,F,1855,,,,Mother of Hilda Louise Reed on FamilySearch; dates from their FamilySearch page
+LDTB-TFJ,,Robert Allan Peddie,,M,1838-04-10,1917-08-07,,,Father of Crofton Peddie on FamilySearch; dates from their FamilySearch page
+KV5Y-7V8,,Maria Clarkson,,F,1840,1898-05-07,,,Mother of Crofton Peddie on FamilySearch; dates from their FamilySearch page
+LK1S-H8Y,,George Whisker,,M,1838,,,,Father of Ethel Whisker on FamilySearch; dates from their FamilySearch page
+LK1S-HGQ,,Fanny Oxtoby,,F,1833,,,,Mother of Ethel Whisker on FamilySearch; dates from their FamilySearch page
+P8QQ-747,,Eli Crawshaw Jr,,M,1851,,,,Father of Percy Eli Lee Crawshaw on FamilySearch; dates from their FamilySearch page
+9KCJ-PCB,,Mary Ann Lee,,F,1848,,,,Mother of Percy Eli Lee Crawshaw on FamilySearch; dates from their FamilySearch page
+LWVQ-813,,John Frobisher Jr,,M,,1543-04-13,,,Father of Bernard Frobisher on FamilySearch; dates from their FamilySearch page
+LHDH-QBC,,Lady Katherine Drax,,F,~1490,1543-04-13,,,Mother of Bernard Frobisher on FamilySearch; dates from their FamilySearch page
+L87T-QLP,,Katherine Patterdale,,F,1489,1563,,,Mother of Margaret Yorke on FamilySearch; dates from their FamilySearch page
+M3X4-2NF,,John Webbe,,M,,1571-07-12,,,Father of Lucy Webb on FamilySearch; dates from their FamilySearch page
+GWYP-T45,,Thomas Baker,,M,,,,,Father of Margaret Baker on FamilySearch; dates from their FamilySearch page
+GF7Y-5WL,,George Arthur Hailwood,,M,~1878,,,,Father of Stanley William Bailey Hailwood on FamilySearch; dates from their FamilySearch page
+G86W-26P,,George Bryant,,M,1865,1946,,,Father of Nellie Bryant on FamilySearch; dates from their FamilySearch page
+L58H-XM6,,Martha Goodes,,F,1870-11-25,1947,,,Mother of Nellie Bryant on FamilySearch; dates from their FamilySearch page
+9VDB-Q58,,William Greenstreet,,M,1819,,,,Father of John Jarvis Greenstreet on FamilySearch; dates from their FamilySearch page
+G14M-HNF,,Eliza Cooper,,F,1815,,,,Mother of John Jarvis Greenstreet on FamilySearch; dates from their FamilySearch page
+G9YC-KLS,,Henry Baker,,M,1815-06-14,,,,Father of Ann Baker on FamilySearch; dates from their FamilySearch page
+KL4M-BGZ,,Ann Pollard,,F,1816-02-20,,,,Mother of Ann Baker on FamilySearch; dates from their FamilySearch page
+9ZMV-8VF,,Gerhard Schneider,,M,,,,,Father of Carl Schneider on FamilySearch; dates from their FamilySearch page
+9ZMV-8VN,,Freidwig Kraule,,F,,,,,Mother of Carl Schneider on FamilySearch; dates from their FamilySearch page
+9NX4-6ZV,,Christan Ohse,,M,~1826,~1896,,,Father of Elizabeth Ohse on FamilySearch; dates from their FamilySearch page
+9NX4-6ZK,,Sophie Hahne,,F,~1830,~1900,,,Mother of Elizabeth Ohse on FamilySearch; dates from their FamilySearch page
+94HD-VC4,,John Ballance,,M,1769,1855-06-26,,,Father of Samuel Ballance on FamilySearch; dates from their FamilySearch page
+94HD-6HL,,Conway McNiece,,M,1792,,,,Father of Mary McNiece on FamilySearch; dates from their FamilySearch page
+G771-PBD,,Michael Sinnott,,M,1822,,,,Father of John Francis Sinnott on FamilySearch; dates from their FamilySearch page
+G771-5XP,,Margaret Riordan,,F,1829,1910-09-03,,,Mother of John Francis Sinnott on FamilySearch; dates from their FamilySearch page
+LVP5-ZPW,,Michael Foy,,M,1817-10-17,1901-10-25,,,Father of Catherine E Foy on FamilySearch; dates from their FamilySearch page
+LVP5-8W7,,Rose Masterson,,F,1826,,,,Mother of Catherine E Foy on FamilySearch; dates from their FamilySearch page
+LWYZ-9PR,,Donald Montgomery,,M,1808-01-19,1893-07-31,,,Father of Hugh John Montgomery on FamilySearch; dates from their FamilySearch page
+LHGT-5K8,,Anne Murray,,F,1809-03,1856,,,Mother of Hugh John Montgomery on FamilySearch; dates from their FamilySearch page
+L4QT-BHJ,,Alexander Marquis MacNeill,,M,1820-04-13,1898-03-05,,,Father of Clara Woolner MacNeill on FamilySearch; dates from their FamilySearch page
+27VG-2YY,,Lucille Ann Woolner,,F,1824-08-08,1911-03-10,,,Mother of Clara Woolner MacNeill on FamilySearch; dates from their FamilySearch page
+M7W7-9QX,,Isaac Hardy,,M,1813,1883,,,Father of Isaac Hardy on FamilySearch; dates from their FamilySearch page
+M7W7-977,,Mary Anne Seaman,,F,1816,,,,Mother of Isaac Hardy on FamilySearch; dates from their FamilySearch page
+G937-9D4,,Edward Hall,,M,1806,1851,,,Father of Sophia Hall on FamilySearch; dates from their FamilySearch page
+KFXC-8VV,,Charlotte Penn,,F,1808-03-27,1886,,,Mother of Sophia Hall on FamilySearch; dates from their FamilySearch page
+L5RG-BZY,,Benjamin Hogeland Stevens,,M,1808-09-13,1894-05-20,,,Father of Garret Barckalow Stevens on FamilySearch; dates from their FamilySearch page
+L11B-1KJ,,Elizabeth B Barcalow,,F,1811-10-15,1899-09-26,,,Mother of Garret Barckalow Stevens on FamilySearch; dates from their FamilySearch page
+L4BJ-PLT,,John Zellers,,M,1820-07-13,1863-02-17,,,Father of Mary Catherine Zeller on FamilySearch; dates from their FamilySearch page
+GQ77-WGB,,Sarah Kitting,,F,1815,1872-04-25,,,Mother of Mary Catherine Zeller on FamilySearch; dates from their FamilySearch page
+GQH1-Z1Y,,Reverend Charles Frederick Childe,,M,1807-12-07,1897-12-17,,,Father of Stephen Henry Childe on FamilySearch; dates from their FamilySearch page
+GQH1-ZXC,,Frances Anne Harvey Rogers,,F,1805-02-19,1869-11-20,,,Mother of Stephen Henry Childe on FamilySearch; dates from their FamilySearch page
+G1SQ-3V8,,Alexander Gordon,,M,1815,1903-12-12,,,Father of Harriet Eliza Gordon on FamilySearch; dates from their FamilySearch page
+G1S3-B7X,,Annie Chambers,,F,,,,,Mother of Harriet Eliza Gordon on FamilySearch; dates from their FamilySearch page
+PH79-43B,,Thomas Thomson,,M,1806,1875-03-23,,,Father of John Thomson on FamilySearch; dates from their FamilySearch page
+LRR3-9KF,,Elizabeth Brodie,,F,1811,1874-08-31,,,Mother of John Thomson on FamilySearch; dates from their FamilySearch page
+9SG3-FDW,,Kenneth Matheson,,M,~1805,1879-08-22,,,Father of Margaret Matheson on FamilySearch; dates from their FamilySearch page
+LRR3-N2P,,Anne Ross,,F,~1809,~1855,,,Mother of Margaret Matheson on FamilySearch; dates from their FamilySearch page
+MDLB-95M,,Frederick Lowry,,M,~1820,1862,,,Father of Robert Stephens McAll Lowry on FamilySearch; dates from their FamilySearch page
+MDLB-95X,,Eliza Berry,,F,~1821,1865-10-29,,,Mother of Robert Stephens McAll Lowry on FamilySearch; dates from their FamilySearch page
+M3LX-HSN,,William Hobson,,M,1829,1869-06-05,,,Father of Elizabeth Hobson on FamilySearch; dates from their FamilySearch page
+M3LX-HP2,,Ruth Hall,,F,1830,1879-08-21,,,Mother of Elizabeth Hobson on FamilySearch; dates from their FamilySearch page
+GKRM-QLQ,,William Snow,,M,1754,1815,,,Father of William Snow on FamilySearch; dates from their FamilySearch page
+MJ2T-725,,Hannah Buckle,,F,1744-02-02,,,,Mother of William Snow on FamilySearch; dates from their FamilySearch page
+MPN6-LHN,,John Empson,,M,1769-05-16,1850,,,Father of Frances Askham on FamilySearch; dates from their FamilySearch page
+MXZQ-MZ8,,Mary Askam,,F,1770,,,,Mother of Frances Askham on FamilySearch; dates from their FamilySearch page
+L145-GTZ,,George Augustus Heyer,,M,1832,1919-04-25,,,Father of George Heyer on FamilySearch; dates from their FamilySearch page
+L145-R9Z,,Alice Waters,,F,1838,1915-12-21,,,Mother of George Heyer on FamilySearch; dates from their FamilySearch page
+MMHP-YM3,,William Watkins,,M,1820,1900,,,Father of Sylvia Watkins on FamilySearch; dates from their FamilySearch page
+L196-Z62,,Annette Roome,,F,1836,1914,,,Mother of Sylvia Watkins on FamilySearch; dates from their FamilySearch page
+PFDM-BBJ,,John Law Eastwood,,M,1788,1850-11-17,,,Father of Colin Skinner Eastwood on FamilySearch; dates from their FamilySearch page
+MJMQ-HQK,,Elizabeth Helliwell,,F,1792,1864-06-03,,,Mother of Colin Skinner Eastwood on FamilySearch; dates from their FamilySearch page
+GM4V-165,,Samuel Sanford,,M,1668-09-13,1749-10-17,,,Father of Ephraim Sanford on FamilySearch; dates from their FamilySearch page
+LZFQ-VY8,,Seth Heaton,,M,1676-03-25,~1739-04-08,,,Father of Esther Heaton on FamilySearch; dates from their FamilySearch page
+LHN7-FPJ,,Hannah Todd,,F,1679-02-17,1759-01-25,,,Mother of Esther Heaton on FamilySearch; dates from their FamilySearch page
+MK1X-26T,,Ernst Fredrik Rydberg,,M,1821-04-20,1894-02-07,,,Father of Per Axel Rydberg on FamilySearch; dates from their FamilySearch page
+MK1X-2X4,,Thekla Elfrida Otterstrom,,F,1839-01-21,1891-10-31,,,Mother of Per Axel Rydberg on FamilySearch; dates from their FamilySearch page
+LCX4-QPX,,Joel Barlow Peck,,M,1809-04-01,1891-08-18,,,Father of Charles Horton Peck on FamilySearch; dates from their FamilySearch page
+LCX4-QRX,,Pamelia Horton,,F,1815-05-06,1887-01-11,,,Mother of Charles Horton Peck on FamilySearch; dates from their FamilySearch page
+M9YG-PNF,,John Wernham,,M,1840-01-04,1929-11-17,,,Father of Herbert Fuller Wernham on FamilySearch; dates from their FamilySearch page
+L2KZ-GLZ,,Sarah Buckridge,,F,1839,1883,,,Mother of Herbert Fuller Wernham on FamilySearch; dates from their FamilySearch page
+LJNT-3RM,,Jan Erben,,M,1781-04-26,1851-05-04,,,Father of Karel Jaromír Erben on FamilySearch; dates from their FamilySearch page
+LJNT-31Y,,Anna Žábová,,F,1781-08-02,1846-01-02,,,Mother of Karel Jaromír Erben on FamilySearch; dates from their FamilySearch page
+KH6G-B71,,Cyrus Grosevenor Perkins,,M,1829-05-27,1865,,,Father of Janet Russell Perkins on FamilySearch; dates from their FamilySearch page
+KCTY-43Z,,Jane Rose Houghtaling,,F,1823-09-08,1892-03-04,,,Mother of Janet Russell Perkins on FamilySearch; dates from their FamilySearch page
