@@ -209,13 +209,18 @@ def make(people, holders, facts, year):
         src = ["S2889", f'"{parent}"']
         born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
         years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
-        # A parent FamilySearch gives no real name for is "NN", in the multi-language label only (Emma, 2026-12-23).
-        lines += [["CREATE"]] + ([] if p["name"] == "NN" else [["LAST", "Len", f'"{p["name"]}"']]) + [["LAST", "Lmul", f'"{p["name"]}"']]
-        if p["name_hu"]:
-            lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
-        lines += [["LAST", "Den", f'"{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
-                                  + (f' ({years})"' if years else '"')],
-                  ["LAST", "P31", "Q5"], ["LAST", "P21", SEX[p["sex"]]] + src]
+        relation = f'{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
+        if p["name"] == "NN":
+            # A parent FamilySearch gives no real name for (Emma, 2026-12-23): multi-language label "NN",
+            # English label the relationship with no years, English description "FamilySearch <ID>".
+            lines += [["CREATE"], ["LAST", "Lmul", '"NN"'], ["LAST", "Len", f'"{relation}"'],
+                      ["LAST", "Den", f'"FamilySearch {parent}"']]
+        else:
+            lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
+            if p["name_hu"]:
+                lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
+            lines.append(["LAST", "Den", f'"{relation}' + (f' ({years})"' if years else '"')])
+        lines += [["LAST", "P31", "Q5"], ["LAST", "P21", SEX[p["sex"]]] + src]
         for prop, value in (("P569", p["born"]), ("P570", p["died"])):
             if value:
                 lines.append(date(prop, value, src))
