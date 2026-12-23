@@ -31,13 +31,19 @@ def read_matches(path=MATCHES):
             assert None not in r and None not in r.values(), f"wrong number of columns: {r}"
             assert FSID.fullmatch(r["fsid"]) and r["fsid"] not in people, f"bad or repeated fsid: {r}"
             assert not r["qid"] or re.fullmatch(r"Q\d+", r["qid"]), f"bad qid: {r}"
-            assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"], f"bad row: {r}"
+            r.setdefault("fs_name", "")
+            assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"] + r["fs_name"], f"bad row: {r}"
             assert all(not r[k] or DATE.fullmatch(r[k]) for k in ("born", "died")), f"bad date: {r}"
             people[r["fsid"]] = r
     for r in people.values():
         for k, sex in (("father", "M"), ("mother", "F")):
             assert not r[k] or people[r[k]]["sex"] == sex, f"wrong sex for {k} of {r['fsid']}"
     return people
+
+
+def named(p):
+    """The name FamilySearch gives, for the "subject named as" qualifier on the FamilySearch ID (Emma, 2026-12-23)."""
+    return p["fs_name"] or p["name"]
 
 
 def api(**params):
@@ -136,7 +142,7 @@ def make(people, holders, facts, year):
             continue
         have = facts[q]["P2889"] if q in facts else set()
         if f not in have:
-            lines.append([q, "P2889", f'"{f}"'])
+            lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
         # Items with names in other languages are left to the people who wrote those.
         languages = facts[q]["languages"] if q in facts else set()
         if "en" in languages and languages <= {"en", "hu"}:
@@ -203,7 +209,8 @@ def make(people, holders, facts, year):
         src = ["S2889", f'"{parent}"']
         born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
         years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
-        lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
+        # A parent FamilySearch gives no real name for is "NN", in the multi-language label only (Emma, 2026-12-23).
+        lines += [["CREATE"]] + ([] if p["name"] == "NN" else [["LAST", "Len", f'"{p["name"]}"']]) + [["LAST", "Lmul", f'"{p["name"]}"']]
         if p["name_hu"]:
             lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
         lines += [["LAST", "Den", f'"{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
@@ -212,7 +219,7 @@ def make(people, holders, facts, year):
         for prop, value in (("P569", p["born"]), ("P570", p["died"])):
             if value:
                 lines.append(date(prop, value, src))
-        lines.append(["LAST", "P2889", f'"{parent}"'])
+        lines.append(["LAST", "P2889", f'"{parent}"', "P1810", f'"{named(p)}"'])
         lines += [["LAST", "P40", qid[k]] + src for k in kids if qid.get(k)]
         queue += [g for g in (p["father"], p["mother"]) if g and g not in qid]
     return lines, check
