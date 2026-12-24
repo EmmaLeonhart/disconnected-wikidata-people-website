@@ -4,7 +4,7 @@ from quickstatements import date, make, read_matches
 
 
 def person(fsid, qid="", sex="M", born="1850", died="1900", father="", mother=""):
-    return fsid, dict(fsid=fsid, qid=qid, name=fsid, name_hu="", sex=sex, born=born, died=died,
+    return fsid, dict(fsid=fsid, qid=qid, name=fsid, name_hu="", fs_name="", sex=sex, born=born, died=died,
                       father=father, mother=mother)
 
 
@@ -22,7 +22,7 @@ CHILD, DAD = person("KID1-AAA", "Q1", father="DAD1-AAA"), person("DAD1-AAA")
 class Test(unittest.TestCase):
     def test_first_round_creates_parent_without_last_as_a_value(self):
         lines, check = run([CHILD, DAD])
-        self.assertIn(["Q1", "P2889", '"KID1-AAA"'], lines)
+        self.assertIn(["Q1", "P2889", '"KID1-AAA"', "P1810", '"KID1-AAA"'], lines)
         self.assertEqual(lines.count(["CREATE"]), 1)
         self.assertIn(["LAST", "P40", "Q1", "S2889", '"DAD1-AAA"'], lines)
         self.assertFalse([l for l in lines if "LAST" in l[1:]])
