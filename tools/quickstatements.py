@@ -68,6 +68,28 @@ def chunks(values, size):
     return [values[i:i + size] for i in range(0, len(values), size)]
 
 
+def known_merges(path=None):
+    """{old item: surviving item} from matches/merged.csv, following an item merged more than once."""
+    path = path or MATCHES.parent / "merged.csv"
+    with open(path, encoding="utf-8", newline="") as f:
+        to = {r[1]: r[2] for r in csv.reader(f) if len(r) > 2 and re.fullmatch(r"Q\d+", r[1])}
+    def last(q):
+        seen = set()
+        while q in to and q not in seen:
+            seen.add(q)
+            q = to[q]
+        return q
+    return {q: last(q) for q in to}
+
+
+def follow(facts, merged):
+    """Links can still name an item that was merged away; read them as naming the surviving one."""
+    for props in facts.values():
+        for prop in ("P22", "P25", "P40", "P26"):
+            if prop in props:
+                props[prop] = {merged.get(v, v) for v in props[prop]}
+
+
 def read_wikidata(people):
     """({fsid: items holding it}, {item: {property: values}})
 
@@ -104,10 +126,7 @@ def read_wikidata(people):
         print(f"{len(merged)} items were merged by other editors; following them")
         for p in people.values():
             p["qid"] = merged.get(p["qid"], p["qid"])
-        for props in facts.values():
-            for prop in ("P22", "P25", "P40", "P26"):  # links can still name the old item
-                if prop in props:
-                    props[prop] = {merged.get(v, v) for v in props[prop]}
+    follow(facts, {**{old: merged.get(new, new) for old, new in known_merges().items()}, **merged})  # earlier merges too: a link keeps the old number until someone edits it
     holders.clear()
     for q in list(facts):
         for f in facts[q]["P2889"]:
