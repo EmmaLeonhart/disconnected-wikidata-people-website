@@ -1,4 +1,5 @@
-from joined import closed, descendants, stopped
+import unittest
+from joined import closed, stopped
 
 
 def person(q, father="", mother=""):
@@ -6,18 +7,23 @@ def person(q, father="", mother=""):
 
 
 PEOPLE = {"a": person("Q1", "b", "c"), "b": person("Q2", "d"), "c": person("Q3"), "d": person("Q4"),
-          "x": person("Q5", "y"), "y": person("Q6")}
+          "x": person("Q5", "y"), "y": person("Q3044")}
 
 
-def test_a_merged_ancestor_stops_every_line():
-    stops = stopped(PEOPLE, {"d"}, set())
-    assert list(stops) == ["a"] and closed(PEOPLE, stops) == {"a", "b", "c", "d"}
+class Test(unittest.TestCase):
+    def test_a_merged_ancestor_stops_every_line(self):
+        stops = stopped(PEOPLE, {"d"})
+        self.assertEqual(list(stops), ["a"])
+        self.assertEqual(closed(PEOPLE, stops), {"a", "b", "c", "d"})
+
+    def test_only_a_merge_stops(self):
+        """x descends from Charlemagne (Q3044), who had an item long before us: that is no reason to stop."""
+        self.assertEqual(stopped(PEOPLE, set()), {})
+
+    def test_the_starting_persons_own_item_being_merged_does_not_stop(self):
+        self.assertEqual(stopped(PEOPLE, {"a"}), {})
+        self.assertEqual(closed(PEOPLE, {}), set())
 
 
-def test_reaching_charlemagne_through_an_ancestor_stops():
-    hit = descendants("Q3044", {"Q5": {"Q6"}, "Q6": {"Q99"}, "Q99": {"Q3044"}, "Q1": {"Q2"}})
-    assert list(stopped(PEOPLE, set(), hit)) == ["x"]
-
-
-def test_the_starting_persons_own_item_being_merged_does_not_stop():
-    assert stopped(PEOPLE, {"a"}, set()) == {} and closed(PEOPLE, {}) == set()
+if __name__ == "__main__":
+    unittest.main()
