@@ -18,6 +18,7 @@ import urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build import OUT, UA, sparql
+from names import regular_case
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
@@ -33,6 +34,10 @@ def read_matches(path=MATCHES):
             assert FSID.fullmatch(r["fsid"]) and r["fsid"] not in people, f"bad or repeated fsid: {r}"
             assert not r["qid"] or re.fullmatch(r"Q\d+", r["qid"]), f"bad qid: {r}"
             r.setdefault("fs_name", "")
+            label = regular_case(r["name"])
+            if label != r["name"]:  # "Jeanne MARICQ": FamilySearch's own spelling is kept for "subject named as"
+                r["fs_name"] = r["fs_name"] or r["name"]
+                r["name"] = label
             assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"] + r["fs_name"], f"bad row: {r}"
             assert all(not r[k] or DATE.fullmatch(r[k]) for k in ("born", "died")), f"bad date: {r}"
             people[r["fsid"]] = r
