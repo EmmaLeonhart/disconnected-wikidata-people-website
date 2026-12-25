@@ -20,13 +20,24 @@ CHILD, DAD = person("KID1-AAA", "Q1", father="DAD1-AAA"), person("DAD1-AAA")
 
 
 class Test(unittest.TestCase):
-    def test_first_round_creates_parent_without_last_as_a_value(self):
+    def test_creation_ends_by_linking_the_child_back(self):
         lines, check = run([CHILD, DAD])
         self.assertIn(["Q1", "P2889", '"KID1-AAA"', "P1810", '"KID1-AAA"'], lines)
         self.assertEqual(lines.count(["CREATE"]), 1)
         self.assertIn(["LAST", "P40", "Q1", "S2889", '"DAD1-AAA"'], lines)
-        self.assertFalse([l for l in lines if "LAST" in l[1:]])
+        self.assertEqual(lines[-1], ["Q1", "P22", "LAST", "S2889", '"KID1-AAA"'])
         self.assertEqual(check, [])
+
+    def test_one_link_back_per_creation(self):
+        # LAST turns into the child after that line, so a second child waits for the next build.
+        mum = person("MUM1-AAA", sex="F")
+        kids = [person(f"KID{n}-AAA", f"Q{n}", father="DAD1-AAA", mother="MUM1-AAA") for n in (1, 2)]
+        lines, _ = run(kids + [DAD, mum])
+        starts = [i for i, l in enumerate(lines) if l == ["CREATE"]] + [len(lines)]
+        for a, b, prop in ((starts[0], starts[1], "P22"), (starts[1], starts[2], "P25")):
+            back = [l for l in lines[a:b] if l[0] != "LAST" and l != ["CREATE"]]
+            self.assertEqual(back, [["Q1", prop, "LAST", "S2889", '"KID1-AAA"']])
+            self.assertEqual(lines[b - 1], back[0])
 
     def test_second_round_links_child_only(self):
         lines, _ = run([CHILD, DAD], {"DAD1-AAA": {"Q2"}},

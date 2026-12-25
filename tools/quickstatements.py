@@ -5,9 +5,10 @@ Each run compares the matches with live Wikidata and writes only what is still m
   - the multi-language label ("mul"), the same as the English one, on items labelled only in English;
   - a new item for a parent who has none, linked to the child (P40), and in the same run for that
     parent's own parents, and so on up the line;
-  - the child's father or mother link, once the parent's item exists.
-A new parent's QID is unknown until the batch has run (then it goes in the qid column), and QuickStatements' LAST is not
-reliable as a value, so that last link comes in the build after the one that creates them.
+  - the child's father or mother link, in the same run as the parent's creation.
+LAST works as a value once per creation: "CHILD P22 LAST S2889 ..." right after the new parent's own lines links the child
+back, source included, and LAST then turns into the child (Emma, 2026-12-25; all 58 such lines of 2026-12-22 read back
+right). Couples, and a second child of the same parent, are linked in the build after, when the QIDs are in the qid column.
 
 Existing statements are never removed or replaced. Anything that disagrees goes in the
 "to check" list instead. People who may be living are never created.
@@ -226,6 +227,9 @@ def make(people, holders, facts, year):
                 lines.append(date(prop, value, src))
         lines.append(["LAST", "P2889", f'"{parent}"', "P1810", f'"{named(p)}"'])
         lines += [["LAST", "P40", qid[k]] + src for k in kids if qid.get(k)]
+        back = next((k for k in children[parent] if qid.get(k)), None)
+        if back:  # last line of the block: after it, LAST is the child
+            lines.append([qid[back], "P22" if p["sex"] == "M" else "P25", "LAST", "S2889", f'"{back}"'])
         queue += [g for g in (p["father"], p["mother"]) if g and g not in qid]
     return lines, check
 
