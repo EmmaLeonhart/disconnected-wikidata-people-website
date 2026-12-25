@@ -1,6 +1,8 @@
 import collections, sys, pathlib, unittest
+from unittest import mock
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from quickstatements import date, make, read_matches
+import quickstatements
+from quickstatements import date, make, read_matches, read_wikidata
 
 
 def person(fsid, qid="", sex="M", born="1850", died="1900", father="", mother=""):
@@ -44,6 +46,19 @@ class Test(unittest.TestCase):
                        {"Q1": {"P2889": ["KID1-AAA"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]}})
         self.assertEqual(lines, [["Q1", "P22", "Q2", "S2889", '"KID1-AAA"']])
 
+    def test_an_item_merged_by_someone_else_is_followed(self):
+        def item(q, **links):
+            claims = {p: [{"rank": "normal", "mainsnak": {"datavalue": {"value": v if p == "P2889" else {"id": v}}}}] for p, v in links.items()}
+            return {"id": q, "labels": {}, "claims": claims}
+        # Q2 was merged into Q9, and the child's item still names Q2.
+        entities = {"Q1": item("Q1", P2889="KID1-AAA", P22="Q2"), "Q2": item("Q9", P2889="DAD1-AAA", P40="Q1")}
+        people = dict([person("KID1-AAA", "Q1", father="DAD1-AAA"), person("DAD1-AAA", "Q2")])
+        with mock.patch.object(quickstatements, "sparql", lambda q: []), \
+                mock.patch.object(quickstatements, "api", lambda **k: {"entities": entities}):
+            holders, facts = read_wikidata(people)
+        self.assertEqual(people["DAD1-AAA"]["qid"], "Q9")
+        self.assertEqual(make(people, holders, facts, 2026), ([], []))
+
     def test_nothing_left_when_done(self):
         lines, check = run([CHILD, DAD], {"DAD1-AAA": {"Q2"}},
                            {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q2"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]}})
@@ -76,6 +91,13 @@ class Test(unittest.TestCase):
         dad = person("DAD1-AAA", born="", died="")
         for died, created in (("1585", True), ("1960", False)):
             lines, _ = run([person("KID1-AAA", "Q1", born="", died=died, father="DAD1-AAA"), dad])
+            self.assertEqual(["CREATE"] in lines, created)
+
+    def test_a_grandchild_born_long_ago_settles_it(self):
+        dad = person("DAD1-AAA", born="", died="")
+        kid = person("KID1-AAA", "Q1", born="", died="", father="DAD1-AAA")
+        for born, created in (("1750", True), ("1960", False), ("", False)):
+            lines, _ = run([person("GKD1-AAA", "Q3", born=born, died="", father="KID1-AAA"), kid, dad])
             self.assertEqual(["CREATE"] in lines, created)
 
     def test_description_says_which_year_is_known(self):

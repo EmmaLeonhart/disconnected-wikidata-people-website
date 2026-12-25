@@ -84,11 +84,14 @@ def read_wikidata(people):
                     srsearch="haswbstatement:" + "|".join("P2889=" + f for f in part))
         items |= {r["title"] for r in found["query"]["search"]}
     facts = collections.defaultdict(lambda: collections.defaultdict(set))
+    merged = {}
     for part in chunks(items, 50):
         entities = api(action="wbgetentities", ids="|".join(part), props="claims|labels")["entities"]
         for q, e in entities.items():
-            if "claims" not in e or e.get("id") != q:
-                raise RuntimeError(f"{q} is missing or was merged: update matches/people.csv")
+            if "claims" not in e:
+                raise RuntimeError(f"{q} is missing: update matches/people.csv")
+            if e["id"] != q:  # merged by another editor: carry on with the surviving item
+                merged[q] = q = e["id"]
             for lang, label in e["labels"].items():
                 facts[q]["L" + lang].add(label["value"])
                 facts[q]["languages"].add(lang)
@@ -97,11 +100,28 @@ def read_wikidata(people):
                     if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
                         v = c["mainsnak"]["datavalue"]["value"]
                         facts[q][prop].add(v if isinstance(v, str) else v["id"])
+    if merged:  # matches/people.csv itself is brought up to date by follow_merges.py
+        print(f"{len(merged)} items were merged by other editors; following them")
+        for p in people.values():
+            p["qid"] = merged.get(p["qid"], p["qid"])
+        for props in facts.values():
+            for prop in ("P22", "P25", "P40", "P26"):  # links can still name the old item
+                if prop in props:
+                    props[prop] = {merged.get(v, v) for v in props[prop]}
     holders.clear()
     for q in list(facts):
         for f in facts[q]["P2889"]:
             holders[f].add(q)
     return holders, facts
+
+
+def dated_descendants(kids, people, kids_of):
+    """The nearest generation below that has any date: a grandchild born long ago settles it as well as a child does."""
+    seen = set()
+    while kids and not any(people[k]["born"] or people[k]["died"] for k in kids):
+        seen |= set(kids)
+        kids = [g for k in kids for g in kids_of.get(k, ()) if g not in seen]
+    return [people[k] for k in kids]
 
 
 def may_be_living(p, year, children=()):
@@ -204,7 +224,7 @@ def make(people, holders, facts, year):
         seen.add(parent)
         kids = children[parent] or kids_of[parent]
         p = people[parent]
-        if may_be_living(p, year, [people[k] for k in kids]):
+        if may_be_living(p, year, dated_descendants(kids, people, kids_of)):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
             continue
         src = ["S2889", f'"{parent}"']
