@@ -151,7 +151,7 @@ class Test(unittest.TestCase):
 
     def test_every_line_carries_the_edit_summary(self):
         lines = quickstatements.text([["CREATE"], ["LAST", "P31", "Q5"], ["Q1", "P22", "LAST"]]).splitlines()
-        self.assertEqual(lines, [c + " /* semi-automatic FamilySearch import */" for c in ("CREATE", "LAST\tP31\tQ5", "Q1\tP22\tLAST")])
+        self.assertEqual(lines, [c + " /* semi-automated FamilySearch import */" for c in ("CREATE", "LAST\tP31\tQ5", "Q1\tP22\tLAST")])
 
     def test_real_file_is_valid(self):
         read_matches()

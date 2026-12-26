@@ -22,8 +22,8 @@ from names import regular_case
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
-# Goes in the edit summary of every edit, as GZWDer's "semi-automatic Genealogics import" does (Emma, 2026-12-25).
-SUMMARY = " /* semi-automatic FamilySearch import */"
+# Goes in the edit summary of every edit (Emma, 2026-12-25; "semi-automated not semi-automatic", 2026-12-26).
+SUMMARY = " /* semi-automated FamilySearch import */"
 FSID = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{3,4}")
 DATE = re.compile(r"~?\d{4}(-\d\d(-\d\d)?)?")
 
