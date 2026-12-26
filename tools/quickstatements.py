@@ -22,6 +22,8 @@ from names import regular_case
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
+# Goes in the edit summary of every edit, as GZWDer's "semi-automatic Genealogics import" does (Emma, 2026-12-25).
+SUMMARY = " /* semi-automatic FamilySearch import */"
 FSID = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{3,4}")
 DATE = re.compile(r"~?\d{4}(-\d\d(-\d\d)?)?")
 
@@ -278,12 +280,17 @@ def make(people, holders, facts, year):
     return lines, check
 
 
+def text(lines):
+    """The batch as QuickStatements reads it, one command a line, each with the edit summary."""
+    return "".join("\t".join(l) + SUMMARY + "\n" for l in lines)
+
+
 def main():
     people = read_matches()
     today = datetime.datetime.now(datetime.timezone.utc)
     lines, check = make(people, *read_wikidata(people), today.year)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "quickstatements.txt").write_text("".join("\t".join(l) + "\n" for l in lines), encoding="utf-8")
+    (OUT / "quickstatements.txt").write_text(text(lines), encoding="utf-8")
     (OUT / "quickstatements.json").write_text(json.dumps({
         "updated": today.isoformat(timespec="minutes"), "matches": sum(1 for p in people.values() if p["father"] or p["mother"]),
         "lines": len(lines), "created": lines.count(["CREATE"]), "check": check}, ensure_ascii=False), encoding="utf-8")
