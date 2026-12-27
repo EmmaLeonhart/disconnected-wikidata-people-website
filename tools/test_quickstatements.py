@@ -113,6 +113,19 @@ class Test(unittest.TestCase):
             lines, _ = run([person("KID1-AAA", "Q1")], {}, facts)
             self.assertEqual(lines, [["Q1", "Lmul", '"Ann Lee"']] if wanted else [])
 
+    def test_a_label_an_editor_removed_stays_removed(self):
+        f, p = person("DAD1-AAA", "Q2")
+        p["evidence"] = "Father of Ann Lee on FamilySearch; dates from their FamilySearch page"
+        lines, _ = run([(f, p)], {}, {"Q2": {"P2889": [f], "languages": ["en"], "Len": ["Rev. John Lee"]}})
+        self.assertEqual(lines, [])
+
+    def test_nothing_is_written_to_an_item_that_is_not_a_person(self):
+        lines, check = run([CHILD, DAD], {}, {"Q1": {"P31": ["Q737498"]}})
+        self.assertEqual([l for l in lines if "Q1" in l], [])
+        self.assertIn("Q1 is not a person", check[0])
+        lines, _ = run([CHILD, DAD], {}, {"Q1": {"P31": ["Q5"]}})
+        self.assertTrue(lines)
+
     def test_whole_line_is_created_in_one_run_and_linked_in_the_next(self):
         rows = [CHILD, person("DAD1-AAA", father="GRAN-AAA"), person("GRAN-AAA", mother="GREA-AAA"), person("GREA-AAA", sex="F")]
         lines, _ = run(rows)

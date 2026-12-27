@@ -124,7 +124,7 @@ def read_wikidata(people):
             for lang, label in e["labels"].items():
                 facts[q]["L" + lang].add(label["value"])
                 facts[q]["languages"].add(lang)
-            for prop in ("P2889", "P22", "P25", "P40", "P26"):
+            for prop in ("P31", "P2889", "P22", "P25", "P40", "P26"):
                 for c in e["claims"].get(prop, []):
                     if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
                         v = c["mainsnak"]["datavalue"]["value"]
@@ -175,6 +175,10 @@ def make(people, holders, facts, year):
     for f, p in people.items():
         if p["qid"]:
             qid[f] = p["qid"]
+            kinds = facts[p["qid"]]["P31"] if p["qid"] in facts else set()
+            if kinds and "Q5" not in kinds:  # a wrong number in the list (a journal, 2026-12-26)
+                qid[f] = None
+                check.append(f"{p['name']} ({f}): {p['qid']} is not a person ({', '.join(sorted(kinds))}). Nothing written.")
         else:
             # An item matched to somebody else holds this ID by mistake; it is not this person.
             found = sorted(q for q in holders.get(f, ()) if q not in matched)
@@ -192,7 +196,9 @@ def make(people, holders, facts, year):
             lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
         # Items with names in other languages are left to the people who wrote those.
         languages = facts[q]["languages"] if q in facts else set()
-        if "en" in languages and languages <= {"en", "hu"}:
+        # Items we created had this label from the start: if it is gone, an editor removed it, and it stays removed.
+        ours = people[f].get("evidence", "").endswith("on FamilySearch; dates from their FamilySearch page")
+        if not ours and "en" in languages and languages <= {"en", "hu"}:
             lines.append([q, "Lmul", f'"{min(facts[q]["Len"])}"'])
         for other in sorted(have - {f}):
             whose = f", which belongs to {people[other]['name']}" if other in people else ""
