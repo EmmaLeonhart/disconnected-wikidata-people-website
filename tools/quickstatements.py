@@ -3,8 +3,9 @@
 Each run compares the matches with live Wikidata and writes only what is still missing:
   - the FamilySearch ID on a matched person's item;
   - the multi-language label ("mul"), the same as the English one, on items labelled only in English;
-  - a new item for a parent who has none, linked to the child (P40), and in the same run for that
-    parent's own parents, and so on up the line;
+  - a new item for a parent who has none, linked to the child (P40). Only a child who already has an
+    item: that parent's own parents wait for the next run, because a batch cannot link to somebody it is
+    creating (Ted Bundy's grandparents, 2026-12-27);
   - the child's father or mother link, in the same run as the parent's creation.
 LAST works as a value once per creation: "CHILD P22 LAST S2889 ..." right after the new parent's own lines links the child
 back, source included, and LAST then turns into the child (Emma, 2026-12-25; all 58 such lines of 2026-12-22 read back
@@ -262,14 +263,9 @@ def make(people, holders, facts, year):
             spouses.append([b, "P26", a, "S2889", f'"{mo}"'])
     lines[:0] = spouses
 
-    # Going up the line: whoever is created has their own missing parents created too.
-    queue, seen = list(children), set()
-    while queue:
-        parent = queue.pop(0)
-        if parent in seen:
-            continue
-        seen.add(parent)
-        kids = children[parent] or kids_of[parent]
+    # One generation a run: every parent created has a child with an item, so gets its one link back.
+    for parent in list(children):
+        kids = children[parent]
         p = people[parent]
         if may_be_living(p, year, dated_descendants(kids, people, kids_of)):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
@@ -297,7 +293,6 @@ def make(people, holders, facts, year):
         back = next((k for k in children[parent] if qid.get(k)), None)
         if back:  # last line of the block: after it, LAST is the child
             lines.append([qid[back], "P22" if p["sex"] == "M" else "P25", "LAST", "S2889", f'"{back}"'])
-        queue += [g for g in (p["father"], p["mother"]) if g and g not in qid]
     return lines, check
 
 

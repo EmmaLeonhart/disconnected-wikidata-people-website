@@ -134,11 +134,16 @@ class Test(unittest.TestCase):
         lines, _ = run([CHILD, DAD], {}, {"Q1": {"P31": ["Q5"]}})
         self.assertTrue(lines)
 
-    def test_whole_line_is_created_in_one_run_and_linked_in_the_next(self):
+    def test_a_line_goes_up_one_generation_a_run_and_every_creation_has_a_child_to_link(self):
         rows = [CHILD, person("DAD1-AAA", father="GRAN-AAA"), person("GRAN-AAA", mother="GREA-AAA"), person("GREA-AAA", sex="F")]
         lines, _ = run(rows)
-        self.assertEqual(lines.count(["CREATE"]), 3)
+        self.assertEqual(lines.count(["CREATE"]), 1)
         self.assertEqual([l for l in lines if "P40" in l], [["LAST", "P40", "Q1", "S2889", '"DAD1-AAA"']])
+        lines, _ = run(rows, {"DAD1-AAA": {"Q2"}},
+                       {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q2"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]}})
+        self.assertEqual(lines.count(["CREATE"]), 1)
+        self.assertEqual([l for l in lines if "P40" in l], [["LAST", "P40", "Q2", "S2889", '"GRAN-AAA"']])
+        self.assertEqual(lines[-1], ["Q2", "P22", "LAST", "S2889", '"DAD1-AAA"'])
         lines, _ = run(rows, {"DAD1-AAA": {"Q2"}, "GRAN-AAA": {"Q3"}, "GREA-AAA": {"Q4"}},
                        {"Q1": {"P2889": ["KID1-AAA"], "P22": ["Q2"]}, "Q2": {"P2889": ["DAD1-AAA"], "P40": ["Q1"]},
                         "Q3": {"P2889": ["GRAN-AAA"]}, "Q4": {"P2889": ["GREA-AAA"]}})
