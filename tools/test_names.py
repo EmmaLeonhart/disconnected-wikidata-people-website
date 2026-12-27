@@ -29,13 +29,20 @@ class Test(unittest.TestCase):
             "Daniel Osborne of Silverspring, Co. Kilkenny": "Daniel Osborne", "Johann Graf zu Oettingen": "Johann zu Oettingen",
             "Harold Davies, Baron Davies of Leek": "Harold Davies", "Sir Henry Wilson, 1st Baronet": "Henry Wilson",
             "Gräfin Anna von Salm und Neuburg": "Anna von Salm und Neuburg",
+            "John Gerrard Lord Mayor of London": "John Gerrard", "Sir John Thynne Builder of Longleat": "John Thynne",
+            "Sir John Lennard, Esq. Sheriff of Kent": "John Lennard", "Rt Hon John Bourke Earl of Mayo": "John Bourke",
+            "Gräfin Elisabeth Countess Of Guttenstein": "Elisabeth of Guttenstein", "Gisele Duchesse of France": "Gisele of France",
+            "Ulrich III von Schaunberg count of Schaunberg": "Ulrich III von Schaunberg", "Georg Freiherr von Lamberg Herr von Schneeberg": "Georg von Lamberg",
+            "Most Rev. James Sharp Archbishop of St Andrews": "James Sharp", "Bishop Christian Herr": "Christian Herr",
+            "Friedrich der Ältere Breunner, Herr zu Stübing": "Friedrich der Ältere Breunner", "Vratislav Pan Of Pernstejna": "Vratislav of Pernstejna",
+            "Charles John Geddes Lord Geddes Of Epsom (Life Peer)": "Charles John Geddes",
         }.items():
             self.assertEqual(plain(given), want)
 
     def test_names_that_only_look_like_titles_are_kept(self):
         for name in ("Thomas Lord", "Peter King", "Major Smith", "George Deacon", "Margaret Major", "Lady Gresham", "William of Orange", "NN",
                      "Mrs. William Edwards", "Eliza widow of Richard Morris", "Edith le Scrope", "John Atkinson I", "Steffi Graf",
-                     "Wilhelm von Rogendorf", "Edward III of England", "John Stebbins 2nd"):
+                     "Wilhelm von Rogendorf", "Edward III of England", "John Stebbins 2nd", "Baron de Zeolkenstein", "William, Sir Knight"):
             self.assertEqual(plain(name), name)
 
     def test_the_match_list_is_read_with_regular_capitals_and_keeps_the_original(self):

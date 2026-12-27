@@ -36,14 +36,18 @@ def regular_case(name):
 # "Mrs" is not here: "Mrs. William Edwards" is her husband's name. Jr, Sr and numerals are part of the name.
 TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|Col|Colonel|Gen|General|Maj|Major|Lt|Lieut|"
          r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
-         r"Bishop|Archbishop|Cardinal|Most|Right|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
+         r"Bishop|Archbishop|Cardinal|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
          r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin)")
-FRONT = re.compile(TITLE + r"\.?\s+(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name
+FRONT = re.compile(TITLE + r"\.?\s+(?![a-z])(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name; so is "Baron de Zeolkenstein"
 GERMAN = re.compile(r"(?<=\S)\s+(?:Reichs)?(?:Graf|Gräfin|Freiherr|Freiin|freiherr)\s+(?=\S)")
 RANK = r"(?:Earl|Countess|Count|Duke|Duchess|Baron|Baroness|Baronet|Viscount|Viscountess|Marquess|Marchioness|Lord|Lady)"
+OFFICE = r"(?:Lord Mayor|Sheriff|Builder|Master|Archbishop|Bishop|Governor)"
 NTH = r"\d+(?:st|nd|rd|th)"
-PEER = re.compile(rf"(?:,\s+(?:{NTH}\s+)?{RANK}\b|,?\s+{NTH}\s+\S|\s+(?:Laird|Larid)\s+\S|\s+{RANK}\s+of\b).*$")
-PLACE = re.compile(r",?\s+of\s.*$")
+PEER = re.compile(rf"(?:,\s+(?:{NTH}\s+)?{RANK}\b|,?\s+{NTH}\s+\S|\s+(?:Laird|Larid)\s+\S|\s+(?i:{RANK})\s+[Oo]f\b|\s+{RANK}\s+\S+\s+[Oo]f\b"
+                  rf"|,?\s+Herr\s+(?:von|zu)\b|,?\s+(?:Esq\.?,?\s+)?{OFFICE}\s+[Oo]f\b).*$")
+PLACE = re.compile(r",?\s+[Oo]f\s.*$")
+RANK_OF = re.compile(rf"^(\S+)\s+(?:{RANK}|Duchesse|Comtesse|Pan)\s+[Oo]f\s+")  # "Elisabeth Countess of Guttenstein": no surname, so the place stays
+TITLE_WORD = re.compile(rf"(?:{TITLE}|{RANK}|Knight|Duchesse|Comtesse|Pan)\.?,?")
 AFTER = re.compile(r",?\s+(?:Esq(?:uire)?|Kt|Knight|M\.?D|D\.?D)\.?$")
 KIN = re.compile(r"\b(?:widow|wife|daughter|son|mother|father|child)$", re.I)
 
@@ -55,7 +59,7 @@ def plain(name):
     name = GERMAN.sub(" ", name)
     for cut in (PEER, PLACE, AFTER):
         short = cut.sub("", name)
-        words = [w for w in short.split() if not NUMERAL.fullmatch(w.strip("."))]
+        words = [w for w in short.split() if not NUMERAL.fullmatch(w.strip(".")) and not TITLE_WORD.fullmatch(w)]
         if len(words) > 1 and not KIN.search(short):
             name = short
-    return name
+    return RANK_OF.sub(r"\1 of ", name)
