@@ -29,3 +29,33 @@ def one(word, first):
 
 def regular_case(name):
     return WORD.sub(lambda m: one(m[0], m.start() == 0), name)
+
+
+# Titles and places are left out of labels (Emma, 2026-12-26: "They should get the plain names [...] The titles are not
+# supposed to be included. They should be put in place as subject named as from family search", a qualifier on the ID).
+# "Mrs" is not here: "Mrs. William Edwards" is her husband's name. Jr, Sr and numerals are part of the name.
+TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|Col|Colonel|Gen|General|Maj|Major|Lt|Lieut|"
+         r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
+         r"Bishop|Archbishop|Cardinal|Most|Right|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
+         r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin)")
+FRONT = re.compile(TITLE + r"\.?\s+(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name
+GERMAN = re.compile(r"(?<=\S)\s+(?:Reichs)?(?:Graf|Gräfin|Freiherr|Freiin|freiherr)\s+(?=\S)")
+RANK = r"(?:Earl|Countess|Count|Duke|Duchess|Baron|Baroness|Baronet|Viscount|Viscountess|Marquess|Marchioness|Lord|Lady)"
+NTH = r"\d+(?:st|nd|rd|th)"
+PEER = re.compile(rf"(?:,\s+(?:{NTH}\s+)?{RANK}\b|,?\s+{NTH}\s+\S|\s+(?:Laird|Larid)\s+\S|\s+{RANK}\s+of\b).*$")
+PLACE = re.compile(r",?\s+of\s.*$")
+AFTER = re.compile(r",?\s+(?:Esq(?:uire)?|Kt|Knight|M\.?D|D\.?D)\.?$")
+KIN = re.compile(r"\b(?:widow|wife|daughter|son|mother|father|child)$", re.I)
+
+
+def plain(name):
+    """'Sir Thomas Scrope 5th Baron Scrope of Masham' -> 'Thomas Scrope'. What would leave a single word is left alone."""
+    while (m := FRONT.match(name)):
+        name = name[m.end():]
+    name = GERMAN.sub(" ", name)
+    for cut in (PEER, PLACE, AFTER):
+        short = cut.sub("", name)
+        words = [w for w in short.split() if not NUMERAL.fullmatch(w.strip("."))]
+        if len(words) > 1 and not KIN.search(short):
+            name = short
+    return name

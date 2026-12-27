@@ -1,5 +1,5 @@
 import csv, pathlib, tempfile, unittest
-from names import regular_case
+from names import plain, regular_case
 from quickstatements import MATCHES, named, read_matches
 
 
@@ -18,6 +18,25 @@ class Test(unittest.TestCase):
         for name in ("Thomas Leete III of Oakington", "Karl VIII", "David Lane Kendall MD", "Dr. William Bramwell M.D.", "Samuel Pytts MP",
                      "A. J. Arkell", "NN", "Archibald McDonald", "Marie Anne DeVinciennes", "Anne claire Lebon", "朱建", "Jan Zrzavý", "Ch’ing-Yuen"):
             self.assertEqual(regular_case(name), name)
+
+    def test_titles_and_places_are_left_out_of_labels(self):
+        for given, want in {
+            "Rev. Samuel Ellis Wishard D.D.": "Samuel Ellis Wishard", "Samuel Smith of Darjeeling and Calcutta": "Samuel Smith",
+            "Comm RN John Lloyd of New South Wales": "John Lloyd", "Deacon Nathaniel Jones Sr.": "Nathaniel Jones Sr.",
+            "Most Reverend Joseph Deane Bourke 3rd Earl of Mayo": "Joseph Deane Bourke", "Elizabeth Meade Countess of Mayo": "Elizabeth Meade",
+            "Sir Thomas Scrope 5th Baron Scrope of Masham": "Thomas Scrope", "Colin Campbell Laird Sunderland": "Colin Campbell",
+            "William Fraser 11th of Philorth, 12th Lord Saltoun": "William Fraser", "Archibald Campbell III Laird of Sunderland": "Archibald Campbell III",
+            "Daniel Osborne of Silverspring, Co. Kilkenny": "Daniel Osborne", "Johann Graf zu Oettingen": "Johann zu Oettingen",
+            "Harold Davies, Baron Davies of Leek": "Harold Davies", "Sir Henry Wilson, 1st Baronet": "Henry Wilson",
+            "Gräfin Anna von Salm und Neuburg": "Anna von Salm und Neuburg",
+        }.items():
+            self.assertEqual(plain(given), want)
+
+    def test_names_that_only_look_like_titles_are_kept(self):
+        for name in ("Thomas Lord", "Peter King", "Major Smith", "George Deacon", "Margaret Major", "Lady Gresham", "William of Orange", "NN",
+                     "Mrs. William Edwards", "Eliza widow of Richard Morris", "Edith le Scrope", "John Atkinson I", "Steffi Graf",
+                     "Wilhelm von Rogendorf", "Edward III of England", "John Stebbins 2nd"):
+            self.assertEqual(plain(name), name)
 
     def test_the_match_list_is_read_with_regular_capitals_and_keeps_the_original(self):
         with open(MATCHES, encoding="utf-8", newline="") as f:

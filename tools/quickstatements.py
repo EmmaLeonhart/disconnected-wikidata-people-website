@@ -18,7 +18,7 @@ import urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build import OUT, UA, sparql
-from names import regular_case
+from names import plain, regular_case
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
@@ -36,8 +36,8 @@ def read_matches(path=MATCHES):
             assert FSID.fullmatch(r["fsid"]) and r["fsid"] not in people, f"bad or repeated fsid: {r}"
             assert not r["qid"] or re.fullmatch(r"Q\d+", r["qid"]), f"bad qid: {r}"
             r.setdefault("fs_name", "")
-            label = regular_case(r["name"])
-            if label != r["name"]:  # "Jeanne MARICQ": FamilySearch's own spelling is kept for "subject named as"
+            label = plain(regular_case(r["name"]))
+            if label != r["name"]:  # "Jeanne MARICQ", "Sir John Lee": FamilySearch's own form is kept for "subject named as"
                 r["fs_name"] = r["fs_name"] or r["name"]
                 r["name"] = label
             assert r["sex"] in SEX and r["name"] and '"' not in r["name"] + r["name_hu"] + r["fs_name"], f"bad row: {r}"
@@ -196,10 +196,11 @@ def make(people, holders, facts, year):
             lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
         # Items with names in other languages are left to the people who wrote those.
         languages = facts[q]["languages"] if q in facts else set()
-        # Items we created had this label from the start: if it is gone, an editor removed it, and it stays removed.
+        # On an item we created, an editor removed it (titles, 2026-12-26): it comes back as the plain name only (Emma).
         ours = people[f].get("evidence", "").endswith("on FamilySearch; dates from their FamilySearch page")
-        if not ours and "en" in languages and languages <= {"en", "hu"}:
-            lines.append([q, "Lmul", f'"{min(facts[q]["Len"])}"'])
+        if "en" in languages and languages <= {"en", "hu"}:
+            label = min(facts[q]["Len"])
+            lines.append([q, "Lmul", f'"{plain(label) if ours else label}"'])
         for other in sorted(have - {f}):
             whose = f", which belongs to {people[other]['name']}" if other in people else ""
             check.append(f"{people[f]['name']} ({q}) has the FamilySearch ID {other}{whose}; the match is {f}.")
