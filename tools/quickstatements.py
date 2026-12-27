@@ -25,6 +25,7 @@ SEX = {"M": "Q6581097", "F": "Q6581072"}
 # Goes in the edit summary of every edit (Emma, 2026-12-25; "semi-automated not semi-automatic", 2026-12-26).
 SUMMARY = " /* semi-automated FamilySearch import */"
 FSID = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{3,4}")
+FIRST_OURS = 142_800_000
 DATE = re.compile(r"~?\d{4}(-\d\d(-\d\d)?)?")
 
 
@@ -129,6 +130,8 @@ def read_wikidata(people):
                     if c["rank"] != "deprecated" and "datavalue" in c["mainsnak"]:
                         v = c["mainsnak"]["datavalue"]["value"]
                         facts[q][prop].add(v if isinstance(v, str) else v["id"])
+                        if prop == "P2889" and "P1810" in c.get("qualifiers", {}):
+                            facts[q]["named"].add(v)
     if merged:  # matches/people.csv itself is brought up to date by follow_merges.py
         print(f"{len(merged)} items were merged by other editors; following them")
         for p in people.values():
@@ -169,6 +172,11 @@ def date(prop, value, source):
     return ["LAST", prop, f"+{y}-{m}-{d}T00:00:00Z/{8 + len(parts)}{julian}"] + circa + source
 
 
+def created_by_us(p, q):
+    """Made by one of our batches (the first was on 2026-12-22), and not an older item ours was merged into."""
+    return int(q[1:]) >= FIRST_OURS and re.match(r"(Father|Mother|Ancestor) of ", p.get("evidence", "")) is not None
+
+
 def make(people, holders, facts, year):
     lines, check, qid = [], [], {}
     matched = {p["qid"]: f for f, p in people.items() if p["qid"]}
@@ -197,7 +205,13 @@ def make(people, holders, facts, year):
         # Items with names in other languages are left to the people who wrote those.
         languages = facts[q]["languages"] if q in facts else set()
         # On an item we created, an editor removed it (titles, 2026-12-26): it comes back as the plain name only (Emma).
-        ours = people[f].get("evidence", "").endswith("on FamilySearch; dates from their FamilySearch page")
+        ours = created_by_us(people[f], q)
+        if ours and people[f]["name"] != "NN":  # labels from before the plain-name rule, as they are now on Wikidata
+            wrong = [lang for lang in ("en", "mul") if any(plain(x) != x for x in facts[q]["L" + lang])]
+            for lang in wrong:
+                lines.append([q, "L" + lang, f'"{plain(min(facts[q]["L" + lang]))}"'])
+            if (wrong or plain(named(people[f])) != named(people[f])) and f in have and f not in facts[q]["named"]:
+                lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
         if "en" in languages and languages <= {"en", "hu"}:
             label = min(facts[q]["Len"])
             lines.append([q, "Lmul", f'"{plain(label) if ours else label}"'])

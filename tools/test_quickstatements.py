@@ -113,11 +113,19 @@ class Test(unittest.TestCase):
             lines, _ = run([person("KID1-AAA", "Q1")], {}, facts)
             self.assertEqual(lines, [["Q1", "Lmul", '"Ann Lee"']] if wanted else [])
 
-    def test_a_label_an_editor_removed_comes_back_as_the_plain_name(self):
-        f, p = person("DAD1-AAA", "Q2")
-        p["evidence"] = "Father of Ann Lee on FamilySearch; dates from their FamilySearch page"
-        lines, _ = run([(f, p)], {}, {"Q2": {"P2889": [f], "languages": ["en"], "Len": ["Rev. John Lee D.D."]}})
-        self.assertEqual(lines, [["Q2", "Lmul", '"John Lee"']])
+    def test_labels_we_wrote_with_a_title_become_plain_and_nobody_elses_do(self):
+        f, p = person("DAD1-AAA", "Q143000000")
+        p |= {"name": "John Lee", "fs_name": "Rev. John Lee D.D.", "evidence": "Father of Ann Lee on FamilySearch; dates from their FamilySearch page"}
+        def lines(q="Q143000000", evidence=p["evidence"], **facts):
+            return run([(f, p | {"qid": q, "evidence": evidence})], {}, {q: {"P2889": [f], "named": [f], "languages": ["en", "mul"]} | facts})[0]
+        old = {"Len": ["Rev. John Lee D.D."], "Lmul": ["Rev. John Lee D.D."]}
+        both = [["Q143000000", "Len", '"John Lee"'], ["Q143000000", "Lmul", '"John Lee"']]
+        self.assertEqual(lines(**old), both)
+        self.assertEqual(lines(**old, named=[]), both + [["Q143000000", "P2889", '"DAD1-AAA"', "P1810", '"Rev. John Lee D.D."']])
+        self.assertEqual(lines(Len=["John Lee"], Lmul=["John Lee"]), [])
+        self.assertEqual(lines(Len=["Rev. John Lee D.D."], languages=["en"]), both)  # an editor removed the mul label
+        self.assertEqual(lines(q="Q6281628", **old), [])  # merged into somebody else's item
+        self.assertEqual(lines(evidence="Exact dates match Wikidata", **old), [])
 
     def test_nothing_is_written_to_an_item_that_is_not_a_person(self):
         lines, check = run([CHILD, DAD], {}, {"Q1": {"P31": ["Q737498"]}})
