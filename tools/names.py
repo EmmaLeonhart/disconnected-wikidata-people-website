@@ -36,7 +36,7 @@ def regular_case(name):
 # "Mrs" is not here: "Mrs. William Edwards" is her husband's name. Jr, Sr and numerals are part of the name.
 TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|Col|Colonel|Gen|General|Maj|Major|Lt|Lieut|"
          r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
-         r"Bishop|Archbishop|Cardinal|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
+         r"Bishop|Archbishop|Cardinal|Sheriff|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
          r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin)")
 FRONT = re.compile(TITLE + r"\.?\s+(?![a-z])(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name; so is "Baron de Zeolkenstein"
 GERMAN = re.compile(r"(?<=\S)\s+(?:Reichs)?(?:Graf|Gräfin|Freiherr|Freiin|freiherr)\s+(?=\S)")
@@ -48,7 +48,7 @@ PEER = re.compile(rf"(?:,\s+(?:{NTH}\s+)?{RANK}\b|,?\s+{NTH}\s+\S|\s+(?:Laird|La
 PLACE = re.compile(r",?\s+[Oo]f\s.*$")
 RANK_OF = re.compile(rf"^(\S+)\s+(?:{RANK}|Duchesse|Comtesse|Pan)\s+[Oo]f\s+")  # "Elisabeth Countess of Guttenstein": no surname, so the place stays
 TITLE_WORD = re.compile(rf"(?:{TITLE}|{RANK}|Knight|Duchesse|Comtesse|Pan)\.?,?")
-AFTER = re.compile(r",?\s+(?:Esq(?:uire)?|Kt|Knight|M\.?D|D\.?D)\.?$")
+AFTER = re.compile(r",?\s+(?:Esq(?:uire)?|Kt|Knight|M\.?D|D\.?D|M\.?P)\.?$")
 KIN = re.compile(r"\b(?:widow|wife|daughter|son|mother|father|child)$", re.I)
 
 
@@ -57,6 +57,7 @@ def plain(name):
     while (m := FRONT.match(name)):
         name = name[m.end():]
     name = GERMAN.sub(" ", name)
+    name = re.sub(r"\s*\*+$", "", name)  # a researcher's mark: "Sarah Hull *"
     for cut in (PEER, PLACE, AFTER):
         short = cut.sub("", name)
         words = [w for w in short.split() if not NUMERAL.fullmatch(w.strip(".")) and not TITLE_WORD.fullmatch(w)]

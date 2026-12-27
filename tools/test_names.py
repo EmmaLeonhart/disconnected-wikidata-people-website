@@ -33,6 +33,7 @@ class Test(unittest.TestCase):
             "Sir John Lennard, Esq. Sheriff of Kent": "John Lennard", "Rt Hon John Bourke Earl of Mayo": "John Bourke",
             "Gräfin Elisabeth Countess Of Guttenstein": "Elisabeth of Guttenstein", "Gisele Duchesse of France": "Gisele of France",
             "Ulrich III von Schaunberg count of Schaunberg": "Ulrich III von Schaunberg", "Georg Freiherr von Lamberg Herr von Schneeberg": "Georg von Lamberg",
+            "Sheriff John Aylesbury MP": "John Aylesbury", "Sarah Hull *": "Sarah Hull", "William Cole*": "William Cole",
             "Most Rev. James Sharp Archbishop of St Andrews": "James Sharp", "Bishop Christian Herr": "Christian Herr",
             "Friedrich der Ältere Breunner, Herr zu Stübing": "Friedrich der Ältere Breunner", "Vratislav Pan Of Pernstejna": "Vratislav of Pernstejna",
             "Charles John Geddes Lord Geddes Of Epsom (Life Peer)": "Charles John Geddes",
