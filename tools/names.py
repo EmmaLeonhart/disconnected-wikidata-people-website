@@ -35,7 +35,7 @@ def regular_case(name):
 # supposed to be included. They should be put in place as subject named as from family search", a qualifier on the ID).
 # "Mrs" is not here: "Mrs. William Edwards" is her husband's name. Jr, Sr and numerals are part of the name.
 TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|Col|Colonel|Gen|General|Maj|Major|Lt|Lieut|"
-         r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
+         r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Rear|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
          r"Bishop|Archbishop|Cardinal|Sheriff|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
          r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin)")
 FRONT = re.compile(TITLE + r"\.?\s+(?![a-z])(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name; so is "Baron de Zeolkenstein"
