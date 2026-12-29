@@ -1,5 +1,5 @@
 import unittest
-from joined import closed, stopped
+from joined import closed, counted, stopped
 
 
 def person(q, father="", mother=""):
@@ -23,6 +23,11 @@ class Test(unittest.TestCase):
     def test_the_starting_persons_own_item_being_merged_does_not_stop(self):
         self.assertEqual(stopped(PEOPLE, {"a"}), {})
         self.assertEqual(closed(PEOPLE, {}), set())
+
+    def test_a_double_of_our_own_making_does_not_count(self):
+        """Emma, 2026-12-29. A later merge of the same person, from another item, still does."""
+        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077"}]), set())
+        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077"}, {"fsid": "d", "from": "Q9"}]), {"d"})
 
 
 if __name__ == "__main__":

@@ -2,11 +2,19 @@
 "we add people until somebody in their ancestry gets merged"; "it's just related to merging". A starting person stops,
 on all their lines, once an ancestor was merged into another item (matches/merged.csv, written by follow_merges.py).
 Reaching someone who already had an item, or Charlemagne, does not stop anyone.
+Our own two batches creating the same person, and the pair being merged, does not count (Emma, 2026-12-29): NOT_COUNTED.
 Usage: joined.py  -> matches/stopped.csv"""
 import csv
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "matches"
+# Items emptied by merging a double of our own making. Listed by item, so a later merge of the same person by someone else counts.
+NOT_COUNTED = {"Q143271077", "Q143271080", "Q143271082", "Q143271086", "Q143271096", "Q143271099"}
+
+
+def counted(rows):
+    """FamilySearch IDs of the people whose merge stops a line."""
+    return {r["fsid"] for r in rows if r["from"] not in NOT_COUNTED}
 
 
 def ancestors(f, people):
@@ -42,7 +50,7 @@ def closed(people, stops):
 
 if __name__ == "__main__":
     people = {r["fsid"]: r for r in csv.DictReader(open(HERE / "people.csv", encoding="utf-8"))}
-    merged = {r["fsid"] for r in csv.DictReader(open(HERE / "merged.csv", encoding="utf-8"))}
+    merged = counted(csv.DictReader(open(HERE / "merged.csv", encoding="utf-8")))
     stops = stopped(people, merged)
     with open(HERE / "stopped.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
