@@ -127,6 +127,26 @@ class Test(unittest.TestCase):
         self.assertEqual(lines(q="Q6281628", **old), [])  # merged into somebody else's item
         self.assertEqual(lines(evidence="Exact dates match Wikidata", **old), [])
 
+    def test_mrs_husbands_name_is_nn_and_wife_of_him(self):
+        """Emma, 2026-12-29, as she labelled Q143283416."""
+        kid = person("KID1-AAA", "Q1", father="DAD1-AAA", mother="MUM1-AAA")
+        dad = person("DAD1-AAA", "Q2")
+        dad[1]["name"] = "William B. Hoswell"
+        def mum(qid):
+            f, p = person("MUM1-AAA", qid, "F")
+            return f, p | {"name": "NN", "fs_name": "Mrs Wm Hoswell", "evidence": "Mother of William Hoswell on FamilySearch"}
+        lines, _ = run([kid, dad, mum("")])
+        self.assertIn(["LAST", "Len", '"wife of William B. Hoswell"'], lines)
+        self.assertIn(["LAST", "Lmul", '"NN"'], lines)
+        q = "Q143283416"
+        def labels(**facts):
+            return [l for l in run([kid, dad, mum(q)], {}, {q: {"P2889": ["MUM1-AAA"], "languages": ["en", "mul"]} | facts})[0] if l[0] == q and l[1][0] == "L"]
+        both = [[q, "Len", '"wife of William B. Hoswell"'], [q, "Lmul", '"NN"']]
+        self.assertEqual(labels(Len=["Wm Hoswell"], Lmul=["Wm Hoswell"]), both)
+        self.assertEqual(labels(Len=["mother of William Hoswell"], Lmul=["NN"]), both[:1])
+        self.assertEqual(labels(Len=["wife of William B. Hoswell"], Lmul=["NN"]), [])
+        self.assertEqual(labels(Len=["Mary Smith"], Lmul=["Mary Smith"]), [])  # an editor found her name
+
     def test_nothing_is_written_to_an_item_that_is_not_a_person(self):
         lines, check = run([CHILD, DAD], {}, {"Q1": {"P31": ["Q737498"]}})
         self.assertEqual([l for l in lines if "Q1" in l], [])

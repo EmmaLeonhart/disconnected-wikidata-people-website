@@ -203,8 +203,20 @@ def described(p, child):
     return f'{"father" if p["sex"] == "M" else "mother"} of {english(child)}' + (f" ({years})" if years else "")
 
 
+def wives(people):
+    """{fsid: "wife of HUSBAND"} for everyone FamilySearch only calls "Mrs. HUSBAND" (Emma, 2026-12-29: 'Anyone that is "Mrs. NAME" is a
+    familysearch named unknown name wife and should get mul label NN, and "wife of HUSBAND NAME"'). The husband is her child's father."""
+    out = {}
+    for p in people.values():
+        m, h = people.get(p["mother"]), people.get(p["father"])
+        if m and h and m["name"] == "NN" and re.match(r"mrs\b", named(m), re.I) and h["name"] != "NN" and english(h):
+            out.setdefault(p["mother"], f"wife of {english(h)}")
+    return out
+
+
 def make(people, holders, facts, year):
     lines, check, qid = [], [], {}
+    wife = wives(people)
     matched = {p["qid"]: f for f, p in people.items() if p["qid"]}
     for f, p in people.items():
         if p["qid"]:
@@ -238,7 +250,16 @@ def make(people, holders, facts, year):
                 lines.append([q, "L" + lang, f'"{plain(min(facts[q]["L" + lang]))}"'])
             if (wrong or plain(named(people[f])) != named(people[f])) and f in have and f not in facts[q]["named"]:
                 lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
-        if CYRILLIC.search(people[f]["name"]) and q in facts:  # the Cyrillic name is the mul label (Emma, 2026-12-29)
+        if ours and f in wife and q in facts:
+            old = re.sub(r"^mrs\b\.?\s*", "", named(people[f]), flags=re.I).lower()
+            en = min(facts[q]["Len"], default="")
+            # Only a label we wrote; one an editor has changed to her real name stays.
+            if en.startswith("wife of ") or not en or re.match(r"(mother of|mrs)\b", en, re.I) or en.lower() == old:
+                if not en.startswith("wife of "):
+                    lines.append([q, "Len", f'"{wife[f]}"'])
+                if "NN" not in facts[q]["Lmul"]:
+                    lines.append([q, "Lmul", '"NN"'])
+        elif CYRILLIC.search(people[f]["name"]) and q in facts:  # the Cyrillic name is the mul label (Emma, 2026-12-29)
             if people[f]["name"] not in facts[q]["Lmul"]:
                 lines.append([q, "Lmul", f'"{people[f]["name"]}"'])
             if "en" not in languages and english(people[f]):
@@ -311,8 +332,8 @@ def make(people, holders, facts, year):
         relation = f'{"father" if p["sex"] == "M" else "mother"} of {english(people[kids[0]])}'
         if p["name"] == "NN":
             # A parent FamilySearch gives no real name for (Emma, 2026-12-23): multi-language label "NN",
-            # English label the relationship with no years, English description "FamilySearch <ID>".
-            lines += [["CREATE"], ["LAST", "Lmul", '"NN"'], ["LAST", "Len", f'"{relation}"'],
+            # English label the relationship with no years ("wife of HUSBAND" for a "Mrs. HUSBAND", 2026-12-29), English description "FamilySearch <ID>".
+            lines += [["CREATE"], ["LAST", "Lmul", '"NN"'], ["LAST", "Len", f'"{wife.get(parent, relation)}"'],
                       ["LAST", "Den", f'"FamilySearch {parent}"']]
         else:
             lines += [["CREATE"], ["LAST", "Len", f'"{english(p)}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
