@@ -12,6 +12,8 @@ WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 
 
 def one(word, first):
+    if not word.isupper():  # "MarkÉta JonÁkovÁ", "BĚlÁČ": accented capitals inside a word are a typing fault
+        word = word[0] + re.sub(r"[^\W\d_a-zA-Z]", lambda c: c[0].lower(), word[1:])
     letters = re.sub(r"\W", "", word)
     if len(letters) < 2 or NUMERAL.fullmatch(word) or word in KEEP:
         return word
@@ -65,6 +67,7 @@ TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|
          r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Rear|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
          r"Bishop|Archbishop|Cardinal|Sheriff|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
          r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin|"
+         r"Commodore|Ten\.-Cel|Cel|Capitão|Sargento[ -][Mm][oô]r|[Cc]ontess?a|Ladie|"
          r"Князь|Княжна|Княгиня|Граф|Графиня|Барон|Баронесса)")
 FRONT = re.compile(TITLE + r"\.?\s+(?![a-z])(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name; so is "Baron de Zeolkenstein"
 GERMAN = re.compile(r"(?<=\S)\s+(?:Reichs)?(?:Graf|Gräfin|Freiherr|Freiin|freiherr)\s+(?=\S)")
@@ -85,6 +88,7 @@ def plain(name):
     while (m := FRONT.match(name)):
         name = name[m.end():]
     name = GERMAN.sub(" ", name)
+    name = re.sub(r"(?<=\S\s)Ist\b", "I", name)  # "James Traill Ist of Westove"
     name = re.sub(r"\s*\*+$", "", name)  # a researcher's mark: "Sarah Hull *"
     for cut in (PEER, PLACE, AFTER):
         short = cut.sub("", name)

@@ -50,6 +50,15 @@ class Test(unittest.TestCase):
         }.items():
             self.assertEqual(plain(given), want)
 
+    def test_round_27_titles_and_stray_accented_capitals(self):
+        for given, wanted in {"Ten.-Cel. Raimundo Ferreira dos Santos Caminha": "Raimundo Ferreira dos Santos Caminha",
+                              "contesa Anna Vittoria Vacca": "Anna Vittoria Vacca", "Commodore James Moodie": "James Moodie",
+                              "James Traill Ist of Westove": "James Traill I", "Sargento môr Francisco Rodrigues da Silva": "Francisco Rodrigues da Silva"}.items():
+            self.assertEqual(plain(given), wanted)
+        for given, wanted in {"MarkÉta JonÁkovÁ": "Markéta Jonáková", "VojtĚch BĚlÁČ": "Vojtěch Běláč", "ANNA SoukupovÁ": "Anna Soukupová",
+                              "Émile Moreau": "Émile Moreau", "Mikuláš Janský": "Mikuláš Janský"}.items():
+            self.assertEqual(regular_case(given), wanted)
+
     def test_names_that_only_look_like_titles_are_kept(self):
         for name in ("Thomas Lord", "Peter King", "Major Smith", "George Deacon", "Margaret Major", "Lady Gresham", "William of Orange", "NN",
                      "Mrs. William Edwards", "Eliza widow of Richard Morris", "Edith le Scrope", "John Atkinson I", "Steffi Graf",
