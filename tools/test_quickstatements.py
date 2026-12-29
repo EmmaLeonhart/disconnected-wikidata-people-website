@@ -187,6 +187,16 @@ class Test(unittest.TestCase):
         follow(facts, copies)
         self.assertEqual(run([CHILD, DAD], {"DAD1-AAA": {"Q2"}}, facts), ([], []))
 
+    def test_a_cyrillic_name_is_the_mul_label_and_english_is_romanized(self):
+        kid = {**CHILD[1], "name": "Анисья Попова"}
+        dad = {**DAD[1], "name": "Макар Попов"}
+        facts = {kid["qid"]: {"languages": {"en", "mul", "ru"}, "Len": {"Anisya Popova"}, "Lmul": {"Anisya Popova"}, "P2889": {kid["fsid"]}}}
+        lines, _ = run([(kid["fsid"], kid), (dad["fsid"], dad)], {}, facts)
+        self.assertIn([kid["qid"], "Lmul", '"Анисья Попова"'], lines)
+        self.assertIn(["LAST", "Len", '"Makar Popov"'], lines)
+        self.assertIn(["LAST", "Lmul", '"Макар Попов"'], lines)
+        self.assertTrue(any(l[:2] == ["LAST", "Den"] and "father of Anisya Popova" in l[2] for l in lines))
+
     def test_every_line_carries_the_edit_summary(self):
         lines = quickstatements.text([["CREATE"], ["LAST", "P31", "Q5"], ["Q1", "P22", "LAST"]]).splitlines()
         self.assertEqual(lines, [c + " /* semi-automated FamilySearch import */" for c in ("CREATE", "LAST\tP31\tQ5", "Q1\tP22\tLAST")])

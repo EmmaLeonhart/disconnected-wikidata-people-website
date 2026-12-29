@@ -1,5 +1,5 @@
 import csv, pathlib, tempfile, unittest
-from names import plain, regular_case
+from names import plain, regular_case, romanize
 from quickstatements import MATCHES, named, read_matches
 
 
@@ -13,6 +13,16 @@ class Test(unittest.TestCase):
             "Philippe Plamondon Dit LaFleur JR": "Philippe Plamondon Dit LaFleur Jr", "N DUGUE": "N Dugue",
         }.items():
             self.assertEqual(regular_case(given), want)
+
+    def test_cyrillic_names_are_romanized(self):
+        """The first three are the labels their Wikidata items already have (Emma, 2026-12-29)."""
+        for given, want in {
+            "Анисья Макаровна Макаровская Попова": "Anisya Makarovna Makarovskaya Popova", "Иван Тимофеевич Балабин": "Ivan Timofeevich Balabin",
+            "Николай Фёдорович Фёдоров": "Nikolai Fyodorovich Fyodorov", "Князь Павел Иванович Гагарин": "Pavel Ivanovich Gagarin",
+            "Макар Егорович Макаровский": "Makar Yegorovich Makarovsky",
+        }.items():
+            self.assertEqual(romanize(plain(given)), want)
+        self.assertIsNone(romanize("Николај Фјодоров"))  # Serbian letters: not guessed
 
     def test_everything_else_is_left_alone(self):
         for name in ("Thomas Leete III of Oakington", "Karl VIII", "David Lane Kendall MD", "Dr. William Bramwell M.D.", "Samuel Pytts MP",

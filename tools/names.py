@@ -27,6 +27,33 @@ def one(word, first):
     return re.sub(r"[^\W\d_]+", lambda p: p[0].capitalize(), word)
 
 
+# Cyrillic names (Emma, 2026-12-29: "for cyrillic names they need to be romanized [...] the cyrillic becomes the mul label"):
+# the English label is romanized as on Wikidata's own items (Timofeevich, Fyodorov, Yelizaveta), the mul label stays Cyrillic.
+CYRILLIC = re.compile(r"[\u0400-\u04ff]")
+RUSSIAN = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+                   "a b v g d e yo zh z i i k l m n o p r s t u f kh ts ch sh shch - y - e yu ya".replace("-", "").split(" ")))
+UKRAINIAN = {**RUSSIAN, "г": "h", "ґ": "g", "и": "y", "і": "i", "ї": "i", "є": "ie", "'": "", "’": ""}
+
+
+def romanize(name):
+    """'Елизавета Ивановна Балабина' -> 'Yelizaveta Ivanovna Balabina'. None when a letter is neither Russian nor Ukrainian."""
+    table = UKRAINIAN if re.search("[іїєґ]", name, re.I) else RUSSIAN
+    def word(m):
+        low = re.sub(r"(?<=[иы])й$", "", m[0].lower())  # Dostoevsky, Bely
+        if low != m[0].lower():
+            low = low[:-1] + "ы"
+        if table is RUSSIAN:
+            low = re.sub(r"ь(?=[еёюяи])", "", low)
+        out = "".join(table.get(c, c) for c in low)
+        if table is RUSSIAN and low.startswith("е"):
+            out = "y" + out
+        if table is UKRAINIAN:
+            out = re.sub(r"^i(?=[ae])", "y", out) if low[0] in "єя" else "yi" + out[1:] if low[0] == "ї" else out
+        return out[:1].upper() + out[1:] if m[0][0].isupper() else out
+    out = re.sub(r"[\u0400-\u04ff]+(?:['’][\u0400-\u04ff]+)*", word, name)
+    return None if CYRILLIC.search(out) else out
+
+
 def regular_case(name):
     return WORD.sub(lambda m: one(m[0], m.start() == 0), name)
 
@@ -37,7 +64,8 @@ def regular_case(name):
 TITLE = (r"(?:Sir|Lady|Lord|Dame|Rev|Reverend|Dr|Doctor|Deacon|Capt|Cpt|Captain|Col|Colonel|Gen|General|Maj|Major|Lt|Lieut|"
          r"Lieutenant|Sgt|Sergeant|Pvt|Private|Cpl|Corporal|Ensign|Comm|Commander|RN|Rear|Admiral|Hon|Honou?rable|Judge|Gov|Governor|"
          r"Bishop|Archbishop|Cardinal|Sheriff|Most|Right|Rt|Very|Prof|Professor|Chief|Elder|Baron|Baroness|Count|Countess|Earl|Graf|Gräfin|"
-         r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin)")
+         r"Reichsgraf|Reichsgräfin|Freiherr|Freiin|Reichsfreiherr|Markgraf|Markgräfin|"
+         r"Князь|Княжна|Княгиня|Граф|Графиня|Барон|Баронесса)")
 FRONT = re.compile(TITLE + r"\.?\s+(?![a-z])(?=\S+\s+\S)")  # at least two words must be left: "Major Smith" is a name; so is "Baron de Zeolkenstein"
 GERMAN = re.compile(r"(?<=\S)\s+(?:Reichs)?(?:Graf|Gräfin|Freiherr|Freiin|freiherr)\s+(?=\S)")
 RANK = r"(?:Earl|Countess|Count|Duke|Duchess|Baron|Baroness|Baronet|Viscount|Viscountess|Marquess|Marchioness|Lord|Lady)"

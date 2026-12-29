@@ -19,7 +19,7 @@ import urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build import OUT, UA, sparql
-from names import plain, regular_case
+from names import CYRILLIC, plain, regular_case, romanize
 
 MATCHES = pathlib.Path(__file__).resolve().parent.parent / "matches" / "people.csv"
 SEX = {"M": "Q6581097", "F": "Q6581072"}
@@ -54,6 +54,11 @@ def read_matches(path=MATCHES):
 def named(p):
     """The name FamilySearch gives, for the "subject named as" qualifier on the FamilySearch ID (Emma, 2026-12-23)."""
     return p["fs_name"] or p["name"]
+
+
+def english(p):
+    """The English label: a Cyrillic name romanized. None when it cannot be."""
+    return romanize(p["name"]) if CYRILLIC.search(p["name"]) else p["name"]
 
 
 def api(**params):
@@ -226,7 +231,12 @@ def make(people, holders, facts, year):
                 lines.append([q, "L" + lang, f'"{plain(min(facts[q]["L" + lang]))}"'])
             if (wrong or plain(named(people[f])) != named(people[f])) and f in have and f not in facts[q]["named"]:
                 lines.append([q, "P2889", f'"{f}"', "P1810", f'"{named(people[f])}"'])
-        if "en" in languages and languages <= {"en", "hu"}:
+        if CYRILLIC.search(people[f]["name"]) and q in facts:  # the Cyrillic name is the mul label (Emma, 2026-12-29)
+            if people[f]["name"] not in facts[q]["Lmul"]:
+                lines.append([q, "Lmul", f'"{people[f]["name"]}"'])
+            if "en" not in languages and english(people[f]):
+                lines.append([q, "Len", f'"{english(people[f])}"'])
+        elif "en" in languages and languages <= {"en", "hu"}:
             label = min(facts[q]["Len"])
             lines.append([q, "Lmul", f'"{plain(label) if ours else label}"'])
         for other in sorted(have - {f}):
@@ -283,17 +293,20 @@ def make(people, holders, facts, year):
         if may_be_living(p, year, dated_descendants(kids, people, kids_of)):
             check.append(f"{p['name']} ({parent}) may be living. Not created.")
             continue
+        if not english(p) or not english(people[kids[0]]):
+            check.append(f"{p['name']} ({parent}): the name cannot be romanized. Not created.")
+            continue
         src = ["S2889", f'"{parent}"']
         born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
         years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
-        relation = f'{"father" if p["sex"] == "M" else "mother"} of {people[kids[0]]["name"]}'
+        relation = f'{"father" if p["sex"] == "M" else "mother"} of {english(people[kids[0]])}'
         if p["name"] == "NN":
             # A parent FamilySearch gives no real name for (Emma, 2026-12-23): multi-language label "NN",
             # English label the relationship with no years, English description "FamilySearch <ID>".
             lines += [["CREATE"], ["LAST", "Lmul", '"NN"'], ["LAST", "Len", f'"{relation}"'],
                       ["LAST", "Den", f'"FamilySearch {parent}"']]
         else:
-            lines += [["CREATE"], ["LAST", "Len", f'"{p["name"]}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
+            lines += [["CREATE"], ["LAST", "Len", f'"{english(p)}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
             if p["name_hu"]:
                 lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
             lines.append(["LAST", "Den", f'"{relation}' + (f' ({years})"' if years else '"')])
