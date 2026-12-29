@@ -182,6 +182,12 @@ class Test(unittest.TestCase):
     def test_real_file_is_valid(self):
         read_matches()
 
+    def test_a_known_death_without_a_date_is_not_living(self):
+        """Kate Cropley (PS3D-ZDM): deceased on FamilySearch with no date, so only the list of known deaths lets her in."""
+        import quickstatements as qs
+        self.assertFalse(qs.may_be_living({"fsid": "PS3D-ZDM", "born": "1921-07-07", "died": ""}, 2026))
+        self.assertTrue(qs.may_be_living({"fsid": "AAAA-AAA", "born": "1921-07-07", "died": ""}, 2026))
+
 
 if __name__ == "__main__":
     unittest.main()

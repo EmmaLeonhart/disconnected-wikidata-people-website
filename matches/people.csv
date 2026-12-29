@@ -13679,7 +13679,7 @@ LH5H-PVD,Q360680,H. H. Holmes,,M,1861-05-16,1896-05-07,LZ8K-Q8Q,GXYB-6VV,"Crime 
 KCW9-J99,Q364232,Charles J. Guiteau,,M,1841-09-08,1882-06-30,KGCC-DDC,KGCC-DX1,"Crime family protocol (Emma, 2026-12-26): both dates and father match Wikidata",Charles Julius Guiteau
 9929-J56,Q348187,Leon Czolgosz,,M,1873-05-05,1901-10-29,LCVW-R57,LCVW-RLB,"Crime family protocol (Emma, 2026-12-26): both dates and parents match English Wikipedia",Leon Frank Czolgosz
 PJGK-CWD,Q142392382,Wayne Richardson,,M,1970,,PVW9-H3Z,PVW9-J4R,"Named by Emma, 2026-12-28: FamilySearch ID already on Wikidata",
-PVW9-J4R,Q143251062,Linda M. Bamber,,F,,,,PVW9-2JH,"Named by Emma, 2026-12-28; she created the item with the FamilySearch ID. Living on FamilySearch, so nothing is created for her: her dead ancestors attach to the item she made.",Linda M Bamber
+PVW9-J4R,Q143251062,Linda M. Bamber,,F,,,PVW9-C1C,PVW9-2JH,"Named by Emma, 2026-12-28; she created the item with the FamilySearch ID. Living on FamilySearch, so nothing is created for her: her dead ancestors attach to the item she made.",Linda M Bamber
 PJGK-3P9,Q142392383,Julian Douglas Counsell,,M,1978,,PVWM-6C3,PVWM-TWX,"Named by Emma, 2026-12-28: FamilySearch ID already on Wikidata",
 PVWM-6C3,Q143250788,Douglas Counsell,,M,,,G464-ZNF,PVW9-BQF,"Named by Emma, 2026-12-28; she created the item with the FamilySearch ID. Living on FamilySearch, so nothing is created for him: his dead ancestors attach to the item she made.",Douglas Counsell
 PVWM-TWX,Q143250786,Pauline Ann Rollinson,,F,,,PS3D-HW5,PS3D-ZDM,"Named by Emma, 2026-12-28; she created the item with the FamilySearch ID. Living on FamilySearch, so nothing is created for her: her dead ancestors attach to the item she made.",Pauline Ann Rollinson
@@ -15296,14 +15296,14 @@ L25F-W4W,Q143271043,Joseph Bowen Fine,,M,1841-10-11,1928-01-29,,,Father of Willi
 LYJ7-PK5,Q143271053,Lovenia Christy,,F,1839,1876-10-01,,,Mother of William Solomon Fine on FamilySearch; dates from their FamilySearch page,
 LZP2-KZB,Q143271063,William Clayton Easley,,M,1836-04-25,1926-04-06,,,Father of Alpha Gemima Easley on FamilySearch; dates from their FamilySearch page,
 KNX6-RYZ,Q143271074,Martha Elizra Clayton,,F,1838,~1877,,,Mother of Alpha Gemima Easley on FamilySearch; dates from their FamilySearch page,
-KKQH-31H,Q143269399,Wilfred Lathrop,,M,1893,,,,Father of Harold Lathrope on FamilySearch; dates from their FamilySearch page,
-PVWM-5K8,Q143269401,Minnie Birchenough,,F,1893-12-24,1987-11-20,,,Mother of Harold Lathrope on FamilySearch; dates from their FamilySearch page,
-G5BW-YK2,Q143269402,William Richard Dunn,,M,1894,,,,Father of Edna May Dunn on FamilySearch; dates from their FamilySearch page,
+KKQH-31H,Q143269399,Wilfred Lathrop,,M,1893,,GT5J-JDX,P6N3-DCQ,Father of Harold Lathrope on FamilySearch; dates from their FamilySearch page,
+PVWM-5K8,Q143269401,Minnie Birchenough,,F,1893-12-24,1987-11-20,PVWM-5G1,PVW9-HZV,Mother of Harold Lathrope on FamilySearch; dates from their FamilySearch page,
+G5BW-YK2,Q143269402,William Richard Dunn,,M,1894,,GZJ5-M71,GZJP-BVB,Father of Edna May Dunn on FamilySearch; dates from their FamilySearch page,
 PVW9-MSN,Q143269403,Lucy Annie Rogers,,F,1894-03-01,,,,Mother of Edna May Dunn on FamilySearch; dates from their FamilySearch page,
 GFLV-T6G,Q143271088,Walter Cook,,M,1883,,,,Father of Walter Cook on FamilySearch; dates from their FamilySearch page,
 GFLV-JQC,Q143271094,Bertha Sharp,,F,1888-02-03,1935,,,Mother of Walter Cook on FamilySearch; dates from their FamilySearch page,
-MG35-2RY,Q143269406,Charles Widdows,,M,1881-06-01,1958-01-30,,,Father of Elizabeth Widdows on FamilySearch; dates from their FamilySearch page,
-LD1F-FTY,Q143269408,Catherine de Cruz,,F,1878-03-03,1951-01,,,Mother of Elizabeth Widdows on FamilySearch; dates from their FamilySearch page,
+MG35-2RY,Q143269406,Charles Widdows,,M,1881-06-01,1958-01-30,MG35-2TX,MG35-2Y9,Father of Elizabeth Widdows on FamilySearch; dates from their FamilySearch page,
+LD1F-FTY,Q143269408,Catherine de Cruz,,F,1878-03-03,1951-01,LRST-1GG,LKLX-FPT,Mother of Elizabeth Widdows on FamilySearch; dates from their FamilySearch page,
 LHZH-95C,Q143271101,John Juxon,,M,~1510,1558-06-21,,,Father of Richard Juxon on FamilySearch; dates from their FamilySearch page,
 KLL1-SKT,Q143271104,Louis Hébert Moreau,,M,1797-04-07,1870-04-19,,,Father of Louis Emile Moreau on FamilySearch; dates from their FamilySearch page,
 KHGJ-WCZ,Q143271106,Eugénie Virginie Lindsay,,F,1825-01-13,1893-05-09,,,Mother of Louis Emile Moreau on FamilySearch; dates from their FamilySearch page,
@@ -15369,3 +15369,39 @@ LVKV-MVK,Q143271349,Mary Jane Simmons,,F,1850,1897,,,Mother of Gertrude Simmons 
 LWXS-T6C,Q143271358,Maria Teresa McDermott,,F,1879-09-05,1953-03-16,,,Mother of John Leonard on FamilySearch; dates from their FamilySearch page,
 KP3G-DMN,Q143271370,Alfred Francis Boucher,,M,1818-11-22,1898-04-12,,,Father of Charles Boucher on FamilySearch; dates from their FamilySearch page,Rev Alfred Francis Boucher
 K2F1-65T,Q143271376,Anne Woodward,,F,1822,1868-02-03,,,Mother of Charles Boucher on FamilySearch; dates from their FamilySearch page,
+PVW9-C1C,Q143269413,Dennis Bamber,,M,,,PVW9-5J6,PVW9-DKC,"Father of Linda M. Bamber on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+PVW9-5J6,Q143271787,James Edwin Bamber-Cox,,M,1910-03-01,1986-07,,,"Father of Dennis Bamber on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+PVW9-DKC,Q143271789,Elsie Cross,,F,1913-12-30,2005,,,"Mother of Dennis Bamber on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+GT5J-JDX,Q143271768,George Lathrope,,M,1865-11-07,~1932,,,"Father of Wilfred Lathrop on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+P6N3-DCQ,Q143271771,Eliza Brooks,,F,1871,,,,"Mother of Wilfred Lathrop on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+PVWM-5G1,Q1608071,Herbert Birchenough,,M,1874-09-21,1942-02-23,,,"Father of Minnie Birchenough on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+PVW9-HZV,Q143271773,Jessie Scragg,,F,1863-12-28,1965-10,,,"Mother of Minnie Birchenough on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+GZJ5-M71,Q143271775,James Dunn,,M,1864,1927-02-01,,,"Father of William Richard Dunn on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+GZJP-BVB,Q143271776,Elizabeth Annie Hunter,,F,1871-09-14,,,,"Mother of William Richard Dunn on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+MG35-2TX,Q143271779,George Widdows,,M,1849,1937,,,"Father of Charles Widdows on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+MG35-2Y9,Q143271782,Bridget Slater,,F,1848,1938-12,,,"Mother of Charles Widdows on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+LRST-1GG,Q143271783,Sertorio De Cruz,,M,1852,1926-05-01,,,"Father of Catherine de Cruz on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",Sutorio de Cruz
+LKLX-FPT,Q143271785,Elizabeth Harrison,,F,1848,1892,,,"Mother of Catherine de Cruz on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+LZRQ-WG6,Q731876,Whitcomb L. Judson,,M,1846-03-07,1909-12-07,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",
+MPJ3-6NF,Q3568669,William Green,,M,1870-03-03,1952-11-21,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",
+MWRB-R1Z,Q576453,Charles Clark,,M,1811-05-24,1877-12-18,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",
+G7SZ-6V4,Q694849,Jan Šrámek,,M,1870-08-11,1956-04-22,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",
+KVLT-FFL,Q7378087,Rufus Porter,,M,1792-05-01,1884-08-13,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Rufus M. Porter
+GM5P-1ZF,Q712307,Joseph Whitworth,,M,1803-12-21,1887-01-22,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Sir Joseph Whitworth
+LXSD-GQD,Q18911626,Margaret Bryant,,F,1871,1942-02-14,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Margaret Anne Bryant
+HS9S-SZT,Q41980112,Mary Torrans Lathrap,,F,1838-04-25,1895-01-03,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Mary Torrans
+MJB6-CS9,Q770495,Augustus Lukeman,,M,1872-01-28,1935-04-03,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Henry Augustus Lukeman
+PXFK-VF9,Q4706627,Alan Fitch,,M,1915-03-10,1985-08-07,,,"Step 1: FamilySearch ID already on Wikidata, chart read 2026-12-29",Ernest Alan Fitch
+LKX5-78B,Q228699,Sharon Tate,,F,1943-01-24,1969-08-09,,KNYK-F8B,"Crime family protocol (Emma, 2026-12-26): matched on FamilySearch 2026-12-29",Sharon Marie Tate
+KJ43-8NZ,Q233693,Elizabeth Short,,F,1924-07-29,1947-01-15,,KJ43-8ZF,"Crime family protocol (Emma, 2026-12-26): matched on FamilySearch 2026-12-29",
+L5KT-D6F,Q17141,Harvey Milk,,M,1930-05-22,1978-11-27,L5KT-HTJ,,"Crime family protocol (Emma, 2026-12-26): matched on FamilySearch 2026-12-29",Harvey Bernard Milk
+L6JT-BLG,Q1263456,Dan White,,M,1946-09-02,1985-10-21,,,"Crime family protocol (Emma, 2026-12-26): matched on FamilySearch 2026-12-29",Daniel James White
+LJ1Q-5PT,Q2748690,Devil Anse Hatfield,,M,1839-09-09,1921-01-06,G95D-YGF,LD8M-H6V,"Crime family protocol (Emma, 2026-12-26): matched on FamilySearch 2026-12-29",William Anderson Hatfield
+GMV7-467,Q5534916,Geoffrey Summers,,M,1891-09-01,1972,,,Peerage attempt: matched on FamilySearch 2026-12-29,Geoffrey Summers CBE
+G4WQ-BRM,Q5544576,George Sinker,,M,1900,,,,Peerage attempt: matched on FamilySearch 2026-12-29,
+M3S5-6C6,Q26756858,Brownlow Knox,,M,1805-06-07,1873-03-14,,,Peerage attempt: matched on FamilySearch 2026-12-29,Brownlow William Knox
+KNYK-F8B,Q5297996,Doris Tate,,F,1924-01-16,1992-07-10,,,"Mother of Sharon Tate on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",Doris Gwendolyn Willett
+KJ43-8ZF,Q124393849,Phoebe Mae Short,,F,1897-07-02,1992-03-01,,,"Mother of Elizabeth Short on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",Phoebe Mae Sawyer
+L5KT-HTJ,Q139389839,William Milk,,M,1897-02-12,1976-12-14,,,"Father of Harvey Milk on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",
+G95D-YGF,Q140320553,Ephraim Hatfield,,M,1812-04-11,1881-06-30,,,"Father of Devil Anse Hatfield on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",Ephraim Prater Hatfield
+LD8M-H6V,Q141819669,Nancy Ann Hatfield,,F,1813-05-02,1895-07-16,,,"Mother of Devil Anse Hatfield on FamilySearch; dates from their FamilySearch page; already on Wikidata, matched 2026-12-29",Nancy A Vance

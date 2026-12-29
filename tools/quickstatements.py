@@ -154,8 +154,12 @@ def dated_descendants(kids, people, kids_of):
     return [people[k] for k in kids]
 
 
+# Marked deceased on FamilySearch with no death date, and the death is known from elsewhere. No date is written for them.
+KNOWN_DEAD = {"PS3D-ZDM"}  # Kate Cropley: died 29 April 1981 in Leeds, in Cometan's Ancestry tree
+
+
 def may_be_living(p, year, children=()):
-    if p["died"]:
+    if p["died"] or p.get("fsid") in KNOWN_DEAD:
         return False
     # With no birth year of their own, a child born long enough ago settles it.
     births = [p["born"]] if p["born"] else [c["born"] for c in children if c["born"]]
