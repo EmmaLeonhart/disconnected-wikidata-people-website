@@ -29,8 +29,8 @@ def one(word, first):
     return re.sub(r"[^\W\d_]+", lambda p: p[0].capitalize(), word)
 
 
-# Cyrillic names (Emma, 2026-12-29: "for cyrillic names they need to be romanized [...] the cyrillic becomes the mul label"):
-# the English label is romanized as on Wikidata's own items (Timofeevich, Fyodorov, Yelizaveta), the mul label stays Cyrillic.
+# Cyrillic names (Emma, 2026-12-29: "for cyrillic names they need to be romanized for the en and mul labels"; "multi-language is always Latin"):
+# the English label is romanized as on Wikidata's own items (Timofeevich, Fyodorov, Yelizaveta), and the mul label is the same.
 CYRILLIC = re.compile(r"[\u0400-\u04ff]")
 RUSSIAN = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
                    "a b v g d e yo zh z i i k l m n o p r s t u f kh ts ch sh shch - y - e yu ya".replace("-", "").split(" ")))

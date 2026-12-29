@@ -259,9 +259,10 @@ def make(people, holders, facts, year):
                     lines.append([q, "Len", f'"{wife[f]}"'])
                 if "NN" not in facts[q]["Lmul"]:
                     lines.append([q, "Lmul", '"NN"'])
-        elif CYRILLIC.search(people[f]["name"]) and q in facts:  # the Cyrillic name is the mul label (Emma, 2026-12-29)
-            if people[f]["name"] not in facts[q]["Lmul"]:
-                lines.append([q, "Lmul", f'"{people[f]["name"]}"'])
+        elif CYRILLIC.search(people[f]["name"]) and q in facts:  # "multi-language is always Latin" (Emma, 2026-12-29)
+            latin = min(facts[q]["Len"], default="") or english(people[f])
+            if latin and (not facts[q]["Lmul"] or any(CYRILLIC.search(x) for x in facts[q]["Lmul"])):
+                lines.append([q, "Lmul", f'"{latin}"'])
             if "en" not in languages and english(people[f]):
                 lines.append([q, "Len", f'"{english(people[f])}"'])
         elif "en" in languages and languages <= {"en", "hu"}:
@@ -336,7 +337,7 @@ def make(people, holders, facts, year):
             lines += [["CREATE"], ["LAST", "Lmul", '"NN"'], ["LAST", "Len", f'"{wife.get(parent, relation)}"'],
                       ["LAST", "Den", f'"FamilySearch {parent}"']]
         else:
-            lines += [["CREATE"], ["LAST", "Len", f'"{english(p)}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
+            lines += [["CREATE"], ["LAST", "Len", f'"{english(p)}"'], ["LAST", "Lmul", f'"{english(p)}"']]
             if p["name_hu"]:
                 lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
             about = described(p, people[kids[0]])

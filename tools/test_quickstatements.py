@@ -207,14 +207,14 @@ class Test(unittest.TestCase):
         follow(facts, copies)
         self.assertEqual(run([CHILD, DAD], {"DAD1-AAA": {"Q2"}}, facts), ([], []))
 
-    def test_a_cyrillic_name_is_the_mul_label_and_english_is_romanized(self):
+    def test_a_cyrillic_name_is_romanized_in_english_and_mul(self):
         kid = {**CHILD[1], "name": "Анисья Попова"}
         dad = {**DAD[1], "name": "Макар Попов"}
-        facts = {kid["qid"]: {"languages": {"en", "mul", "ru"}, "Len": {"Anisya Popova"}, "Lmul": {"Anisya Popova"}, "P2889": {kid["fsid"]}}}
+        facts = {kid["qid"]: {"languages": {"en", "mul", "ru"}, "Len": {"Anisya Popova"}, "Lmul": {"Анисья Попова"}, "P2889": {kid["fsid"]}}}
         lines, _ = run([(kid["fsid"], kid), (dad["fsid"], dad)], {}, facts)
-        self.assertIn([kid["qid"], "Lmul", '"Анисья Попова"'], lines)
+        self.assertIn([kid["qid"], "Lmul", '"Anisya Popova"'], lines)
         self.assertIn(["LAST", "Len", '"Makar Popov"'], lines)
-        self.assertIn(["LAST", "Lmul", '"Макар Попов"'], lines)
+        self.assertIn(["LAST", "Lmul", '"Makar Popov"'], lines)
         self.assertTrue(any(l[:2] == ["LAST", "Den"] and "father of Anisya Popova" in l[2] for l in lines))
 
     def test_two_people_never_get_the_same_label_and_description(self):
