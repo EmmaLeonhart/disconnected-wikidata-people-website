@@ -9,7 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "matches"
 # Items emptied by merging a double of our own making. Listed by item, so a later merge of the same person by someone else counts.
-NOT_COUNTED = {"Q143271077", "Q143271080", "Q143271082", "Q143271086", "Q143271096", "Q143271099"}
+NOT_COUNTED = {"Q143271077", "Q143271080", "Q143271082", "Q143271086", "Q143271096", "Q143271099",
+               "Q143269415"}  # the last is Joan Hughes, the same collision
 
 
 def counted(rows):
