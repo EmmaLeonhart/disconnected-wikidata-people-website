@@ -197,6 +197,15 @@ class Test(unittest.TestCase):
         self.assertIn(["LAST", "Lmul", '"Макар Попов"'], lines)
         self.assertTrue(any(l[:2] == ["LAST", "Den"] and "father of Anisya Popova" in l[2] for l in lines))
 
+    def test_two_people_never_get_the_same_label_and_description(self):
+        """Round 26: 'Mary', 'mother of Ralph Lovatt' twice, for a father and a son of one name; Wikidata refused the second."""
+        def p(f, q, name, sex="M", mother=""):
+            return f, {**person(f, q, sex=sex, born="", died="1800", mother=mother)[1], "name": name}
+        rows = [p("SON1-AAA", "Q1", "Ralph Lovatt", mother="MUM1-AAA"), p("MUM1-AAA", "Q2", "Mary", "F"),
+                p("DAD1-AAA", "Q3", "Ralph Lovatt", mother="MUM2-AAA"), p("MUM2-AAA", "", "Mary", "F")]
+        lines, _ = run(rows)
+        self.assertIn(["LAST", "Den", '"mother of Ralph Lovatt (died 1800), FamilySearch MUM2-AAA"'], lines)
+
     def test_every_line_carries_the_edit_summary(self):
         lines = quickstatements.text([["CREATE"], ["LAST", "P31", "Q5"], ["Q1", "P22", "LAST"]]).splitlines()
         self.assertEqual(lines, [c + " /* semi-automated FamilySearch import */" for c in ("CREATE", "LAST\tP31\tQ5", "Q1\tP22\tLAST")])

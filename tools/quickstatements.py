@@ -196,6 +196,13 @@ def created_by_us(p, q):
     return int(q[1:]) >= FIRST_OURS and re.match(r"(Father|Mother|Ancestor) of ", p.get("evidence", "")) is not None
 
 
+def described(p, child):
+    """'father of X (1800–1870)', the English description of a parent we create."""
+    born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
+    years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
+    return f'{"father" if p["sex"] == "M" else "mother"} of {english(child)}' + (f" ({years})" if years else "")
+
+
 def make(people, holders, facts, year):
     lines, check, qid = [], [], {}
     matched = {p["qid"]: f for f, p in people.items() if p["qid"]}
@@ -286,6 +293,10 @@ def make(people, holders, facts, year):
             spouses.append([b, "P26", a, "S2889", f'"{mo}"'])
     lines[:0] = spouses
 
+    # Wikidata refuses a second item with the same label and description: two Marys, each the mother of a Ralph Lovatt
+    # (round 26, 2026-12-29). The later one gets her FamilySearch ID in the description.
+    used = {(english(people[f]), described(people[f], people[k])) for f, q in qid.items() if q for k in kids_of.get(f, ())}
+
     # One generation a run: every parent created has a child with an item, so gets its one link back.
     for parent in list(children):
         kids = children[parent]
@@ -297,8 +308,6 @@ def make(people, holders, facts, year):
             check.append(f"{p['name']} ({parent}): the name cannot be romanized. Not created.")
             continue
         src = ["S2889", f'"{parent}"']
-        born, died = (v.strip("~")[:4] for v in (p["born"], p["died"]))
-        years = f"{born}–{died}" if born and died else f"born {born}" if born else f"died {died}" if died else ""
         relation = f'{"father" if p["sex"] == "M" else "mother"} of {english(people[kids[0]])}'
         if p["name"] == "NN":
             # A parent FamilySearch gives no real name for (Emma, 2026-12-23): multi-language label "NN",
@@ -309,7 +318,11 @@ def make(people, holders, facts, year):
             lines += [["CREATE"], ["LAST", "Len", f'"{english(p)}"'], ["LAST", "Lmul", f'"{p["name"]}"']]
             if p["name_hu"]:
                 lines.append(["LAST", "Lhu", f'"{p["name_hu"]}"'])
-            lines.append(["LAST", "Den", f'"{relation}' + (f' ({years})"' if years else '"')])
+            about = described(p, people[kids[0]])
+            if (english(p), about) in used:
+                about += f", FamilySearch {parent}"
+            used.add((english(p), about))
+            lines.append(["LAST", "Den", f'"{about}"'])
         lines += [["LAST", "P31", "Q5"], ["LAST", "P21", SEX[p["sex"]]] + src]
         for prop, value in (("P569", p["born"]), ("P570", p["died"])):
             if value:
