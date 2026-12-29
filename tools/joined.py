@@ -13,9 +13,16 @@ NOT_COUNTED = {"Q143271077", "Q143271080", "Q143271082", "Q143271086", "Q1432710
                "Q143269415"}  # the last is Joan Hughes, the same collision
 
 
+def parallel():
+    """The second copies of the step-parents' trees (pipeline/rebuild_tree.py), made for Emma to merge by hand (2026-12-29)."""
+    with open(HERE / "parallel.csv", encoding="utf-8") as f:
+        return {r["qid"] for r in csv.DictReader(f)}
+
+
 def counted(rows):
     """FamilySearch IDs of the people whose merge stops a line."""
-    return {r["fsid"] for r in rows if r["from"] not in NOT_COUNTED}
+    ours = NOT_COUNTED | parallel()
+    return {r["fsid"] for r in rows if r["from"] not in ours and r["to"] not in ours}
 
 
 def ancestors(f, people):

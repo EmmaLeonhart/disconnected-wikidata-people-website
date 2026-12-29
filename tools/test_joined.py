@@ -26,8 +26,12 @@ class Test(unittest.TestCase):
 
     def test_a_double_of_our_own_making_does_not_count(self):
         """Emma, 2026-12-29. A later merge of the same person, from another item, still does."""
-        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077"}]), set())
-        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077"}, {"fsid": "d", "from": "Q9"}]), {"d"})
+        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077", "to": "Q8"}]), set())
+        self.assertEqual(counted([{"fsid": "d", "from": "Q143271077", "to": "Q8"}, {"fsid": "d", "from": "Q9", "to": "Q8"}]), {"d"})
+
+    def test_emmas_merges_of_the_parallel_trees_do_not_count(self):
+        """Whichever way round she merges them (Q143276981 is the second Brian Lathrope)."""
+        self.assertEqual(counted([{"fsid": "d", "from": "Q143276981", "to": "Q8"}, {"fsid": "b", "from": "Q8", "to": "Q143276981"}]), set())
 
 
 if __name__ == "__main__":
