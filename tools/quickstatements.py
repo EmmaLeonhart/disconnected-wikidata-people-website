@@ -91,6 +91,14 @@ def known_merges(path=None):
     return {q: last(q) for q in to}
 
 
+def parallel_copies(path=None):
+    """{second copy: older item} from matches/parallel.csv: one person on two items until Emma merges them by hand (2026-12-29).
+    A link to either one is a link to that person, so it is not written a second time."""
+    path = path or MATCHES.parent / "parallel.csv"
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["qid"]: r["older_qid"] for r in csv.DictReader(f) if r["older_qid"]}
+
+
 def follow(facts, merged):
     """Links can still name an item that was merged away; read them as naming the surviving one."""
     for props in facts.values():
@@ -137,7 +145,8 @@ def read_wikidata(people):
         print(f"{len(merged)} items were merged by other editors; following them")
         for p in people.values():
             p["qid"] = merged.get(p["qid"], p["qid"])
-    follow(facts, {**{old: merged.get(new, new) for old, new in known_merges().items()}, **merged})  # earlier merges too: a link keeps the old number until someone edits it
+    earlier = {**known_merges(), **parallel_copies()}
+    follow(facts, {**{old: merged.get(new, new) for old, new in earlier.items()}, **merged})  # earlier merges too: a link keeps the old number until someone edits it
     holders.clear()
     for q in list(facts):
         for f in facts[q]["P2889"]:

@@ -175,6 +175,18 @@ class Test(unittest.TestCase):
         follow(facts, merges)
         self.assertEqual(run([CHILD, DAD], {"DAD1-AAA": {"Q2"}}, facts), ([], []))
 
+    def test_a_link_to_a_second_copy_is_a_link_to_that_person(self):
+        """2026-12-29: 131 lines of round 26 would have linked the step-parents' copies to people they were already linked to."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "parallel.csv"
+            path.write_text("fsid,qid,older_qid\nDAD1-AAA,Q20,Q2\nMUM1-AAA,Q30,\n", encoding="utf-8")
+            copies = quickstatements.parallel_copies(path)
+        self.assertEqual(copies, {"Q20": "Q2"})
+        facts = {"Q1": {"P2889": {"KID1-AAA"}, "P22": {"Q20"}}, "Q2": {"P2889": {"DAD1-AAA"}, "P40": {"Q1"}}}
+        follow(facts, copies)
+        self.assertEqual(run([CHILD, DAD], {"DAD1-AAA": {"Q2"}}, facts), ([], []))
+
     def test_every_line_carries_the_edit_summary(self):
         lines = quickstatements.text([["CREATE"], ["LAST", "P31", "Q5"], ["Q1", "P22", "LAST"]]).splitlines()
         self.assertEqual(lines, [c + " /* semi-automated FamilySearch import */" for c in ("CREATE", "LAST\tP31\tQ5", "Q1\tP22\tLAST")])
